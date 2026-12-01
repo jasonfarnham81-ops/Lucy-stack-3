@@ -45,14 +45,22 @@ say "ok: tree clean, MANIFEST covers every tracked file"
 # 3. One freeze per repo. A second FREEZE.md means someone is rewriting the record.
 if git ls-files --error-unmatch FREEZE.md >/dev/null 2>&1; then die "FREEZE.md already exists in the repo; a freeze record is write-once"; fi
 
-# 4. The remote is what was declared, not whatever is already configured.
+# 4. Push to a remote that equals the declared URL. Never rewrite an existing origin.
 CUR="$(git remote get-url origin 2>/dev/null || true)"
+PUSH_TO=origin
 if [ -z "$CUR" ]; then
   git remote add origin "$REMOTE"
-elif [ "$CUR" != "$REMOTE" ]; then
-  die "origin already points at $CUR, not $REMOTE; refusing to change it"
+elif [ "$CUR" = "$REMOTE" ]; then
+  :
+else
+  # origin is something else (e.g. this is a clone). Push through a second remote rather than mutate origin.
+  PUSH_TO=freeze
+  PREV="$(git remote get-url freeze 2>/dev/null || true)"
+  if [ -z "$PREV" ]; then git remote add freeze "$REMOTE"
+  elif [ "$PREV" != "$REMOTE" ]; then die "remote 'freeze' points at $PREV, not $REMOTE; refusing to change it"; fi
+  say "note: origin is $CUR; pushing through remote 'freeze' instead"
 fi
-say "ok: origin = $REMOTE"
+say "ok: ${PUSH_TO} = $REMOTE"
 
 COMMIT_A="$(git rev-parse HEAD)"
 CONTRACT_SHA="$(sha256sum CONTRACT.md | cut -d' ' -f1)"
@@ -99,13 +107,13 @@ say "commit B: $COMMIT_B"
 
 # 6. Push both, then check the thing the milestone actually asks for: the URL resolves.
 if [ "$DRY" = "1" ]; then
-  git push -q origin HEAD 2>/dev/null || git push -q origin "$(git branch --show-current)" || die "push to scratch remote failed"
+  git push -q "$PUSH_TO" HEAD || die "push to scratch remote failed"
   say "dry-run: pushed 4 commits worth of history to $REMOTE; skipped HTTP check"
   say "dry-run: a real freeze also requires https://<host>/<owner>/<repo>/commit/$COMMIT_A to answer 200"
   exit 0
 fi
 
-git push -q origin HEAD 2>&1 || die "push failed; nothing is frozen until it lands"
+git push -q "$PUSH_TO" HEAD 2>&1 || die "push failed; nothing is frozen until it lands"
 say "pushed"
 
 code() { curl -s -o /dev/null -w '%{http_code}' --max-time 20 "$1" || printf '000'; }
