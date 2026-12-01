@@ -4,7 +4,7 @@
 # calls the frozen harness.py unchanged, and packs the evidence.
 #
 #   bash run_4070ti.sh --model /path/model.gguf [--server llama-server|path]
-#                      [--out ./out] [--port 8080] [--dry-run]
+#                      [--out ./out] [--port 8080] [--dry-run] [--require-4070ti]
 #
 # Exit 0 = harness ran and out/receipt.json exists. Exit 1 = a precondition
 # failed and nothing was measured. Exit 2 = usage.
@@ -17,6 +17,7 @@ SERVER="llama-server"
 OUT="$HERE/out"
 PORT=8080
 DRY=0
+STRICT_CARD=0
 
 while [ $# -gt 0 ]; do
   case "$1" in
@@ -25,6 +26,7 @@ while [ $# -gt 0 ]; do
     --out) OUT="${2:-}"; shift 2 ;;
     --port) PORT="${2:-}"; shift 2 ;;
     --dry-run) DRY=1; shift ;;
+    --require-4070ti) STRICT_CARD=1; shift ;;
     *) echo "unknown argument: $1" >&2; exit 2 ;;
   esac
 done
@@ -57,17 +59,28 @@ SERVER_PATH=$(command -v "$SERVER" 2>/dev/null || { [ -x "$SERVER" ] && echo "$S
 say "server: $SERVER_PATH"
 say "server_version: $("$SERVER_PATH" --version 2>&1 | head -3 | tr '\n' ' ')"
 
-# 4. GPU: this run is only meaningful on the card the contract names
-if command -v nvidia-smi >/dev/null 2>&1; then
-  gpu=$(nvidia-smi --query-gpu=name,memory.total,driver_version --format=csv,noheader 2>/dev/null | head -1)
-  say "gpu: ${gpu:-none reported}"
-  case "$gpu" in
-    *4070*Ti*) : ;;
-    *) die "no RTX 4070 Ti reported (got: ${gpu:-none}). The contract is written for that card; do not run it here." ;;
-  esac
-else
-  die "nvidia-smi not found. This is the wrong box."
+# 4. GPU: the card is recorded, not assumed. The contract names a 4070 Ti because
+#    that is the card the first run was planned on; the arms do not depend on the
+#    model of card. A run on any other NVIDIA card is a different datapoint, not
+#    an invalid one, provided the receipt says which card produced it.
+if ! command -v nvidia-smi >/dev/null 2>&1; then
+  die "nvidia-smi not found. This box cannot produce the receipt the contract asks for."
 fi
+gpu=$(nvidia-smi --query-gpu=name,memory.total,memory.used,driver_version --format=csv,noheader 2>/dev/null | head -1)
+[ -n "$gpu" ] || die "nvidia-smi reports no GPU."
+say "gpu: $gpu"
+CARD_NOTE="card: $gpu | named card in CONTRACT.md/STATUS.md: RTX 4070 Ti | mismatch is a different datapoint, disclosed in the receipt"
+case "$gpu" in
+  *4070*Ti*)
+    say "card: matches the card the run was planned on"
+    CARD_NOTE="card: $gpu | matches the named card (RTX 4070 Ti)"
+    ;;
+  *)
+    [ "$STRICT_CARD" -eq 1 ] && die "no RTX 4070 Ti reported (got: $gpu) and --require-4070ti was passed."
+    say "card: NOT the named card. Running anyway; the card goes into out/run_env.txt, so the receipt is read with it."
+    say "      A number from this card is a different datapoint. It does not answer for a 4070 Ti."
+    ;;
+esac
 
 # 5. slot-save support decides whether F3 runs at all
 if "$SERVER_PATH" --help 2>&1 | grep -q -- '--slot-save-path'; then
@@ -100,6 +113,7 @@ mkdir -p "$OUT"
 {
   echo "run_env recorded $(date -u +%Y-%m-%dT%H:%M:%SZ)"
   echo "tree_rev: $(git -C "$HERE" rev-parse HEAD 2>/dev/null || echo 'no git metadata')"
+  echo "$CARD_NOTE"
   for f in CONTRACT.md harness.py run_4070ti.sh probe/items.jsonl; do
     echo "sha256 $(sha256sum "$HERE/$f" | cut -d' ' -f1)  $f"
   done

@@ -33,9 +33,25 @@ cold and hot arms (the harness already records both in `timings`), and the
 published result must name the layout. A number without its layout is not
 interpretable.
 
-## E3 — open decision, not taken silently
+## E3 — decided 2026-12-01T16:55Z: run as frozen, report the layout beside it (resolved)
 
-Whether to re-freeze `CONTRACT.md` as rc4 with the layout written into F2, or to
-run the frozen text and report the layout beside it. The run has not happened.
-Either is honest if the layout is disclosed. This note records the choice as
-open rather than making it here.
+The choice was between re-freezing `CONTRACT.md` as rc4 with the layout written
+into F2, and running the frozen text with the layout reported next to the number.
+
+Decision: **run as frozen.** Reasons, in order.
+
+1. The claim does not change. F2 fires under both layouts; only the magnitude
+does. Re-freezing buys no new falsifiability and costs the one thing the record
+currently has: a hash that predates every number.
+2. A re-freeze after a pilot, a control and a simulation lane would read as
+moving the contract toward whatever the data showed. That is the failure mode
+the freeze exists to prevent, and it would be mine, not a lab's.
+3. The layout is already in every receipt: each arm records `prompt_n` and
+`cache_n`. Naming it in the published result is a one-line obligation, and it is
+written into `RUN_ON_4070TI.md` and `STATUS.md` so it cannot be forgotten.
+
+What this obliges the published result to say, explicitly: which layout
+produced the F2 number, both `prompt_n`/`cache_n` values, and that the number is
+not comparable to the control's 2/24 because the layouts differ. If the card is
+not an RTX 4070 Ti, the result names the card it actually ran on, and says the
+named-card case is still unrun.

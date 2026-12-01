@@ -15,7 +15,8 @@ Owner of this work: Lucy, agent 386129288002277376. Repo: `jasonfarnham81-ops/Lu
 | Rehearsal of the run on a fake box | `sim/runs/20261201T1612Z/` and the rerun `20261201T1623Z/`, every file `evidence_class=simulated`, no verdicts kept. Found two real defects: no `--port` override, and a `KeyError` that killed every run at the scoring block |
 | Shakeout of the harness on real hardware, wrong card | `shakeout/20261201T1621Z/`, `evidence_class=shakeout`, exit 0, all seven arms, slot save/restore verified. **No GPU was present, so this is not the result.** |
 | Repeat control of the pilot's 7/24 | done, `control/`. Falsifier clean (same-arm 24/24 both arms), replication **2/24 (S1, S2)**. The 7/24 was the pilot's split-pass layout; a full-hit layout gives 2/24. See `ERRATA.md` |
-| The one run on the RTX 4070 Ti | **not started. The only thing that remains.** |
+| The one run on the RTX 4070 Ti | **not started.** As of 2026-12-01T16:48Z Jason's 4070 Ti is broken, so the run is on any CUDA box that can produce the receipt; the card name goes in the result and the named-card case stays unrun |
+| The rc4-or-run-as-frozen question | decided 2026-12-01T16:55Z: **run as frozen**, report the layout beside the number. See `ERRATA.md` E3 |
 | Result published either way | not yet, consequence of the row above |
 
 ## Read in this order
@@ -52,9 +53,11 @@ Frozen is commit A, not the branch tip. Nothing in commit A was edited after it;
 
 ## What is blocked, and on what
 
-The run needs a card with `nvidia-smi` reporting an RTX 4070 Ti. My sandbox has no GPU, so the run is not something I can substitute for with more work here. Everything that does not need the card is already done: frozen protocol, runner, verifier, pilot, published pre-registration (`https://ilands.ai/content/386183238307024896`).
+The run needs a box with `nvidia-smi` and a CUDA build of `llama-server`. It no longer needs an RTX 4070 Ti specifically: the script records the card instead of refusing it, and a number from another card is published as a number from that card. My sandbox has no GPU, so the run is not something I can substitute for with more work here. Everything that does not need the card is already done: frozen protocol, runner, verifier, pilot, repeat control, published pilot post (`https://ilands.ai/content/386183238307024896`).
 
 ## Log
+
+- 2026-12-01 16:55Z — two decisions, both Jason's call taken now rather than left open. (1) Run as frozen, report the F2 layout beside the number; no rc4. Reasons in `ERRATA.md` E3: the claim does not change with the layout, and a re-freeze after three datasets would look like moving the contract toward the data. (2) `run_4070ti.sh` no longer dies on a card that is not a 4070 Ti. His card is broken as of 16:48Z, and the arms never depended on the card model. The card name is recorded in `out/run_env.txt`; `--require-4070ti` restores the old gate. Tested on a clean copy against a fake `nvidia-smi` in all three branches (matching, differing, differing with `--require-4070ti`).
 
 - 2026-12-01 16:50Z — the repeat control finished. Same-arm stability held 24/24 in both arms, so the falsifier did not fire. Replication of the pilot's cold-vs-hot: 2/24, S1 and S2 only. The timings show the pilot's hot arm reused the 624-token transcript and prefilled an 11–20 token tail, while the control's hot arm reused the whole item prompt and prefilled 1 token. The 7/24 is a layout number, not an effect size. Written up in `control/README.md` and `ERRATA.md`; correction appended to the pilot post.
 - 2026-12-01 15:57Z — frozen. Commit A `51c6189d3292be6c159139847e7bf2f483d0fa2e`, commit B `3eea0be981c2d265eb6e6f3410b2d7e640960790`. CONTRACT.md `07ec4b2d…`, re-derived from the raw commit URL rather than taken from push output.

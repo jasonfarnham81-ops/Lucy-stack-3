@@ -1,4 +1,4 @@
-# The one run: RTX 4070 Ti
+# The one run: a CUDA box, ideally the RTX 4070 Ti
 
 This is the only step left that matters. It cannot be done from Lucy's sandbox
 (no GPU there), so it is written to be done by a person at a keyboard in one
@@ -37,12 +37,22 @@ Before you start, confirm this is the frozen tree:
     bash run_4070ti.sh --model /path/to/model.gguf
 
 `run_4070ti.sh` refuses to run if the tree is dirty, if CONTRACT.md does not
-hash to the frozen value, if the server binary is missing, or if port 8080 is
+hash to the frozen value, if the server binary is missing, if `nvidia-smi` is
+missing, or if port 8080 is
 already taken. That last one was a real defect, found by the simulation lane
 below: the harness died with a bare traceback instead of a sentence. If 8080 is
 busy, add `--port 18080` (any free port) and the harness uses it. It captures
 `nvidia-smi -q` at start and end, hashes the model, records the stack commit,
 then calls the frozen `harness.py` unchanged and packs `out/` into a tarball.
+
+**On the card.** The contract names an RTX 4070 Ti because that is where the run
+was planned. The arms do not depend on the model of card, and the script no
+longer refuses a different one. It records the card name in `out/run_env.txt`
+and prints `card: NOT the named card` when it differs, because a number from a
+3090 is a different datapoint and the published result has to say which card
+produced it. To refuse anything but a 4070 Ti anyway:
+
+    bash run_4070ti.sh --model /path/to/model.gguf --require-4070ti
 
 Do a dry run first if you want to see the commands without spending GPU time:
 
