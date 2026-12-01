@@ -7,7 +7,7 @@ Usage
   python3 harness.py --model ./models/qwen2.5-7b-instruct-q4_k_m.gguf --out ./out
   python3 harness.py --model <gguf> --out ./out --cheap-test   # only the cache test
 """
-import argparse, hashlib, json, os, random, re, signal, subprocess, sys, time, urllib.request
+import argparse, hashlib, json, os, random, re, shutil, signal, subprocess, sys, time, urllib.request
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 PROBE = os.path.join(HERE, "probe")
@@ -172,6 +172,40 @@ def probe_all(srv, prefix_msgs, items, cache, n_predict):
     return out
 
 
+def preflight(server, model, out):
+    """Fail fast, with the exact reason. Returns list of (level, message)."""
+    rows = []
+    rows.append(("ok", "python %s" % sys.version.split()[0]))
+    bin_path = server if os.path.sep in server else shutil.which(server)
+    if bin_path and os.access(bin_path, os.X_OK):
+        rows.append(("ok", "llama-server: %s" % bin_path))
+    else:
+        rows.append(("FATAL", "llama-server not found (looked for %r on PATH)" % server))
+    if os.path.isfile(model):
+        rows.append(("ok", "model: %s (%.1f GB)" % (os.path.abspath(model), os.path.getsize(model) / 2**30)))
+    else:
+        rows.append(("FATAL", "model file missing: %s" % os.path.abspath(model)))
+    smi = shutil.which("nvidia-smi")
+    if smi:
+        q = subprocess.run([smi, "--query-gpu=name,memory.total,memory.used,driver_version",
+                            "--format=csv,noheader"], capture_output=True, text=True)
+        rows.append(("ok", "nvidia-smi: %s" % (q.stdout.strip() or "no GPU reported")))
+    else:
+        rows.append(("FATAL", "nvidia-smi not found; the receipt requires it"))
+    if os.path.isdir(PROBE) and os.path.isfile(os.path.join(PROBE, "items.jsonl")):
+        rows.append(("ok", "probe items present"))
+    else:
+        rows.append(("FATAL", "probe/items.jsonl missing; manifest is incomplete"))
+    try:
+        os.makedirs(out, exist_ok=True)
+        t = os.path.join(out, ".wtest")
+        open(t, "w").write("x"); os.remove(t)
+        rows.append(("ok", "out dir writable: %s" % os.path.abspath(out)))
+    except Exception as e:
+        rows.append(("FATAL", "out dir not writable: %s" % e))
+    return rows
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--model", required=True)
@@ -181,7 +215,16 @@ def main():
     ap.add_argument("--n-predict", type=int, default=160)
     ap.add_argument("--cheap-test", action="store_true")
     ap.add_argument("--slot-name", default="sessionA.bin")
+    ap.add_argument("--preflight-only", action="store_true")
     args = ap.parse_args()
+
+    rows = preflight(args.server, args.model, args.out)
+    fatal = False
+    for level, msg in rows:
+        print("%-5s %s" % (level, msg))
+        fatal = fatal or level == "FATAL"
+    if args.preflight_only or fatal:
+        sys.exit(1 if fatal else 0)
 
     os.makedirs(args.out, exist_ok=True)
     items = load_items()
