@@ -10,7 +10,7 @@ Checks (each prints PASS or FAIL):
   C2 started_utc and finished_utc are present, parse as UTC, and finish after start
   C3 items_sha256 and script_sha256 are present (the probes are pinned)
   C4 arms A, T_cold, T_hot, N, C each carry all 24 frozen items
-  C5 nvidia-smi evidence names a card (nvidia-smi-start.txt in the dir, or run_env.txt)
+  C5 nvidia-smi-start.txt is raw nvidia-smi output that names a card, and is not a stub
   C6 F2 recomputed from the raw arm texts matches the receipt's F2 block
 
 Exit 0 only if every check passes. Exit 1 otherwise. Stdlib only.
@@ -107,21 +107,49 @@ def main():
         print("     K (slot restore) present")
     check("C4 arms complete", not missing, "short: %s" % ", ".join(missing) if missing else "A/T_cold/T_hot/N/C all %d" % N_ITEMS)
 
-    # C5 card named
-    card = None
-    for fn in ("nvidia-smi-start.txt", "run_env.txt"):
-        p = os.path.join(d, fn)
-        if os.path.isfile(p):
-            try:
-                txt = open(p, encoding="utf-8", errors="replace").read()
-            except Exception:
+    # C5 card named, from the raw nvidia-smi output only
+    # harness.py writes `nvidia-smi -q`, whose card line is "Product Name : NVIDIA ...".
+    # Accept the query-gpu csv form and a plain table too, but never the banner line.
+    STUB_MARKERS = ("stub mode", "shakeout mode", "fake nvidia-smi", "no gpu present", "no gpu")
+    BRANDS = r"(?:NVIDIA|AMD|Tesla|GeForce|Quadro|RTX|GTX|A\d{4}|H\d{2}|L\d{2})"
+
+    def find_card(txt):
+        m = re.search(r"Product Name\s*:\s*([^\n]+)", txt)
+        if m:
+            return m.group(1).strip()
+        for line in txt.splitlines():
+            if "NVIDIA-SMI" in line.upper():
                 continue
-            m = re.search(r"^(?:card:?\s*)?((?:NVIDIA|AMD|Tesla|GeForce|Quadro|RTX|GTX|A\d{4}|H\d{2}|L\d{2})[^\n,|]*)", txt, re.M)
+            m = re.search(r"\b(" + BRANDS + r"[^\n,|]*)", line)
             if m:
-                card = m.group(1).strip()
-                print("     card: %s (from %s)" % (card, fn))
-                break
-    check("C5 card named", bool(card), card or "no nvidia-smi-start.txt / run_env.txt with a card name in %s" % d)
+                return m.group(1).strip().rstrip("|").strip()
+        return None
+
+    card, why = None, ""
+    p = os.path.join(d, "nvidia-smi-start.txt")
+    if not os.path.isfile(p):
+        why = "no nvidia-smi-start.txt in %s" % d
+    else:
+        try:
+            txt = open(p, encoding="utf-8", errors="replace").read()
+        except Exception as e:
+            txt, why = "", "cannot read nvidia-smi-start.txt: %s" % e
+        if txt:
+            hit = [m for m in STUB_MARKERS if m in txt.lower()]
+            if hit:
+                why = "nvidia-smi-start.txt is a stub (%r), not a card" % hit[0]
+            else:
+                card = find_card(txt)
+                if not card:
+                    why = "nvidia-smi-start.txt names no card"
+    # run_env.txt is supplementary only: a card name there never satisfies C5 alone,
+    # because the runner writes it and a stub can write a plausible one.
+    re_p = os.path.join(d, "run_env.txt")
+    if os.path.isfile(re_p):
+        m2 = re.search(r"^card:\s*([^\n]+)", open(re_p, encoding="utf-8", errors="replace").read(), re.M)
+        if m2:
+            print("     run_env card: %s (supplementary, not the check)" % m2.group(1).strip())
+    check("C5 card named", bool(card), card or why)
 
     # C6 recompute F2 from raw texts
     tc, th = arms.get("T_cold") or {}, arms.get("T_hot") or {}
