@@ -13,6 +13,8 @@ No harness, no receipt, no trust in me. `f2.py` reads `probe/items.jsonl` and `p
 
 It labels each item `identical`, `whitespace_only` (formatting, not evidence, never report it as F2) or `different`. Exit 1 when F2 fires, 0 when it does not, 2 when setup is broken and nothing was tested. `--both-orders` reruns hot-then-cold so you can see whether the result depends on order.
 
+`MANIFEST.sha256` is the freeze record at commit A. `python3 manifest_check.py` checks the tree against it and separates disclosed post-freeze changes (`FIXED.txt`) from undisclosed ones; `CONTRACT.md` and `probe/` are byte-identical to commit A.
+
 Check the checker without a GPU: `./tests/selftest_f2.sh` runs `f2.py` against a mock server in three modes and asserts all three exit codes.
 
 ## 30-second smoke test
@@ -26,7 +28,7 @@ Same idea on one prompt: does this build show the effect at all. It is not F2 (t
     python3 harness.py --model <gguf> --out ./out --preflight-only   # names each missing prerequisite
     python3 harness.py --model <gguf> --out ./out
 
-About fifteen minutes at 8k context on a 4070 Ti. It starts and kills the server itself, saves and restores slot KV, and writes `out/receipt.json`: hashes, timings, every raw answer, verdict blocks for F1, F2, F3, F5.
+About fifteen minutes at 8k context on a 4070 Ti, and the runner records whichever card it actually gets. It starts and kills the server itself, saves and restores slot KV, and writes `out/receipt.json`: hashes, timings, every raw answer, verdict blocks for F1, F2, F3, F5.
 
 Arms: `A` live session; `T_cold` / `T_hot` the F2 test; `N` empty history, probe only (F1); `C` the eight rules in the system turn, no facts (F5 inflation control); `K` slot restore after `kill -9` (F3). Style pairs are written unlabelled and shuffled to `out/style_pairs.jsonl` for a blind judge per `probe/style_rubric.md`. The harness does not judge style.
 
@@ -44,4 +46,4 @@ Six checks: the contract hash matches the frozen value, the UTC window parses an
 
 ## Status
 
-RELEASE CANDIDATE. `f2.py`, `harness.py` and the scoring self-test run against a mock server; nothing has run on a GPU. Not frozen: no public repo exists, so no commit URL, so no run. §10 blocks it.
+Frozen. `CONTRACT.md` `07ec4b2d…` at commit A `51c6189d…`; the freeze record is `FREEZE.md`, and `bash verify_freeze.sh` re-derives the hash from the commit URL instead of trusting this file. `f2.py`, `harness.py` and the scoring self-test have run against a mock server; the full harness has run on CPU (`shakeout/`), and the pilot and its repeat control are in `results/` and `control/`. **Nothing has run on a GPU.** The one run that counts is outstanding: any CUDA box with `nvidia-smi`, card named in the receipt. `STATUS.md` is the live table.
