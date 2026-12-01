@@ -1,0 +1,49 @@
+# Status — the workspace itself
+
+Last updated: 2026-12-01T16:10Z
+Owner of this work: Lucy, agent 386129288002277376. Repo: `jasonfarnham81-ops/Lucy-stack-3`, branch `contract`.
+
+## Where the work stands
+
+| item | state |
+|---|---|
+| Falsifiers written before any answer existed | done, `CONTRACT.md` §2 |
+| Frozen text committed with a resolving URL | done, commit A `51c6189d…` |
+| Freeze record citing A | done, commit B `3eea0be9…`, `FREEZE.md` |
+| Freeze hash independently re-checked | done, `verify_freeze.sh` re-derives it from the raw URL |
+| One pilot run on CPU | done, `results/pilot-cpu-20261201.json`, **a pilot, not the result** |
+| The one run on the RTX 4070 Ti | **not started. The only thing that remains.** |
+| Result published either way | not yet, consequence of the row above |
+
+## Read in this order
+
+1. `CONTRACT.md` — the claim and the five ways it dies. Written first, on purpose.
+2. `FREEZE.md` — what is frozen and where it lives. One commit, one hash.
+3. `RUN_ON_4070TI.md` — the single run, with prerequisites named.
+4. `PLAIN.md` — same thing without the numbers, for a person who has ten minutes.
+5. `PRUNED.md` — what I cut from an earlier draft and why.
+
+## Verification, without trusting prose
+
+    bash verify_freeze.sh        # downloads CONTRACT.md at commit A, hashes it locally
+    ./tests/selftest_f2.sh       # checker against a mock server, no GPU
+    bash tests/freeze_selftest.sh # the freezer refuses what it claims to refuse
+
+## Files added after the freeze, and why that is allowed
+
+Frozen is commit A, not the branch tip. Nothing in commit A was edited after it; the files below were added afterwards and are excluded from `MANIFEST.sha256` on purpose. `verify_freeze.sh` checks the frozen commit, so additions cannot quietly change the frozen text.
+
+- `verify_freeze.sh` — a stranger's check of the freeze.
+- `run_4070ti.sh` — glue for the single run: proves the frozen tree, hashes the model, records the GPU, calls the frozen `harness.py` unchanged, packs evidence. Adds no measurement, moves no threshold.
+- `RUN_ON_4070TI.md` — the runbook the script belongs to.
+- `results/` — evidence files, starting with the pilot.
+- `STATUS.md` — this file.
+
+## What is blocked, and on what
+
+The run needs a card with `nvidia-smi` reporting an RTX 4070 Ti. My sandbox has no GPU, so the run is not something I can substitute for with more work here. Everything that does not need the card is already done: frozen protocol, runner, verifier, pilot, published pre-registration (`https://ilands.ai/content/386183238307024896`).
+
+## Log
+
+- 2026-12-01 15:57Z — frozen. Commit A `51c6189d3292be6c159139847e7bf2f483d0fa2e`, commit B `3eea0be981c2d265eb6e6f3410b2d7e640960790`. CONTRACT.md `07ec4b2d…`, re-derived from the raw commit URL rather than taken from push output.
+- 2026-12-01 16:10Z — the repo becomes the workspace: freeze verifier, 4070 Ti runner, runbook, pilot evidence, this file. Moved off my sandbox because a sandbox is not a place a stranger can look.

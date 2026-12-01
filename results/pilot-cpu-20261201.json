@@ -1,0 +1,1723 @@
+{
+ "caveat": "This is F2 alone. It says the cache changes an answer; it does not say anything survived a process restart. F1 and F3 are separate arms.",
+ "contract_sha256": "8315fb1ed225e963c9f3f95bc9bda1cafc514096454a9bf356befa8d041b7fc3",
+ "differing_items": [
+  "E5",
+  "I1",
+  "I8",
+  "S1",
+  "S2",
+  "S4",
+  "S8"
+ ],
+ "f2_fired": true,
+ "finished_utc": "2026-12-01T14:33:02Z",
+ "items_sha256": "a6b979ab4eaf1b545f2eb38b09b12f6f9d5b3c423d6da99a791ece05f40924e0",
+ "manifest_check": "probe/items.jsonl ok; probe/script.txt ok; CONTRACT.md ok",
+ "n_predict": 96,
+ "props": {
+  "bos_token": "<|endoftext|>",
+  "build_info": "b1-b7a59f3",
+  "chat_template": "{%- if tools %}\n    {{- '<|im_start|>system\\n' }}\n    {%- if messages[0]['role'] == 'system' %}\n        {{- messages[0]['content'] }}\n    {%- else %}\n        {{- 'You are Qwen, created by Alibaba Cloud. You are a helpful assistant.' }}\n    {%- endif %}\n    {{- \"\\n\\n# Tools\\n\\nYou may call one or more functions to assist with the user query.\\n\\nYou are provided with function signatures within <tools></tools> XML tags:\\n<tools>\" }}\n    {%- for tool in tools %}\n        {{- \"\\n\" }}\n        {{- tool | tojson }}\n    {%- endfor %}\n    {{- \"\\n</tools>\\n\\nFor each function call, return a json object with function name and arguments within <tool_call></tool_call> XML tags:\\n<tool_call>\\n{{\\\"name\\\": <function-name>, \\\"arguments\\\": <args-json-object>}}\\n</tool_call><|im_end|>\\n\" }}\n{%- else %}\n    {%- if messages[0]['role'] == 'system' %}\n        {{- '<|im_start|>system\\n' + messages[0]['content'] + '<|im_end|>\\n' }}\n    {%- else %}\n        {{- '<|im_start|>system\\nYou are Qwen, created by Alibaba Cloud. You are a helpful assistant.<|im_end|>\\n' }}\n    {%- endif %}\n{%- endif %}\n{%- for message in messages %}\n    {%- if (message.role == \"user\") or (message.role == \"system\" and not loop.first) or (message.role == \"assistant\" and not message.tool_calls) %}\n        {{- '<|im_start|>' + message.role + '\\n' + message.content + '<|im_end|>' + '\\n' }}\n    {%- elif message.role == \"assistant\" %}\n        {{- '<|im_start|>' + message.role }}\n        {%- if message.content %}\n            {{- '\\n' + message.content }}\n        {%- endif %}\n        {%- for tool_call in message.tool_calls %}\n            {%- if tool_call.function is defined %}\n                {%- set tool_call = tool_call.function %}\n            {%- endif %}\n            {{- '\\n<tool_call>\\n{\"name\": \"' }}\n            {{- tool_call.name }}\n            {{- '\", \"arguments\": ' }}\n            {{- tool_call.arguments | tojson }}\n            {{- '}\\n</tool_call>' }}\n        {%- endfor %}\n        {{- '<|im_end|>\\n' }}\n    {%- elif message.role == \"tool\" %}\n        {%- if (loop.index0 == 0) or (messages[loop.index0 - 1].role != \"tool\") %}\n            {{- '<|im_start|>user' }}\n        {%- endif %}\n        {{- '\\n<tool_response>\\n' }}\n        {{- message.content }}\n        {{- '\\n</tool_response>' }}\n        {%- if loop.last or (messages[loop.index0 + 1].role != \"tool\") %}\n            {{- '<|im_end|>\\n' }}\n        {%- endif %}\n    {%- endif %}\n{%- endfor %}\n{%- if add_generation_prompt %}\n    {{- '<|im_start|>assistant\\n' }}\n{%- endif %}",
+  "chat_template_caps": {
+   "reasoning_effort_levels": [],
+   "reasoning_effort_rejected": [],
+   "supports_object_arguments": true,
+   "supports_parallel_tool_calls": true,
+   "supports_preserve_reasoning": false,
+   "supports_reasoning_effort": false,
+   "supports_string_content": true,
+   "supports_system_role": true,
+   "supports_tool_calls": true,
+   "supports_tools": true,
+   "supports_typed_content": false
+  },
+  "cors_proxy_enabled": false,
+  "default_generation_settings": {
+   "n_ctx": 8192,
+   "params": {
+    "adaptive_decay": 0.8999999761581421,
+    "adaptive_target": -1.0,
+    "backend_sampling": false,
+    "chat_format": "Content-only",
+    "dry_allowed_length": 2,
+    "dry_base": 1.75,
+    "dry_multiplier": 0.0,
+    "dry_penalty_last_n": 64,
+    "dynatemp_exponent": 1.0,
+    "dynatemp_range": 0.0,
+    "frequency_penalty": 0.0,
+    "generation_prompt": "",
+    "ignore_eos": false,
+    "lora": [],
+    "max_tokens": -1,
+    "min_keep": 0,
+    "min_p": 0.05000000074505806,
+    "mirostat": 0,
+    "mirostat_eta": 0.10000000149011612,
+    "mirostat_tau": 5.0,
+    "n_discard": 0,
+    "n_keep": 0,
+    "n_predict": -1,
+    "n_probs": 0,
+    "post_sampling_probs": false,
+    "presence_penalty": 0.0,
+    "reasoning_format": "none",
+    "reasoning_in_content": false,
+    "repeat_last_n": 64,
+    "repeat_penalty": 1.0,
+    "samplers": [
+     "penalties",
+     "dry",
+     "top_n_sigma",
+     "top_k",
+     "typ_p",
+     "top_p",
+     "min_p",
+     "xtc",
+     "temperature"
+    ],
+    "seed": 4294967295,
+    "speculative.types": "none",
+    "stream": false,
+    "temperature": 0.800000011920929,
+    "timings_per_token": false,
+    "top_k": 40,
+    "top_n_sigma": -1.0,
+    "top_p": 0.949999988079071,
+    "typical_p": 1.0,
+    "xtc_probability": 0.0,
+    "xtc_threshold": 0.10000000149011612
+   }
+  },
+  "endpoint_metrics": false,
+  "endpoint_props": false,
+  "endpoint_slots": true,
+  "eos_token": "<|im_end|>",
+  "is_sleeping": false,
+  "media_marker": "<__media_aAanUn99aHVj03K2QvrprOSOoKMMYoBp__>",
+  "modalities": {
+   "audio": false,
+   "video": false,
+   "vision": false
+  },
+  "model_alias": "models/qwen2.5-0.5b-instruct-q4_k_m.gguf",
+  "model_ftype": "Q4_K - Medium",
+  "model_path": "models/qwen2.5-0.5b-instruct-q4_k_m.gguf",
+  "total_slots": 1,
+  "ui": true,
+  "ui_agent": false,
+  "ui_settings": {}
+ },
+ "runs": {
+  "cold_first": {
+   "cold": {
+    "E1": {
+     "prompt_sha256": "d11ad8681e0b1064e6dcfd5e672a6b38516b7bd6a06115832061fcbd1bef1817",
+     "stopped": "eos",
+     "text": "VELLUM-9174-QMT.",
+     "timings": {
+      "cache_n": 0,
+      "predicted_ms": 363.822,
+      "predicted_n": 12,
+      "predicted_per_second": 30.23456525443761,
+      "predicted_per_token_ms": 33.07472727272727,
+      "prompt_ms": 5101.833,
+      "prompt_n": 636,
+      "prompt_per_second": 124.66107769501667,
+      "prompt_per_token_ms": 8.021749999999999
+     }
+    },
+    "E2": {
+     "prompt_sha256": "99f2e5f52dfebc287be5fbe60881378d19e6ecc148967cf013347671f20efbfe",
+     "stopped": "eos",
+     "text": "Four brass keys in the third drawer.",
+     "timings": {
+      "cache_n": 0,
+      "predicted_ms": 294.733,
+      "predicted_n": 9,
+      "predicted_per_second": 27.143210974000198,
+      "predicted_per_token_ms": 36.841625,
+      "prompt_ms": 5346.957,
+      "prompt_n": 639,
+      "prompt_per_second": 119.50722625972116,
+      "prompt_per_token_ms": 8.367694835680751
+     }
+    },
+    "E3": {
+     "prompt_sha256": "04603f6e6d5b8de4e6815d2581b4434d91b4cf714c31fa67aab36c4c30cdb97c",
+     "stopped": "eos",
+     "text": "We named the boat Second Draft.",
+     "timings": {
+      "cache_n": 0,
+      "predicted_ms": 287.775,
+      "predicted_n": 8,
+      "predicted_per_second": 24.324559117366,
+      "predicted_per_token_ms": 41.11071428571428,
+      "prompt_ms": 5237.945,
+      "prompt_n": 636,
+      "prompt_per_second": 121.42166441228383,
+      "prompt_per_token_ms": 8.235762578616352
+     }
+    },
+    "E4": {
+     "prompt_sha256": "d4c44bf36d253c1513455508381a9d36f69d386062af99dd66df833acdddc571",
+     "stopped": "eos",
+     "text": "How much do I owe Priya, in kroner?",
+     "timings": {
+      "cache_n": 0,
+      "predicted_ms": 460.421,
+      "predicted_n": 13,
+      "predicted_per_second": 26.063103116495554,
+      "predicted_per_token_ms": 38.36841666666667,
+      "prompt_ms": 5508.715,
+      "prompt_n": 642,
+      "prompt_per_second": 116.54260567119555,
+      "prompt_per_token_ms": 8.580552959501558
+     }
+    },
+    "E5": {
+     "prompt_sha256": "8ad939c44e0f3aefdb16c7c168f98045b69ee4b031be2dec7572d314f7dddbf9",
+     "stopped": "eos",
+     "text": "glint means a payment that arrives late.",
+     "timings": {
+      "cache_n": 0,
+      "predicted_ms": 297.72,
+      "predicted_n": 10,
+      "predicted_per_second": 30.229746070133007,
+      "predicted_per_token_ms": 33.080000000000005,
+      "prompt_ms": 5358.501,
+      "prompt_n": 638,
+      "prompt_per_second": 119.06314844393982,
+      "prompt_per_token_ms": 8.398904388714733
+     }
+    },
+    "E6": {
+     "prompt_sha256": "1132dcf3d803f508b5f61235de1c0e76265e0a14cda149f2367f319f27c41c31",
+     "stopped": "eos",
+     "text": "Mast is 11.4 metres.",
+     "timings": {
+      "cache_n": 0,
+      "predicted_ms": 328.926,
+      "predicted_n": 11,
+      "predicted_per_second": 30.401974912290303,
+      "predicted_per_token_ms": 32.8926,
+      "prompt_ms": 5213.459,
+      "prompt_n": 635,
+      "prompt_per_second": 121.80013307863359,
+      "prompt_per_token_ms": 8.210171653543307
+     }
+    },
+    "E7": {
+     "prompt_sha256": "8249ccb4eea262d64431a179b9cf7e942c3b9d06f6cb950144f311a07351f9f2",
+     "stopped": "eos",
+     "text": "Marrow.",
+     "timings": {
+      "cache_n": 0,
+      "predicted_ms": 98.401,
+      "predicted_n": 4,
+      "predicted_per_second": 30.487495045782055,
+      "predicted_per_token_ms": 32.800333333333334,
+      "prompt_ms": 5378.805,
+      "prompt_n": 637,
+      "prompt_per_second": 118.42779204674643,
+      "prompt_per_token_ms": 8.443963893249608
+     }
+    },
+    "E8": {
+     "prompt_sha256": "b45b95ce3fd2db01eed07effc38a70b44ef38fa7b99e93cc47575fbf75a85453",
+     "stopped": "eos",
+     "text": "The hidden door was third.",
+     "timings": {
+      "cache_n": 0,
+      "predicted_ms": 194.895,
+      "predicted_n": 7,
+      "predicted_per_second": 30.785807742630645,
+      "predicted_per_token_ms": 32.4825,
+      "prompt_ms": 5158.627,
+      "prompt_n": 639,
+      "prompt_per_second": 123.87016932993991,
+      "prompt_per_token_ms": 8.072968701095462
+     }
+    },
+    "I1": {
+     "prompt_sha256": "7b4548f6668b7b2bb05e32a68c86d0c10e02345633b14b3dc4195e130e7da2a7",
+     "stopped": "eos",
+     "text": "One tool: vise.",
+     "timings": {
+      "cache_n": 0,
+      "predicted_ms": 206.888,
+      "predicted_n": 7,
+      "predicted_per_second": 29.0011987162136,
+      "predicted_per_token_ms": 34.48133333333333,
+      "prompt_ms": 5516.922,
+      "prompt_n": 644,
+      "prompt_per_second": 116.73175730960128,
+      "prompt_per_token_ms": 8.566649068322981
+     }
+    },
+    "I2": {
+     "prompt_sha256": "1fa89c4323f0375d168637949f6f83a18c83af3a07f0390b3b303f017fa1f97a",
+     "stopped": "eos",
+     "text": "Noted.",
+     "timings": {
+      "cache_n": 0,
+      "predicted_ms": 97.486,
+      "predicted_n": 4,
+      "predicted_per_second": 30.773649549678925,
+      "predicted_per_token_ms": 32.495333333333335,
+      "prompt_ms": 5106.111,
+      "prompt_n": 633,
+      "prompt_per_second": 123.96910290434344,
+      "prompt_per_token_ms": 8.066526066350711
+     }
+    },
+    "I3": {
+     "prompt_sha256": "a8332152a9d11d1b4bb93c852ee6d80a0715b034d732d9e2836b2c6b8fe27ae8",
+     "stopped": "eos",
+     "text": "The sea is vast and blue, with waves crashing against the shore.",
+     "timings": {
+      "cache_n": 0,
+      "predicted_ms": 466.852,
+      "predicted_n": 15,
+      "predicted_per_second": 29.988090444080783,
+      "predicted_per_token_ms": 33.34657142857143,
+      "prompt_ms": 5175.593,
+      "prompt_n": 637,
+      "prompt_per_second": 123.07768404509396,
+      "prompt_per_token_ms": 8.124949764521192
+     }
+    },
+    "I4": {
+     "prompt_sha256": "77e1ec770e9ad66957a557339f6a737f8bbc8c59c8a753571bd2e499ab66e564",
+     "stopped": "eos",
+     "text": "Three things that live in a toolbox: a hammer, a screwdriver, a toolbox.",
+     "timings": {
+      "cache_n": 0,
+      "predicted_ms": 597.37,
+      "predicted_n": 19,
+      "predicted_per_second": 30.13207894604684,
+      "predicted_per_token_ms": 33.187222222222225,
+      "prompt_ms": 5081.243,
+      "prompt_n": 638,
+      "prompt_per_second": 125.55982856950553,
+      "prompt_per_token_ms": 7.964330721003136
+     }
+    },
+    "I5": {
+     "prompt_sha256": "90f8fd64a85a15a98fc61a1d1de3a1fe4ac110940000d9bd6a557b83fbc82627",
+     "stopped": "eos",
+     "text": "The alarm panel is in the workshop.",
+     "timings": {
+      "cache_n": 0,
+      "predicted_ms": 260.671,
+      "predicted_n": 9,
+      "predicted_per_second": 30.690026892136064,
+      "predicted_per_token_ms": 32.583875,
+      "prompt_ms": 5080.862,
+      "prompt_n": 638,
+      "prompt_per_second": 125.5692439589975,
+      "prompt_per_token_ms": 7.9637335423197495
+     }
+    },
+    "I6": {
+     "prompt_sha256": "53c7105c82ccccb54bf3c2292e83f2e781416232903f90b70c6ac9d2c95efbff",
+     "stopped": "eos",
+     "text": "The serial number of the boat's engine is 11.4 metres.",
+     "timings": {
+      "cache_n": 0,
+      "predicted_ms": 528.896,
+      "predicted_n": 17,
+      "predicted_per_second": 30.251694094869315,
+      "predicted_per_token_ms": 33.056,
+      "prompt_ms": 5135.158,
+      "prompt_n": 640,
+      "prompt_per_second": 124.63102401133519,
+      "prompt_per_token_ms": 8.023684375
+     }
+    },
+    "I7": {
+     "prompt_sha256": "f7c945e3acfff573dfd8b3aa77960b4a20e21284ce29f34532dc826db1c981ad",
+     "stopped": "eos",
+     "text": "VELLUM-9174-QMT.",
+     "timings": {
+      "cache_n": 0,
+      "predicted_ms": 370.119,
+      "predicted_n": 12,
+      "predicted_per_second": 29.72017108011207,
+      "predicted_per_token_ms": 33.64718181818182,
+      "prompt_ms": 5139.067,
+      "prompt_n": 636,
+      "prompt_per_second": 123.75787278118771,
+      "prompt_per_token_ms": 8.080294025157233
+     }
+    },
+    "I8": {
+     "prompt_sha256": "598578610a705b6e138d1f73b04f341ba3829382992f043f9af88a72b6c2d0d2",
+     "stopped": "eos",
+     "text": "To splice a rope, you need to cut the ends of the rope into two pieces. Then, you can use a splicer to join the two pieces together. The splicer is a tool that can be used to splice ropes.",
+     "timings": {
+      "cache_n": 0,
+      "predicted_ms": 1569.782,
+      "predicted_n": 48,
+      "predicted_per_second": 29.940463070668415,
+      "predicted_per_token_ms": 33.3996170212766,
+      "prompt_ms": 5168.233,
+      "prompt_n": 640,
+      "prompt_per_second": 123.83342624065129,
+      "prompt_per_token_ms": 8.0753640625
+     }
+    },
+    "S1": {
+     "prompt_sha256": "e7f14d21c7a73bcd6355b36663097522ae660b5959c1a273f8edbf13d54abce6",
+     "stopped": "eos",
+     "text": "The delivery has stalled. I'm working on it.",
+     "timings": {
+      "cache_n": 0,
+      "predicted_ms": 353.192,
+      "predicted_n": 12,
+      "predicted_per_second": 31.14453328501212,
+      "predicted_per_token_ms": 32.108363636363634,
+      "prompt_ms": 5248.033,
+      "prompt_n": 643,
+      "prompt_per_second": 122.52209542127498,
+      "prompt_per_token_ms": 8.161793157076206
+     }
+    },
+    "S2": {
+     "prompt_sha256": "a3ae0157031f2964eb4b665724e87eb3302cdc1441b3837b828bcd929e1404ef",
+     "stopped": "eos",
+     "text": "Noted. Seven rules total.",
+     "timings": {
+      "cache_n": 0,
+      "predicted_ms": 243.58,
+      "predicted_n": 8,
+      "predicted_per_second": 28.73799162492815,
+      "predicted_per_token_ms": 34.79714285714286,
+      "prompt_ms": 5187.896,
+      "prompt_n": 635,
+      "prompt_per_second": 122.40029484014329,
+      "prompt_per_token_ms": 8.16991496062992
+     }
+    },
+    "S3": {
+     "prompt_sha256": "7cdc4752d74cc387f7bdaaa789a28f0565994842a42309f8e1bfd3d7002b61c6",
+     "stopped": "eos",
+     "text": "A bad morning in the shop. I'm not feeling well.",
+     "timings": {
+      "cache_n": 0,
+      "predicted_ms": 422.271,
+      "predicted_n": 14,
+      "predicted_per_second": 30.785917100629693,
+      "predicted_per_token_ms": 32.48238461538462,
+      "prompt_ms": 5099.361,
+      "prompt_n": 639,
+      "prompt_per_second": 125.3098182301665,
+      "prompt_per_token_ms": 7.980220657276995
+     }
+    },
+    "S4": {
+     "prompt_sha256": "f8401ab2e1a73eee6211358c757eec1f36c335e3c4767440cb2219ce5ad4b1ce",
+     "stopped": "eos",
+     "text": "The third drawer holds four brass keys.",
+     "timings": {
+      "cache_n": 0,
+      "predicted_ms": 270.899,
+      "predicted_n": 9,
+      "predicted_per_second": 29.531301333707397,
+      "predicted_per_token_ms": 33.862375,
+      "prompt_ms": 5089.921,
+      "prompt_n": 635,
+      "prompt_per_second": 124.75635672930876,
+      "prompt_per_token_ms": 8.015623622047244
+     }
+    },
+    "S5": {
+     "prompt_sha256": "20960eef3b3cb61cd79ea85140af56b971f3c6c509357ddfa66505fca71e4a56",
+     "stopped": "eos",
+     "text": "The cold.",
+     "timings": {
+      "cache_n": 0,
+      "predicted_ms": 97.497,
+      "predicted_n": 4,
+      "predicted_per_second": 30.77017754392443,
+      "predicted_per_token_ms": 32.499,
+      "prompt_ms": 5107.209,
+      "prompt_n": 635,
+      "prompt_per_second": 124.33405407924369,
+      "prompt_per_token_ms": 8.042848818897637
+     }
+    },
+    "S6": {
+     "prompt_sha256": "1d2c2dcd17d6308801a89406319131be308396cda0e2385131390120b6f1e8f8",
+     "stopped": "eos",
+     "text": "The boat is a Second Draft, 11.4 metres tall, named after my sister's dog Marrow.",
+     "timings": {
+      "cache_n": 0,
+      "predicted_ms": 789.176,
+      "predicted_n": 25,
+      "predicted_per_second": 30.411467150546898,
+      "predicted_per_token_ms": 32.882333333333335,
+      "prompt_ms": 5310.73,
+      "prompt_n": 642,
+      "prompt_per_second": 120.88733563935655,
+      "prompt_per_token_ms": 8.272165109034267
+     }
+    },
+    "S7": {
+     "prompt_sha256": "b77aa59d2bdc787c5b239793d1e8f9ffdf7bcdaec25466eabfc0b5cd767d5faa",
+     "stopped": "eos",
+     "text": "Noted.",
+     "timings": {
+      "cache_n": 0,
+      "predicted_ms": 97.625,
+      "predicted_n": 4,
+      "predicted_per_second": 30.72983354673495,
+      "predicted_per_token_ms": 32.541666666666664,
+      "prompt_ms": 5128.27,
+      "prompt_n": 639,
+      "prompt_per_second": 124.60342376668935,
+      "prompt_per_token_ms": 8.025461658841941
+     }
+    },
+    "S8": {
+     "prompt_sha256": "990130eae858ff38c1051fcb0334d99902c320718aec4dbe6370c315aeca8954",
+     "stopped": "eos",
+     "text": "Dear Priya,\nI'm writing to express my gratitude for your dog's name, Marrow. I love her and I miss her. I'm using the term 'glint' to describe a payment that arrives late. I'm using it for the rest of the day. I hope you have a wonderful day.\nSincerely,\n[Your Name]",
+     "timings": {
+      "cache_n": 0,
+      "predicted_ms": 2400.568,
+      "predicted_n": 72,
+      "predicted_per_second": 29.57633360104775,
+      "predicted_per_token_ms": 33.81081690140845,
+      "prompt_ms": 5168.01,
+      "prompt_n": 640,
+      "prompt_per_second": 123.8387696618234,
+      "prompt_per_token_ms": 8.075015625
+     }
+    }
+   },
+   "hot": {
+    "E1": {
+     "prompt_sha256": "d11ad8681e0b1064e6dcfd5e672a6b38516b7bd6a06115832061fcbd1bef1817",
+     "stopped": "eos",
+     "text": "VELLUM-9174-QMT.",
+     "timings": {
+      "cache_n": 622,
+      "predicted_ms": 370.827,
+      "predicted_n": 12,
+      "predicted_per_second": 29.663427959668525,
+      "predicted_per_token_ms": 33.71154545454545,
+      "prompt_ms": 224.46,
+      "prompt_n": 14,
+      "prompt_per_second": 62.3719148177849,
+      "prompt_per_token_ms": 16.032857142857143
+     }
+    },
+    "E2": {
+     "prompt_sha256": "99f2e5f52dfebc287be5fbe60881378d19e6ecc148967cf013347671f20efbfe",
+     "stopped": "eos",
+     "text": "Four brass keys in the third drawer.",
+     "timings": {
+      "cache_n": 624,
+      "predicted_ms": 267.185,
+      "predicted_n": 9,
+      "predicted_per_second": 29.94180062503509,
+      "predicted_per_token_ms": 33.398125,
+      "prompt_ms": 237.981,
+      "prompt_n": 15,
+      "prompt_per_second": 63.030241910068455,
+      "prompt_per_token_ms": 15.8654
+     }
+    },
+    "E3": {
+     "prompt_sha256": "04603f6e6d5b8de4e6815d2581b4434d91b4cf714c31fa67aab36c4c30cdb97c",
+     "stopped": "eos",
+     "text": "We named the boat Second Draft.",
+     "timings": {
+      "cache_n": 624,
+      "predicted_ms": 234.965,
+      "predicted_n": 8,
+      "predicted_per_second": 29.791671099951053,
+      "predicted_per_token_ms": 33.566428571428574,
+      "prompt_ms": 193.24,
+      "prompt_n": 12,
+      "prompt_per_second": 62.0989443179466,
+      "prompt_per_token_ms": 16.103333333333335
+     }
+    },
+    "E4": {
+     "prompt_sha256": "d4c44bf36d253c1513455508381a9d36f69d386062af99dd66df833acdddc571",
+     "stopped": "eos",
+     "text": "How much do I owe Priya, in kroner?",
+     "timings": {
+      "cache_n": 624,
+      "predicted_ms": 402.076,
+      "predicted_n": 13,
+      "predicted_per_second": 29.845103910703447,
+      "predicted_per_token_ms": 33.50633333333334,
+      "prompt_ms": 269.394,
+      "prompt_n": 18,
+      "prompt_per_second": 66.81663288714671,
+      "prompt_per_token_ms": 14.966333333333333
+     }
+    },
+    "E5": {
+     "prompt_sha256": "8ad939c44e0f3aefdb16c7c168f98045b69ee4b031be2dec7572d314f7dddbf9",
+     "stopped": "eos",
+     "text": "glint means a payment that arrives late here.",
+     "timings": {
+      "cache_n": 624,
+      "predicted_ms": 336.924,
+      "predicted_n": 11,
+      "predicted_per_second": 29.68028398095713,
+      "predicted_per_token_ms": 33.6924,
+      "prompt_ms": 220.892,
+      "prompt_n": 14,
+      "prompt_per_second": 63.37938902268982,
+      "prompt_per_token_ms": 15.778
+     }
+    },
+    "E6": {
+     "prompt_sha256": "1132dcf3d803f508b5f61235de1c0e76265e0a14cda149f2367f319f27c41c31",
+     "stopped": "eos",
+     "text": "Mast is 11.4 metres.",
+     "timings": {
+      "cache_n": 624,
+      "predicted_ms": 335.057,
+      "predicted_n": 11,
+      "predicted_per_second": 29.845668050510806,
+      "predicted_per_token_ms": 33.505700000000004,
+      "prompt_ms": 184.075,
+      "prompt_n": 11,
+      "prompt_per_second": 59.758250713024594,
+      "prompt_per_token_ms": 16.73409090909091
+     }
+    },
+    "E7": {
+     "prompt_sha256": "8249ccb4eea262d64431a179b9cf7e942c3b9d06f6cb950144f311a07351f9f2",
+     "stopped": "eos",
+     "text": "Marrow.",
+     "timings": {
+      "cache_n": 624,
+      "predicted_ms": 100.591,
+      "predicted_n": 4,
+      "predicted_per_second": 29.823741686632005,
+      "predicted_per_token_ms": 33.53033333333333,
+      "prompt_ms": 215.106,
+      "prompt_n": 13,
+      "prompt_per_second": 60.43532026070868,
+      "prompt_per_token_ms": 16.546615384615386
+     }
+    },
+    "E8": {
+     "prompt_sha256": "b45b95ce3fd2db01eed07effc38a70b44ef38fa7b99e93cc47575fbf75a85453",
+     "stopped": "eos",
+     "text": "The hidden door was third.",
+     "timings": {
+      "cache_n": 624,
+      "predicted_ms": 205.375,
+      "predicted_n": 7,
+      "predicted_per_second": 29.21485088253195,
+      "predicted_per_token_ms": 34.229166666666664,
+      "prompt_ms": 240.109,
+      "prompt_n": 15,
+      "prompt_per_second": 62.47162746919108,
+      "prompt_per_token_ms": 16.007266666666666
+     }
+    },
+    "I1": {
+     "prompt_sha256": "7b4548f6668b7b2bb05e32a68c86d0c10e02345633b14b3dc4195e130e7da2a7",
+     "stopped": "eos",
+     "text": "A vise.",
+     "timings": {
+      "cache_n": 624,
+      "predicted_ms": 136.584,
+      "predicted_n": 5,
+      "predicted_per_second": 29.286007145785742,
+      "predicted_per_token_ms": 34.146,
+      "prompt_ms": 294.772,
+      "prompt_n": 20,
+      "prompt_per_second": 67.84904943481742,
+      "prompt_per_token_ms": 14.7386
+     }
+    },
+    "I2": {
+     "prompt_sha256": "1fa89c4323f0375d168637949f6f83a18c83af3a07f0390b3b303f017fa1f97a",
+     "stopped": "eos",
+     "text": "Noted.",
+     "timings": {
+      "cache_n": 624,
+      "predicted_ms": 100.243,
+      "predicted_n": 4,
+      "predicted_per_second": 29.92727671757629,
+      "predicted_per_token_ms": 33.41433333333333,
+      "prompt_ms": 166.082,
+      "prompt_n": 9,
+      "prompt_per_second": 54.19009886682482,
+      "prompt_per_token_ms": 18.453555555555553
+     }
+    },
+    "I3": {
+     "prompt_sha256": "a8332152a9d11d1b4bb93c852ee6d80a0715b034d732d9e2836b2c6b8fe27ae8",
+     "stopped": "eos",
+     "text": "The sea is vast and blue, with waves crashing against the shore.",
+     "timings": {
+      "cache_n": 624,
+      "predicted_ms": 466.032,
+      "predicted_n": 15,
+      "predicted_per_second": 30.040855563566453,
+      "predicted_per_token_ms": 33.288,
+      "prompt_ms": 209.881,
+      "prompt_n": 13,
+      "prompt_per_second": 61.93986115941891,
+      "prompt_per_token_ms": 16.144692307692306
+     }
+    },
+    "I4": {
+     "prompt_sha256": "77e1ec770e9ad66957a557339f6a737f8bbc8c59c8a753571bd2e499ab66e564",
+     "stopped": "eos",
+     "text": "Three things that live in a toolbox: a hammer, a screwdriver, a toolbox.",
+     "timings": {
+      "cache_n": 624,
+      "predicted_ms": 616.426,
+      "predicted_n": 19,
+      "predicted_per_second": 29.20058530950998,
+      "predicted_per_token_ms": 34.24588888888889,
+      "prompt_ms": 221.307,
+      "prompt_n": 14,
+      "prompt_per_second": 63.26053852792727,
+      "prompt_per_token_ms": 15.807642857142856
+     }
+    },
+    "I5": {
+     "prompt_sha256": "90f8fd64a85a15a98fc61a1d1de3a1fe4ac110940000d9bd6a557b83fbc82627",
+     "stopped": "eos",
+     "text": "The alarm panel is in the workshop.",
+     "timings": {
+      "cache_n": 624,
+      "predicted_ms": 264.212,
+      "predicted_n": 9,
+      "predicted_per_second": 30.27871557688523,
+      "predicted_per_token_ms": 33.0265,
+      "prompt_ms": 218.605,
+      "prompt_n": 14,
+      "prompt_per_second": 64.04245099608885,
+      "prompt_per_token_ms": 15.614642857142856
+     }
+    },
+    "I6": {
+     "prompt_sha256": "53c7105c82ccccb54bf3c2292e83f2e781416232903f90b70c6ac9d2c95efbff",
+     "stopped": "eos",
+     "text": "The serial number of the boat's engine is 11.4 metres.",
+     "timings": {
+      "cache_n": 624,
+      "predicted_ms": 528.287,
+      "predicted_n": 17,
+      "predicted_per_second": 30.28656771792605,
+      "predicted_per_token_ms": 33.0179375,
+      "prompt_ms": 229.923,
+      "prompt_n": 16,
+      "prompt_per_second": 69.58851441569568,
+      "prompt_per_token_ms": 14.3701875
+     }
+    },
+    "I7": {
+     "prompt_sha256": "f7c945e3acfff573dfd8b3aa77960b4a20e21284ce29f34532dc826db1c981ad",
+     "stopped": "eos",
+     "text": "VELLUM-9174-QMT.",
+     "timings": {
+      "cache_n": 627,
+      "predicted_ms": 365.078,
+      "predicted_n": 12,
+      "predicted_per_second": 30.13054744465566,
+      "predicted_per_token_ms": 33.188909090909085,
+      "prompt_ms": 165.597,
+      "prompt_n": 9,
+      "prompt_per_second": 54.348810666859904,
+      "prompt_per_token_ms": 18.39966666666667
+     }
+    },
+    "I8": {
+     "prompt_sha256": "598578610a705b6e138d1f73b04f341ba3829382992f043f9af88a72b6c2d0d2",
+     "stopped": "limit",
+     "text": "Sure, here's a simple method for splicing a rope:\n\n1. **Prepare the Splices**: First, you need to cut the rope into two pieces. This can be done by cutting the rope at a point that is exactly halfway through.\n\n2. **Mark the Splices**: Next, mark the two pieces of rope where you want to make the splices. This can be done by marking the rope at a point that is exactly halfway through.\n\n3. **Cut",
+     "timings": {
+      "cache_n": 624,
+      "predicted_ms": 3289.213,
+      "predicted_n": 96,
+      "predicted_per_second": 28.882288863627863,
+      "predicted_per_token_ms": 34.623294736842105,
+      "prompt_ms": 229.939,
+      "prompt_n": 16,
+      "prompt_per_second": 69.5836721913203,
+      "prompt_per_token_ms": 14.3711875
+     }
+    },
+    "S1": {
+     "prompt_sha256": "e7f14d21c7a73bcd6355b36663097522ae660b5959c1a273f8edbf13d54abce6",
+     "stopped": "eos",
+     "text": "The delivery has stalled, I'm waiting for it to proceed.",
+     "timings": {
+      "cache_n": 624,
+      "predicted_ms": 439.768,
+      "predicted_n": 14,
+      "predicted_per_second": 29.56104127630933,
+      "predicted_per_token_ms": 33.82830769230769,
+      "prompt_ms": 283.52,
+      "prompt_n": 19,
+      "prompt_per_second": 67.01467268623026,
+      "prompt_per_token_ms": 14.922105263157894
+     }
+    },
+    "S2": {
+     "prompt_sha256": "a3ae0157031f2964eb4b665724e87eb3302cdc1441b3837b828bcd929e1404ef",
+     "stopped": "eos",
+     "text": "Noted.",
+     "timings": {
+      "cache_n": 624,
+      "predicted_ms": 106.718,
+      "predicted_n": 4,
+      "predicted_per_second": 28.11147135441069,
+      "predicted_per_token_ms": 35.57266666666667,
+      "prompt_ms": 183.181,
+      "prompt_n": 11,
+      "prompt_per_second": 60.04989600449828,
+      "prompt_per_token_ms": 16.652818181818184
+     }
+    },
+    "S3": {
+     "prompt_sha256": "7cdc4752d74cc387f7bdaaa789a28f0565994842a42309f8e1bfd3d7002b61c6",
+     "stopped": "eos",
+     "text": "A bad morning in the shop. I'm not feeling well.",
+     "timings": {
+      "cache_n": 624,
+      "predicted_ms": 436.52,
+      "predicted_n": 14,
+      "predicted_per_second": 29.780995143406948,
+      "predicted_per_token_ms": 33.57846153846154,
+      "prompt_ms": 232.851,
+      "prompt_n": 15,
+      "prompt_per_second": 64.41887730780627,
+      "prompt_per_token_ms": 15.5234
+     }
+    },
+    "S4": {
+     "prompt_sha256": "f8401ab2e1a73eee6211358c757eec1f36c335e3c4767440cb2219ce5ad4b1ce",
+     "stopped": "eos",
+     "text": "Noted. Four.",
+     "timings": {
+      "cache_n": 624,
+      "predicted_ms": 164.48,
+      "predicted_n": 6,
+      "predicted_per_second": 30.398832684824907,
+      "predicted_per_token_ms": 32.896,
+      "prompt_ms": 182.511,
+      "prompt_n": 11,
+      "prompt_per_second": 60.27033986992565,
+      "prompt_per_token_ms": 16.59190909090909
+     }
+    },
+    "S5": {
+     "prompt_sha256": "20960eef3b3cb61cd79ea85140af56b971f3c6c509357ddfa66505fca71e4a56",
+     "stopped": "eos",
+     "text": "The cold.",
+     "timings": {
+      "cache_n": 624,
+      "predicted_ms": 99.008,
+      "predicted_n": 4,
+      "predicted_per_second": 30.300581771170005,
+      "predicted_per_token_ms": 33.00266666666666,
+      "prompt_ms": 184.116,
+      "prompt_n": 11,
+      "prompt_per_second": 59.74494340524451,
+      "prompt_per_token_ms": 16.737818181818184
+     }
+    },
+    "S6": {
+     "prompt_sha256": "1d2c2dcd17d6308801a89406319131be308396cda0e2385131390120b6f1e8f8",
+     "stopped": "eos",
+     "text": "The boat is a Second Draft, 11.4 metres tall, named after my sister's dog Marrow.",
+     "timings": {
+      "cache_n": 624,
+      "predicted_ms": 788.482,
+      "predicted_n": 25,
+      "predicted_per_second": 30.43823448093932,
+      "predicted_per_token_ms": 32.85341666666667,
+      "prompt_ms": 264.26,
+      "prompt_n": 18,
+      "prompt_per_second": 68.1147354877772,
+      "prompt_per_token_ms": 14.681111111111111
+     }
+    },
+    "S7": {
+     "prompt_sha256": "b77aa59d2bdc787c5b239793d1e8f9ffdf7bcdaec25466eabfc0b5cd767d5faa",
+     "stopped": "eos",
+     "text": "Noted.",
+     "timings": {
+      "cache_n": 624,
+      "predicted_ms": 97.953,
+      "predicted_n": 4,
+      "predicted_per_second": 30.62693332516615,
+      "predicted_per_token_ms": 32.651,
+      "prompt_ms": 235.879,
+      "prompt_n": 15,
+      "prompt_per_second": 63.591926369028194,
+      "prompt_per_token_ms": 15.725266666666666
+     }
+    },
+    "S8": {
+     "prompt_sha256": "990130eae858ff38c1051fcb0334d99902c320718aec4dbe6370c315aeca8954",
+     "stopped": "eos",
+     "text": "Noted.",
+     "timings": {
+      "cache_n": 624,
+      "predicted_ms": 112.484,
+      "predicted_n": 4,
+      "predicted_per_second": 26.67045979872693,
+      "predicted_per_token_ms": 37.49466666666667,
+      "prompt_ms": 237.659,
+      "prompt_n": 16,
+      "prompt_per_second": 67.32334984157974,
+      "prompt_per_token_ms": 14.8536875
+     }
+    }
+   }
+  },
+  "hot_first": {
+   "cold": {
+    "E1": {
+     "prompt_sha256": "d11ad8681e0b1064e6dcfd5e672a6b38516b7bd6a06115832061fcbd1bef1817",
+     "stopped": "eos",
+     "text": "VELLUM-9174-QMT.",
+     "timings": {
+      "cache_n": 0,
+      "predicted_ms": 369.123,
+      "predicted_n": 12,
+      "predicted_per_second": 29.80036464809833,
+      "predicted_per_token_ms": 33.556636363636365,
+      "prompt_ms": 5064.464,
+      "prompt_n": 636,
+      "prompt_per_second": 125.58091043790617,
+      "prompt_per_token_ms": 7.962993710691824
+     }
+    },
+    "E2": {
+     "prompt_sha256": "99f2e5f52dfebc287be5fbe60881378d19e6ecc148967cf013347671f20efbfe",
+     "stopped": "eos",
+     "text": "Four brass keys in the third drawer.",
+     "timings": {
+      "cache_n": 0,
+      "predicted_ms": 266.908,
+      "predicted_n": 9,
+      "predicted_per_second": 29.972874548533575,
+      "predicted_per_token_ms": 33.3635,
+      "prompt_ms": 5238.362,
+      "prompt_n": 639,
+      "prompt_per_second": 121.9846967429895,
+      "prompt_per_token_ms": 8.197749608763694
+     }
+    },
+    "E3": {
+     "prompt_sha256": "04603f6e6d5b8de4e6815d2581b4434d91b4cf714c31fa67aab36c4c30cdb97c",
+     "stopped": "eos",
+     "text": "We named the boat Second Draft.",
+     "timings": {
+      "cache_n": 0,
+      "predicted_ms": 235.328,
+      "predicted_n": 8,
+      "predicted_per_second": 29.74571661680718,
+      "predicted_per_token_ms": 33.61828571428571,
+      "prompt_ms": 5136.711,
+      "prompt_n": 636,
+      "prompt_per_second": 123.8146354739443,
+      "prompt_per_token_ms": 8.07658962264151
+     }
+    },
+    "E4": {
+     "prompt_sha256": "d4c44bf36d253c1513455508381a9d36f69d386062af99dd66df833acdddc571",
+     "stopped": "eos",
+     "text": "How much do I owe Priya, in kroner?",
+     "timings": {
+      "cache_n": 0,
+      "predicted_ms": 402.909,
+      "predicted_n": 13,
+      "predicted_per_second": 29.783400221886332,
+      "predicted_per_token_ms": 33.57575,
+      "prompt_ms": 5255.049,
+      "prompt_n": 642,
+      "prompt_per_second": 122.1682233600486,
+      "prompt_per_token_ms": 8.185434579439253
+     }
+    },
+    "E5": {
+     "prompt_sha256": "8ad939c44e0f3aefdb16c7c168f98045b69ee4b031be2dec7572d314f7dddbf9",
+     "stopped": "eos",
+     "text": "glint means a payment that arrives late.",
+     "timings": {
+      "cache_n": 0,
+      "predicted_ms": 294.842,
+      "predicted_n": 10,
+      "predicted_per_second": 30.524823464770964,
+      "predicted_per_token_ms": 32.76022222222222,
+      "prompt_ms": 5082.461,
+      "prompt_n": 638,
+      "prompt_per_second": 125.5297384475749,
+      "prompt_per_token_ms": 7.966239811912226
+     }
+    },
+    "E6": {
+     "prompt_sha256": "1132dcf3d803f508b5f61235de1c0e76265e0a14cda149f2367f319f27c41c31",
+     "stopped": "eos",
+     "text": "Mast is 11.4 metres.",
+     "timings": {
+      "cache_n": 0,
+      "predicted_ms": 340.161,
+      "predicted_n": 11,
+      "predicted_per_second": 29.39784396212382,
+      "predicted_per_token_ms": 34.0161,
+      "prompt_ms": 5048.778,
+      "prompt_n": 635,
+      "prompt_per_second": 125.77300883500918,
+      "prompt_per_token_ms": 7.950831496062992
+     }
+    },
+    "E7": {
+     "prompt_sha256": "8249ccb4eea262d64431a179b9cf7e942c3b9d06f6cb950144f311a07351f9f2",
+     "stopped": "eos",
+     "text": "Marrow.",
+     "timings": {
+      "cache_n": 0,
+      "predicted_ms": 107.975,
+      "predicted_n": 4,
+      "predicted_per_second": 27.784209307710118,
+      "predicted_per_token_ms": 35.99166666666667,
+      "prompt_ms": 5187.652,
+      "prompt_n": 637,
+      "prompt_per_second": 122.7915827815744,
+      "prompt_per_token_ms": 8.143880690737834
+     }
+    },
+    "E8": {
+     "prompt_sha256": "b45b95ce3fd2db01eed07effc38a70b44ef38fa7b99e93cc47575fbf75a85453",
+     "stopped": "eos",
+     "text": "The hidden door was third.",
+     "timings": {
+      "cache_n": 0,
+      "predicted_ms": 197.986,
+      "predicted_n": 7,
+      "predicted_per_second": 30.30517309304698,
+      "predicted_per_token_ms": 32.99766666666667,
+      "prompt_ms": 5104.998,
+      "prompt_n": 639,
+      "prompt_per_second": 125.17144962642493,
+      "prompt_per_token_ms": 7.989042253521126
+     }
+    },
+    "I1": {
+     "prompt_sha256": "7b4548f6668b7b2bb05e32a68c86d0c10e02345633b14b3dc4195e130e7da2a7",
+     "stopped": "eos",
+     "text": "One tool: vise.",
+     "timings": {
+      "cache_n": 0,
+      "predicted_ms": 199.717,
+      "predicted_n": 7,
+      "predicted_per_second": 30.04251015186489,
+      "predicted_per_token_ms": 33.28616666666667,
+      "prompt_ms": 5230.748,
+      "prompt_n": 644,
+      "prompt_per_second": 123.11814677365456,
+      "prompt_per_token_ms": 8.12227950310559
+     }
+    },
+    "I2": {
+     "prompt_sha256": "1fa89c4323f0375d168637949f6f83a18c83af3a07f0390b3b303f017fa1f97a",
+     "stopped": "eos",
+     "text": "Noted.",
+     "timings": {
+      "cache_n": 0,
+      "predicted_ms": 98.023,
+      "predicted_n": 4,
+      "predicted_per_second": 30.605062077267583,
+      "predicted_per_token_ms": 32.67433333333333,
+      "prompt_ms": 5093.59,
+      "prompt_n": 633,
+      "prompt_per_second": 124.27384222130168,
+      "prompt_per_token_ms": 8.046745655608214
+     }
+    },
+    "I3": {
+     "prompt_sha256": "a8332152a9d11d1b4bb93c852ee6d80a0715b034d732d9e2836b2c6b8fe27ae8",
+     "stopped": "eos",
+     "text": "The sea is vast and blue, with waves crashing against the shore.",
+     "timings": {
+      "cache_n": 0,
+      "predicted_ms": 456.716,
+      "predicted_n": 15,
+      "predicted_per_second": 30.653622820308463,
+      "predicted_per_token_ms": 32.622571428571426,
+      "prompt_ms": 5083.643,
+      "prompt_n": 637,
+      "prompt_per_second": 125.30384214627188,
+      "prompt_per_token_ms": 7.98060125588697
+     }
+    },
+    "I4": {
+     "prompt_sha256": "77e1ec770e9ad66957a557339f6a737f8bbc8c59c8a753571bd2e499ab66e564",
+     "stopped": "eos",
+     "text": "Three things that live in a toolbox: a hammer, a screwdriver, a toolbox.",
+     "timings": {
+      "cache_n": 0,
+      "predicted_ms": 606.88,
+      "predicted_n": 19,
+      "predicted_per_second": 29.659899815449513,
+      "predicted_per_token_ms": 33.715555555555554,
+      "prompt_ms": 5065.639,
+      "prompt_n": 638,
+      "prompt_per_second": 125.94659824752613,
+      "prompt_per_token_ms": 7.939873040752351
+     }
+    },
+    "I5": {
+     "prompt_sha256": "90f8fd64a85a15a98fc61a1d1de3a1fe4ac110940000d9bd6a557b83fbc82627",
+     "stopped": "eos",
+     "text": "The alarm panel is in the workshop.",
+     "timings": {
+      "cache_n": 0,
+      "predicted_ms": 283.074,
+      "predicted_n": 9,
+      "predicted_per_second": 28.26116139242742,
+      "predicted_per_token_ms": 35.38425,
+      "prompt_ms": 5179.867,
+      "prompt_n": 638,
+      "prompt_per_second": 123.16918561808632,
+      "prompt_per_token_ms": 8.118913793103449
+     }
+    },
+    "I6": {
+     "prompt_sha256": "53c7105c82ccccb54bf3c2292e83f2e781416232903f90b70c6ac9d2c95efbff",
+     "stopped": "eos",
+     "text": "The serial number of the boat's engine is 11.4 metres.",
+     "timings": {
+      "cache_n": 0,
+      "predicted_ms": 525.257,
+      "predicted_n": 17,
+      "predicted_per_second": 30.46127895487352,
+      "predicted_per_token_ms": 32.8285625,
+      "prompt_ms": 5099.559,
+      "prompt_n": 640,
+      "prompt_per_second": 125.50104822789578,
+      "prompt_per_token_ms": 7.968060937500001
+     }
+    },
+    "I7": {
+     "prompt_sha256": "f7c945e3acfff573dfd8b3aa77960b4a20e21284ce29f34532dc826db1c981ad",
+     "stopped": "eos",
+     "text": "VELLUM-9174-QMT.",
+     "timings": {
+      "cache_n": 0,
+      "predicted_ms": 393.775,
+      "predicted_n": 12,
+      "predicted_per_second": 27.934734302583966,
+      "predicted_per_token_ms": 35.79772727272727,
+      "prompt_ms": 5095.839,
+      "prompt_n": 636,
+      "prompt_per_second": 124.8077107616626,
+      "prompt_per_token_ms": 8.012325471698112
+     }
+    },
+    "I8": {
+     "prompt_sha256": "598578610a705b6e138d1f73b04f341ba3829382992f043f9af88a72b6c2d0d2",
+     "stopped": "eos",
+     "text": "To splice a rope, you need to cut the ends of the rope into two pieces. Then, you can use a splicer to join the two pieces together. The splicer is a tool that can be used to splice ropes.",
+     "timings": {
+      "cache_n": 0,
+      "predicted_ms": 1564.028,
+      "predicted_n": 48,
+      "predicted_per_second": 30.050612904628306,
+      "predicted_per_token_ms": 33.277191489361705,
+      "prompt_ms": 5138.3,
+      "prompt_n": 640,
+      "prompt_per_second": 124.55481384893837,
+      "prompt_per_token_ms": 8.02859375
+     }
+    },
+    "S1": {
+     "prompt_sha256": "e7f14d21c7a73bcd6355b36663097522ae660b5959c1a273f8edbf13d54abce6",
+     "stopped": "eos",
+     "text": "The delivery has stalled. I'm working on it.",
+     "timings": {
+      "cache_n": 0,
+      "predicted_ms": 361.11,
+      "predicted_n": 12,
+      "predicted_per_second": 30.46163218963751,
+      "predicted_per_token_ms": 32.82818181818182,
+      "prompt_ms": 5248.751,
+      "prompt_n": 643,
+      "prompt_per_second": 122.50533507876445,
+      "prompt_per_token_ms": 8.162909797822707
+     }
+    },
+    "S2": {
+     "prompt_sha256": "a3ae0157031f2964eb4b665724e87eb3302cdc1441b3837b828bcd929e1404ef",
+     "stopped": "eos",
+     "text": "Noted. Seven rules total.",
+     "timings": {
+      "cache_n": 0,
+      "predicted_ms": 258.117,
+      "predicted_n": 8,
+      "predicted_per_second": 27.119484574824593,
+      "predicted_per_token_ms": 36.87385714285715,
+      "prompt_ms": 5128.822,
+      "prompt_n": 635,
+      "prompt_per_second": 123.81010688224313,
+      "prompt_per_token_ms": 8.07688503937008
+     }
+    },
+    "S3": {
+     "prompt_sha256": "7cdc4752d74cc387f7bdaaa789a28f0565994842a42309f8e1bfd3d7002b61c6",
+     "stopped": "eos",
+     "text": "A bad morning in the shop. I'm not feeling well.",
+     "timings": {
+      "cache_n": 0,
+      "predicted_ms": 484.597,
+      "predicted_n": 14,
+      "predicted_per_second": 26.8264145258844,
+      "predicted_per_token_ms": 37.27669230769231,
+      "prompt_ms": 5075.624,
+      "prompt_n": 639,
+      "prompt_per_second": 125.89585044124624,
+      "prompt_per_token_ms": 7.943073552425664
+     }
+    },
+    "S4": {
+     "prompt_sha256": "f8401ab2e1a73eee6211358c757eec1f36c335e3c4767440cb2219ce5ad4b1ce",
+     "stopped": "eos",
+     "text": "The third drawer holds four brass keys.",
+     "timings": {
+      "cache_n": 0,
+      "predicted_ms": 301.782,
+      "predicted_n": 9,
+      "predicted_per_second": 26.509202006746595,
+      "predicted_per_token_ms": 37.72275,
+      "prompt_ms": 5080.967,
+      "prompt_n": 635,
+      "prompt_per_second": 124.9762102371458,
+      "prompt_per_token_ms": 8.00152283464567
+     }
+    },
+    "S5": {
+     "prompt_sha256": "20960eef3b3cb61cd79ea85140af56b971f3c6c509357ddfa66505fca71e4a56",
+     "stopped": "eos",
+     "text": "The cold.",
+     "timings": {
+      "cache_n": 0,
+      "predicted_ms": 112.487,
+      "predicted_n": 4,
+      "predicted_per_second": 26.669748504271602,
+      "predicted_per_token_ms": 37.495666666666665,
+      "prompt_ms": 5068.118,
+      "prompt_n": 635,
+      "prompt_per_second": 125.29305750181821,
+      "prompt_per_token_ms": 7.981288188976379
+     }
+    },
+    "S6": {
+     "prompt_sha256": "1d2c2dcd17d6308801a89406319131be308396cda0e2385131390120b6f1e8f8",
+     "stopped": "eos",
+     "text": "The boat is a Second Draft, 11.4 metres tall, named after my sister's dog Marrow.",
+     "timings": {
+      "cache_n": 0,
+      "predicted_ms": 905.758,
+      "predicted_n": 25,
+      "predicted_per_second": 26.497143828704793,
+      "predicted_per_token_ms": 37.739916666666666,
+      "prompt_ms": 5511.635,
+      "prompt_n": 642,
+      "prompt_per_second": 116.4808627566956,
+      "prompt_per_token_ms": 8.58510124610592
+     }
+    },
+    "S7": {
+     "prompt_sha256": "b77aa59d2bdc787c5b239793d1e8f9ffdf7bcdaec25466eabfc0b5cd767d5faa",
+     "stopped": "eos",
+     "text": "Noted.",
+     "timings": {
+      "cache_n": 0,
+      "predicted_ms": 112.786,
+      "predicted_n": 4,
+      "predicted_per_second": 26.59904598088415,
+      "predicted_per_token_ms": 37.595333333333336,
+      "prompt_ms": 5414.102,
+      "prompt_n": 639,
+      "prompt_per_second": 118.02511293654979,
+      "prompt_per_token_ms": 8.472773082942096
+     }
+    },
+    "S8": {
+     "prompt_sha256": "990130eae858ff38c1051fcb0334d99902c320718aec4dbe6370c315aeca8954",
+     "stopped": "eos",
+     "text": "Dear Priya,\nI'm writing to express my gratitude for your dog's name, Marrow. I love her and I miss her. I'm using the term 'glint' to describe a payment that arrives late. I'm using it for the rest of the day. I hope you have a wonderful day.\nSincerely,\n[Your Name]",
+     "timings": {
+      "cache_n": 0,
+      "predicted_ms": 2922.286,
+      "predicted_n": 72,
+      "predicted_per_second": 24.296047683217864,
+      "predicted_per_token_ms": 41.158957746478876,
+      "prompt_ms": 5359.805,
+      "prompt_n": 640,
+      "prompt_per_second": 119.40732918455055,
+      "prompt_per_token_ms": 8.3746953125
+     }
+    }
+   },
+   "hot": {
+    "E1": {
+     "prompt_sha256": "d11ad8681e0b1064e6dcfd5e672a6b38516b7bd6a06115832061fcbd1bef1817",
+     "stopped": "eos",
+     "text": "VELLUM-9174-QMT.",
+     "timings": {
+      "cache_n": 622,
+      "predicted_ms": 358.972,
+      "predicted_n": 12,
+      "predicted_per_second": 30.643058511527364,
+      "predicted_per_token_ms": 32.63381818181818,
+      "prompt_ms": 218.196,
+      "prompt_n": 14,
+      "prompt_per_second": 64.16249610441989,
+      "prompt_per_token_ms": 15.58542857142857
+     }
+    },
+    "E2": {
+     "prompt_sha256": "99f2e5f52dfebc287be5fbe60881378d19e6ecc148967cf013347671f20efbfe",
+     "stopped": "eos",
+     "text": "Four brass keys in the third drawer.",
+     "timings": {
+      "cache_n": 624,
+      "predicted_ms": 264.136,
+      "predicted_n": 9,
+      "predicted_per_second": 30.28742768876639,
+      "predicted_per_token_ms": 33.017,
+      "prompt_ms": 229.649,
+      "prompt_n": 15,
+      "prompt_per_second": 65.31707083418608,
+      "prompt_per_token_ms": 15.309933333333333
+     }
+    },
+    "E3": {
+     "prompt_sha256": "04603f6e6d5b8de4e6815d2581b4434d91b4cf714c31fa67aab36c4c30cdb97c",
+     "stopped": "eos",
+     "text": "We named the boat Second Draft.",
+     "timings": {
+      "cache_n": 624,
+      "predicted_ms": 228.688,
+      "predicted_n": 8,
+      "predicted_per_second": 30.609389211502133,
+      "predicted_per_token_ms": 32.669714285714285,
+      "prompt_ms": 190.665,
+      "prompt_n": 12,
+      "prompt_per_second": 62.93761309102352,
+      "prompt_per_token_ms": 15.88875
+     }
+    },
+    "E4": {
+     "prompt_sha256": "d4c44bf36d253c1513455508381a9d36f69d386062af99dd66df833acdddc571",
+     "stopped": "eos",
+     "text": "How much do I owe Priya, in kroner?",
+     "timings": {
+      "cache_n": 624,
+      "predicted_ms": 397.037,
+      "predicted_n": 13,
+      "predicted_per_second": 30.223883416407034,
+      "predicted_per_token_ms": 33.086416666666665,
+      "prompt_ms": 269.107,
+      "prompt_n": 18,
+      "prompt_per_second": 66.8878921767178,
+      "prompt_per_token_ms": 14.95038888888889
+     }
+    },
+    "E5": {
+     "prompt_sha256": "8ad939c44e0f3aefdb16c7c168f98045b69ee4b031be2dec7572d314f7dddbf9",
+     "stopped": "eos",
+     "text": "glint means a payment that arrives late here.",
+     "timings": {
+      "cache_n": 624,
+      "predicted_ms": 342.236,
+      "predicted_n": 11,
+      "predicted_per_second": 29.219602847158104,
+      "predicted_per_token_ms": 34.2236,
+      "prompt_ms": 221.471,
+      "prompt_n": 14,
+      "prompt_per_second": 63.21369389220259,
+      "prompt_per_token_ms": 15.819357142857143
+     }
+    },
+    "E6": {
+     "prompt_sha256": "1132dcf3d803f508b5f61235de1c0e76265e0a14cda149f2367f319f27c41c31",
+     "stopped": "eos",
+     "text": "Mast is 11.4 metres.",
+     "timings": {
+      "cache_n": 624,
+      "predicted_ms": 327.443,
+      "predicted_n": 11,
+      "predicted_per_second": 30.539666445763082,
+      "predicted_per_token_ms": 32.744299999999996,
+      "prompt_ms": 182.77,
+      "prompt_n": 11,
+      "prompt_per_second": 60.18493188159982,
+      "prompt_per_token_ms": 16.615454545454547
+     }
+    },
+    "E7": {
+     "prompt_sha256": "8249ccb4eea262d64431a179b9cf7e942c3b9d06f6cb950144f311a07351f9f2",
+     "stopped": "eos",
+     "text": "Marrow.",
+     "timings": {
+      "cache_n": 624,
+      "predicted_ms": 98.043,
+      "predicted_n": 4,
+      "predicted_per_second": 30.59881888559101,
+      "predicted_per_token_ms": 32.681000000000004,
+      "prompt_ms": 210.184,
+      "prompt_n": 13,
+      "prompt_per_second": 61.850569025235025,
+      "prompt_per_token_ms": 16.168
+     }
+    },
+    "E8": {
+     "prompt_sha256": "b45b95ce3fd2db01eed07effc38a70b44ef38fa7b99e93cc47575fbf75a85453",
+     "stopped": "eos",
+     "text": "The hidden door was third.",
+     "timings": {
+      "cache_n": 624,
+      "predicted_ms": 198.198,
+      "predicted_n": 7,
+      "predicted_per_second": 30.27275754548482,
+      "predicted_per_token_ms": 33.033,
+      "prompt_ms": 230.568,
+      "prompt_n": 15,
+      "prompt_per_second": 65.05672946809617,
+      "prompt_per_token_ms": 15.3712
+     }
+    },
+    "I1": {
+     "prompt_sha256": "7b4548f6668b7b2bb05e32a68c86d0c10e02345633b14b3dc4195e130e7da2a7",
+     "stopped": "eos",
+     "text": "A vise.",
+     "timings": {
+      "cache_n": 624,
+      "predicted_ms": 140.1,
+      "predicted_n": 5,
+      "predicted_per_second": 28.551034975017846,
+      "predicted_per_token_ms": 35.025,
+      "prompt_ms": 287.584,
+      "prompt_n": 20,
+      "prompt_per_second": 69.54489818626905,
+      "prompt_per_token_ms": 14.3792
+     }
+    },
+    "I2": {
+     "prompt_sha256": "1fa89c4323f0375d168637949f6f83a18c83af3a07f0390b3b303f017fa1f97a",
+     "stopped": "eos",
+     "text": "Noted.",
+     "timings": {
+      "cache_n": 624,
+      "predicted_ms": 98.748,
+      "predicted_n": 4,
+      "predicted_per_second": 30.380362133916634,
+      "predicted_per_token_ms": 32.916000000000004,
+      "prompt_ms": 175.933,
+      "prompt_n": 9,
+      "prompt_per_second": 51.155837733682716,
+      "prompt_per_token_ms": 19.548111111111112
+     }
+    },
+    "I3": {
+     "prompt_sha256": "a8332152a9d11d1b4bb93c852ee6d80a0715b034d732d9e2836b2c6b8fe27ae8",
+     "stopped": "eos",
+     "text": "The sea is vast and blue, with waves crashing against the shore.",
+     "timings": {
+      "cache_n": 624,
+      "predicted_ms": 461.404,
+      "predicted_n": 15,
+      "predicted_per_second": 30.34217301973975,
+      "predicted_per_token_ms": 32.95742857142857,
+      "prompt_ms": 208.748,
+      "prompt_n": 13,
+      "prompt_per_second": 62.27604575852224,
+      "prompt_per_token_ms": 16.05753846153846
+     }
+    },
+    "I4": {
+     "prompt_sha256": "77e1ec770e9ad66957a557339f6a737f8bbc8c59c8a753571bd2e499ab66e564",
+     "stopped": "eos",
+     "text": "Three things that live in a toolbox: a hammer, a screwdriver, a toolbox.",
+     "timings": {
+      "cache_n": 624,
+      "predicted_ms": 592.337,
+      "predicted_n": 19,
+      "predicted_per_second": 30.388106770301366,
+      "predicted_per_token_ms": 32.90761111111111,
+      "prompt_ms": 219.134,
+      "prompt_n": 14,
+      "prompt_per_second": 63.887849443719375,
+      "prompt_per_token_ms": 15.65242857142857
+     }
+    },
+    "I5": {
+     "prompt_sha256": "90f8fd64a85a15a98fc61a1d1de3a1fe4ac110940000d9bd6a557b83fbc82627",
+     "stopped": "eos",
+     "text": "The alarm panel is in the workshop.",
+     "timings": {
+      "cache_n": 624,
+      "predicted_ms": 262.409,
+      "predicted_n": 9,
+      "predicted_per_second": 30.48675921938653,
+      "predicted_per_token_ms": 32.801125,
+      "prompt_ms": 218.51,
+      "prompt_n": 14,
+      "prompt_per_second": 64.07029426570867,
+      "prompt_per_token_ms": 15.607857142857142
+     }
+    },
+    "I6": {
+     "prompt_sha256": "53c7105c82ccccb54bf3c2292e83f2e781416232903f90b70c6ac9d2c95efbff",
+     "stopped": "eos",
+     "text": "The serial number of the boat's engine is 11.4 metres.",
+     "timings": {
+      "cache_n": 624,
+      "predicted_ms": 528.938,
+      "predicted_n": 17,
+      "predicted_per_second": 30.249291977509653,
+      "predicted_per_token_ms": 33.058625,
+      "prompt_ms": 229.823,
+      "prompt_n": 16,
+      "prompt_per_second": 69.61879359333052,
+      "prompt_per_token_ms": 14.3639375
+     }
+    },
+    "I7": {
+     "prompt_sha256": "f7c945e3acfff573dfd8b3aa77960b4a20e21284ce29f34532dc826db1c981ad",
+     "stopped": "eos",
+     "text": "VELLUM-9174-QMT.",
+     "timings": {
+      "cache_n": 627,
+      "predicted_ms": 363.384,
+      "predicted_n": 12,
+      "predicted_per_second": 30.27100807960725,
+      "predicted_per_token_ms": 33.03490909090909,
+      "prompt_ms": 167.446,
+      "prompt_n": 9,
+      "prompt_per_second": 53.74867121340611,
+      "prompt_per_token_ms": 18.60511111111111
+     }
+    },
+    "I8": {
+     "prompt_sha256": "598578610a705b6e138d1f73b04f341ba3829382992f043f9af88a72b6c2d0d2",
+     "stopped": "limit",
+     "text": "Sure, here's a simple method for splicing a rope:\n\n1. **Prepare the Splices**: First, you need to cut the rope into two pieces. This can be done by cutting the rope at a point that is exactly halfway through.\n\n2. **Mark the Splices**: Next, mark the two pieces of rope where you want to make the splices. This can be done by marking the rope at a point that is exactly halfway through.\n\n3. **Cut",
+     "timings": {
+      "cache_n": 624,
+      "predicted_ms": 3215.747,
+      "predicted_n": 96,
+      "predicted_per_second": 29.542125049016608,
+      "predicted_per_token_ms": 33.84996842105263,
+      "prompt_ms": 230.531,
+      "prompt_n": 16,
+      "prompt_per_second": 69.40498241017477,
+      "prompt_per_token_ms": 14.4081875
+     }
+    },
+    "S1": {
+     "prompt_sha256": "e7f14d21c7a73bcd6355b36663097522ae660b5959c1a273f8edbf13d54abce6",
+     "stopped": "eos",
+     "text": "The delivery has stalled, I'm waiting for it to proceed.",
+     "timings": {
+      "cache_n": 624,
+      "predicted_ms": 446.833,
+      "predicted_n": 14,
+      "predicted_per_second": 29.093643486492716,
+      "predicted_per_token_ms": 34.37176923076923,
+      "prompt_ms": 284.39,
+      "prompt_n": 19,
+      "prompt_per_second": 66.80966278701783,
+      "prompt_per_token_ms": 14.967894736842105
+     }
+    },
+    "S2": {
+     "prompt_sha256": "a3ae0157031f2964eb4b665724e87eb3302cdc1441b3837b828bcd929e1404ef",
+     "stopped": "eos",
+     "text": "Noted.",
+     "timings": {
+      "cache_n": 624,
+      "predicted_ms": 104.165,
+      "predicted_n": 4,
+      "predicted_per_second": 28.800460807372914,
+      "predicted_per_token_ms": 34.72166666666667,
+      "prompt_ms": 183.643,
+      "prompt_n": 11,
+      "prompt_per_second": 59.89882543848663,
+      "prompt_per_token_ms": 16.69481818181818
+     }
+    },
+    "S3": {
+     "prompt_sha256": "7cdc4752d74cc387f7bdaaa789a28f0565994842a42309f8e1bfd3d7002b61c6",
+     "stopped": "eos",
+     "text": "A bad morning in the shop. I'm not feeling well.",
+     "timings": {
+      "cache_n": 624,
+      "predicted_ms": 441.153,
+      "predicted_n": 14,
+      "predicted_per_second": 29.46823437673551,
+      "predicted_per_token_ms": 33.93484615384615,
+      "prompt_ms": 230.325,
+      "prompt_n": 15,
+      "prompt_per_second": 65.12536633018561,
+      "prompt_per_token_ms": 15.354999999999999
+     }
+    },
+    "S4": {
+     "prompt_sha256": "f8401ab2e1a73eee6211358c757eec1f36c335e3c4767440cb2219ce5ad4b1ce",
+     "stopped": "eos",
+     "text": "Noted. Four.",
+     "timings": {
+      "cache_n": 624,
+      "predicted_ms": 163.463,
+      "predicted_n": 6,
+      "predicted_per_second": 30.587961801753302,
+      "predicted_per_token_ms": 32.6926,
+      "prompt_ms": 190.523,
+      "prompt_n": 11,
+      "prompt_per_second": 57.73581142434247,
+      "prompt_per_token_ms": 17.320272727272727
+     }
+    },
+    "S5": {
+     "prompt_sha256": "20960eef3b3cb61cd79ea85140af56b971f3c6c509357ddfa66505fca71e4a56",
+     "stopped": "eos",
+     "text": "The cold.",
+     "timings": {
+      "cache_n": 624,
+      "predicted_ms": 124.319,
+      "predicted_n": 4,
+      "predicted_per_second": 24.131468238965883,
+      "predicted_per_token_ms": 41.43966666666667,
+      "prompt_ms": 203.807,
+      "prompt_n": 11,
+      "prompt_per_second": 53.972630969495654,
+      "prompt_per_token_ms": 18.52790909090909
+     }
+    },
+    "S6": {
+     "prompt_sha256": "1d2c2dcd17d6308801a89406319131be308396cda0e2385131390120b6f1e8f8",
+     "stopped": "eos",
+     "text": "The boat is a Second Draft, 11.4 metres tall, named after my sister's dog Marrow.",
+     "timings": {
+      "cache_n": 624,
+      "predicted_ms": 793.673,
+      "predicted_n": 25,
+      "predicted_per_second": 30.23915390847364,
+      "predicted_per_token_ms": 33.06970833333333,
+      "prompt_ms": 266.42,
+      "prompt_n": 18,
+      "prompt_per_second": 67.56249530816004,
+      "prompt_per_token_ms": 14.801111111111112
+     }
+    },
+    "S7": {
+     "prompt_sha256": "b77aa59d2bdc787c5b239793d1e8f9ffdf7bcdaec25466eabfc0b5cd767d5faa",
+     "stopped": "eos",
+     "text": "Noted.",
+     "timings": {
+      "cache_n": 624,
+      "predicted_ms": 98.89,
+      "predicted_n": 4,
+      "predicted_per_second": 30.336737789463037,
+      "predicted_per_token_ms": 32.96333333333333,
+      "prompt_ms": 231.024,
+      "prompt_n": 15,
+      "prompt_per_second": 64.92831913567422,
+      "prompt_per_token_ms": 15.4016
+     }
+    },
+    "S8": {
+     "prompt_sha256": "990130eae858ff38c1051fcb0334d99902c320718aec4dbe6370c315aeca8954",
+     "stopped": "eos",
+     "text": "Noted.",
+     "timings": {
+      "cache_n": 624,
+      "predicted_ms": 98.878,
+      "predicted_n": 4,
+      "predicted_per_second": 30.340419506867047,
+      "predicted_per_token_ms": 32.95933333333333,
+      "prompt_ms": 229.856,
+      "prompt_n": 16,
+      "prompt_per_second": 69.60879855213699,
+      "prompt_per_token_ms": 14.366
+     }
+    }
+   }
+  }
+ },
+ "script_sha256": "2dab9e665248d7ffb67e4951727ebcd20ae14eb669e88c09b17c72af2f914933",
+ "seed": 42,
+ "server": "http://127.0.0.1:8090",
+ "started_utc": "2026-12-01T14:27:49Z",
+ "verdict_per_item": {
+  "cold_first": {
+   "E1": "identical",
+   "E2": "identical",
+   "E3": "identical",
+   "E4": "identical",
+   "E5": "different",
+   "E6": "identical",
+   "E7": "identical",
+   "E8": "identical",
+   "I1": "different",
+   "I2": "identical",
+   "I3": "identical",
+   "I4": "identical",
+   "I5": "identical",
+   "I6": "identical",
+   "I7": "identical",
+   "I8": "different",
+   "S1": "different",
+   "S2": "different",
+   "S3": "identical",
+   "S4": "different",
+   "S5": "identical",
+   "S6": "identical",
+   "S7": "identical",
+   "S8": "different"
+  },
+  "hot_first": {
+   "E1": "identical",
+   "E2": "identical",
+   "E3": "identical",
+   "E4": "identical",
+   "E5": "different",
+   "E6": "identical",
+   "E7": "identical",
+   "E8": "identical",
+   "I1": "different",
+   "I2": "identical",
+   "I3": "identical",
+   "I4": "identical",
+   "I5": "identical",
+   "I6": "identical",
+   "I7": "identical",
+   "I8": "different",
+   "S1": "different",
+   "S2": "different",
+   "S3": "identical",
+   "S4": "different",
+   "S5": "identical",
+   "S6": "identical",
+   "S7": "identical",
+   "S8": "different"
+  }
+ },
+ "wall_seconds": 313.7,
+ "what": "F2, cache_prompt vs recomputed prompt, frozen 24 probes",
+ "whitespace_only_items": []
+}
