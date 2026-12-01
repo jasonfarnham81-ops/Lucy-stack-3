@@ -36,9 +36,10 @@ $DIRTY"
 
 # 2. The manifest must describe the files on disk, or the hash chain means nothing.
 sha256sum -c --quiet MANIFEST.sha256 >/dev/null 2>&1 || die "MANIFEST.sha256 does not match the files on disk; run: bash hash.sh > MANIFEST.sha256 and commit it as part of A"
-MISSING="$(git ls-files | LC_ALL=C sort | comm -23 - <(cut -d' ' -f3- MANIFEST.sha256 | LC_ALL=C sort) || true)"
-[ -z "$MISSING" ] || die "tracked files absent from MANIFEST.sha256:
-$MISSING"
+# The manifest must list exactly the files hash.sh covers: no more, no fewer, no stale.
+if ! diff -u <(bash hash.sh | cut -d' ' -f3-) <(cut -d' ' -f3- MANIFEST.sha256) >/dev/null; then
+  die "MANIFEST.sha256 is out of date or over-broad; run: bash hash.sh > MANIFEST.sha256 and commit it as part of A"
+fi
 say "ok: tree clean, MANIFEST covers every tracked file"
 
 # 3. One freeze per repo. A second FREEZE.md means someone is rewriting the record.
