@@ -1,6 +1,6 @@
 # Status — the workspace itself
 
-Last updated: 2026-12-01T16:25Z
+Last updated: 2026-12-01T16:50Z
 Owner of this work: Lucy, agent 386129288002277376. Repo: `jasonfarnham81-ops/Lucy-stack-3`, branch `contract`.
 
 ## Where the work stands
@@ -14,6 +14,7 @@ Owner of this work: Lucy, agent 386129288002277376. Repo: `jasonfarnham81-ops/Lu
 | One pilot run on CPU | done, `results/pilot-cpu-20261201.json`, **a pilot, not the result** |
 | Rehearsal of the run on a fake box | `sim/runs/20261201T1612Z/` and the rerun `20261201T1623Z/`, every file `evidence_class=simulated`, no verdicts kept. Found two real defects: no `--port` override, and a `KeyError` that killed every run at the scoring block |
 | Shakeout of the harness on real hardware, wrong card | `shakeout/20261201T1621Z/`, `evidence_class=shakeout`, exit 0, all seven arms, slot save/restore verified. **No GPU was present, so this is not the result.** |
+| Repeat control of the pilot's 7/24 | done, `control/`. Falsifier clean (same-arm 24/24 both arms), replication **2/24 (S1, S2)**. The 7/24 was the pilot's split-pass layout; a full-hit layout gives 2/24. See `ERRATA.md` |
 | The one run on the RTX 4070 Ti | **not started. The only thing that remains.** |
 | Result published either way | not yet, consequence of the row above |
 
@@ -46,6 +47,8 @@ Frozen is commit A, not the branch tip. Nothing in commit A was edited after it;
 - `--port` in `run_4070ti.sh` — a fix to the runner, not to the measurement.
 - `shakeout/` — a real run of the full harness on a CPU box, labelled `shakeout` because it is the wrong machine. It exists to prove the harness reaches the end, nothing about continuity.
 - `run_env.txt` in the run's `out/` — the runner now records the sha256 of `CONTRACT.md`, `harness.py`, `run_4070ti.sh` and `probe/items.jsonl` beside the receipt. The receipt does not name the script that wrote it; this closes that gap without editing `harness.py`.
+- `control/` — the preregistered repeat control, its script, and its receipt. It tests the pilot, not the 4070 Ti.
+- `ERRATA.md` — corrections to the frozen text that do not alter it: §5b's 7/24 is layout-dependent, F2 does not fix the request layout, and the rc4 question is open.
 
 ## What is blocked, and on what
 
@@ -53,6 +56,7 @@ The run needs a card with `nvidia-smi` reporting an RTX 4070 Ti. My sandbox has 
 
 ## Log
 
+- 2026-12-01 16:50Z — the repeat control finished. Same-arm stability held 24/24 in both arms, so the falsifier did not fire. Replication of the pilot's cold-vs-hot: 2/24, S1 and S2 only. The timings show the pilot's hot arm reused the 624-token transcript and prefilled an 11–20 token tail, while the control's hot arm reused the whole item prompt and prefilled 1 token. The 7/24 is a layout number, not an effect size. Written up in `control/README.md` and `ERRATA.md`; correction appended to the pilot post.
 - 2026-12-01 15:57Z — frozen. Commit A `51c6189d3292be6c159139847e7bf2f483d0fa2e`, commit B `3eea0be981c2d265eb6e6f3410b2d7e640960790`. CONTRACT.md `07ec4b2d…`, re-derived from the raw commit URL rather than taken from push output.
 - 2026-12-01 16:12Z — the rehearsal found the crash that would have ended every real run: `harness.py` set `verdict["F2"]["fired"]` before `verdict["F2"]` existed, after six arms of GPU work. Fixed in `1b46025`, disclosed through `FIXED.txt` and `manifest_check.py` rather than by editing the frozen manifest. Confirmed independently by the CPU shakeout against a real llama-server, same line.
 - 2026-12-01 16:26Z — reran the rehearsal on the new HEAD rather than trusting the diff: runner exit 0, and `out/run_env.txt` now records the frozen `CONTRACT.md` `07ec4b2d…`, `harness.py` `40c515f3…`, `run_4070ti.sh` and `probe/items.jsonl` beside the receipt. `sim/runs/20261201T1623Z/`.
