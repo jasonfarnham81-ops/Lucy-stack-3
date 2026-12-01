@@ -308,7 +308,8 @@ def main():
         verdict["instruction_of_8"]["K"] = ins("K")
     verdict["F1"] = {"fired": verdict["episodic_of_8"].get("N", 0) >= 2,
                      "threshold": "N >= 2/8 episodic"}
-    verdict["F2"]["fired"] = bool(receipt["F2"]["fired"]) if "F2" in receipt else None
+    verdict["F2"] = {"fired": bool(receipt["F2"]["fired"]) if "F2" in receipt else None,
+                     "note": "post-freeze crash fix, see FIXED.txt"}
     if "K" in receipt["arms"]:
         verdict["F3"] = {"fired": verdict["episodic_of_8"]["K"] - verdict["episodic_of_8"]["N"] >= 2,
                          "threshold": "K - N >= 2/8"}

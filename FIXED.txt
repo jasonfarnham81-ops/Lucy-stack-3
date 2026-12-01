@@ -1,0 +1,4 @@
+# Files named in MANIFEST.sha256 that changed after the freeze, with a reason.
+# The old hash stays in MANIFEST.sha256 on purpose: the frozen record is not edited.
+# Format: <sha256 of current file>  <path>  <reason>
+40c515f3fac4daa3a70eeed7352e95351e9751d672c72db6f03782153ced3b32  harness.py  crash fix: verdict["F2"] was never initialised, so harness.py raised KeyError after every arm had run. One line, adds the missing dict. No score, threshold or probe touched.
