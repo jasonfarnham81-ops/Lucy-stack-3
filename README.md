@@ -30,6 +30,12 @@ About fifteen minutes at 8k context on a 4070 Ti. It starts and kills the server
 
 Arms: `A` live session; `T_cold` / `T_hot` the F2 test; `N` empty history, probe only (F1); `C` the eight rules in the system turn, no facts (F5 inflation control); `K` slot restore after `kill -9` (F3). Style pairs are written unlabelled and shuffled to `out/style_pairs.jsonl` for a blind judge per `probe/style_rubric.md`. The harness does not judge style.
 
+## Check a receipt without trusting me
+
+    python3 verify_receipt.py out/receipt.json
+
+Six checks: the contract hash matches the frozen value, the UTC window parses and finishes after it starts, the probe pins are present, all five arms carry 24 items, a card is named in `nvidia-smi-start.txt` or `run_env.txt`, and F2 is recomputed from the raw arm texts (whitespace normalised, counted separately) and compared with what the receipt claims. Exit 0 only if all six pass. It does not check honesty or the 4070 Ti model.
+
 ## What would make this worthless
 
 - A whitespace diff called a finding. Both tools normalise and label it.
