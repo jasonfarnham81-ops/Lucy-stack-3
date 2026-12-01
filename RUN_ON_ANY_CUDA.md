@@ -13,7 +13,7 @@ Set Runtime → Change runtime type → T4 GPU, then Runtime → Run all. About 
 
 1. `nvidia-smi` — the card is named before anything runs.
 2. Clones `jasonfarnham81-ops/Lucy-stack-3`, branch `contract`, and runs `verify_freeze.sh`, which re-derives `CONTRACT.md` sha256 `07ec4b2d…` from the raw commit URL.
-3. Fetches llama.cpp release `b12900` (CUDA 12.8, x64, runtime bundled), pinned by build number, and checks that the binary has `--slot-save-path` and `--apply-template`. If it lacks either, it says so instead of running.
+3. Fetches llama.cpp release `b12900` (CUDA 12.8, x64; asset `llama-b12900-bin-ubuntu-cuda-12.8-x64.tar.gz`, 229,226,636 bytes), pinned by build number, and checks that the binary has `--slot-save-path` and `--apply-template`. If it lacks either, it says so instead of running. The build does not bundle CUDA: it links `libcudart.so.12`, `libcublas.so.12` and `libcublasLt.so.12` from the system (checked with `readelf -d`), so the image has to bring a CUDA 12 runtime. A cell prints `ldd` for the CUDA backend before the run, so a missing runtime is visible as `not found` rather than as a crash 20 minutes in.
 4. Downloads the same weights the CPU shakeout used, Qwen2.5-0.5B-Instruct Q4_K_M, and asserts sha256 `74a4da8c…`. Different bytes would be a different experiment, so it stops.
 5. `bash run_4070ti.sh --model … --server … --out out --port 8080`. The runner refuses a dirty tree, a stale contract hash, or a busy port, records `out/run_env.txt` (card, driver, contract hash, harness hash), then calls `harness.py` unchanged.
 6. Packs `out/` and prints the tarball's sha256.
