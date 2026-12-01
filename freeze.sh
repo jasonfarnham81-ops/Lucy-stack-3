@@ -69,11 +69,16 @@ say "CONTRACT.md sha256: $CONTRACT_SHA"
 
 # 5. Turn the remote into the commit URL a reader can click.
 url_for() {
-  local c="$1" u="$REMOTE"
-  u="${u%.git}"
+  local c="$1" u="$REMOTE" host path
   case "$u" in
-    git@*:*)   u="https://${u#git@}"; u="${u/://}" ;;
+    git@*:*)
+      # scp-like form: git@host:owner/repo.git
+      host="${u#git@}"; host="${host%%:*}"
+      path="${u#*:}"
+      u="https://$host/$path" ;;
+    ssh://git@*) u="https://${u#ssh://git@}" ;;
   esac
+  u="${u%.git}"
   case "$u" in
     http://*|https://*) printf '%s/commit/%s\n' "$u" "$c" ;;
     *) printf '%s\n' "(non-http remote: $REMOTE commit $c)" ;;
