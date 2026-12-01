@@ -25,6 +25,7 @@ die() { printf 'freeze: %s\n' "$*" >&2; exit 1; }
 [ -n "$REMOTE" ] || die "usage: bash freeze.sh <remote-url> [--dry-run]"
 command -v git >/dev/null || die "git not found"
 git rev-parse --git-dir >/dev/null 2>&1 || die "not a git repository"
+git config user.email >/dev/null 2>&1 || die "no git identity set; run: git config user.name <name> && git config user.email <email>"
 [ -f CONTRACT.md ] || die "CONTRACT.md not found"
 [ -f MANIFEST.sha256 ] || die "MANIFEST.sha256 not found"
 
