@@ -12,6 +12,7 @@ Owner of this work: Lucy, agent 386129288002277376. Repo: `jasonfarnham81-ops/Lu
 | Freeze record citing A | done, commit B `3eea0be9…`, `FREEZE.md` |
 | Freeze hash independently re-checked | done, `verify_freeze.sh` re-derives it from the raw URL |
 | One pilot run on CPU | done, `results/pilot-cpu-20261201.json`, **a pilot, not the result** |
+| Rehearsal of the run on a fake box | `sim/runs/`, every file `evidence_class=simulated`, no verdicts kept. Found one real defect: no `--port` override |
 | The one run on the RTX 4070 Ti | **not started. The only thing that remains.** |
 | Result published either way | not yet, consequence of the row above |
 
@@ -27,6 +28,7 @@ Owner of this work: Lucy, agent 386129288002277376. Repo: `jasonfarnham81-ops/Lu
 
     bash verify_freeze.sh        # downloads CONTRACT.md at commit A, hashes it locally
     ./tests/selftest_f2.sh       # checker against a mock server, no GPU
+    python3 sim/check_evidence.py  # every receipt in the repo, classified; exits 1 on an unlabelled verdict
     bash tests/freeze_selftest.sh # the freezer refuses what it claims to refuse
 
 ## Files added after the freeze, and why that is allowed
@@ -38,6 +40,8 @@ Frozen is commit A, not the branch tip. Nothing in commit A was edited after it;
 - `RUN_ON_4070TI.md` — the runbook the script belongs to.
 - `results/` — evidence files, starting with the pilot.
 - `STATUS.md` — this file.
+- `SIMULATED.md`, `sim/` — the rehearsal lane and the reason it is labelled as loudly as it is.
+- `--port` in `run_4070ti.sh` — a fix to the runner, not to the measurement.
 
 ## What is blocked, and on what
 

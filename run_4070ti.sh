@@ -4,7 +4,7 @@
 # calls the frozen harness.py unchanged, and packs the evidence.
 #
 #   bash run_4070ti.sh --model /path/model.gguf [--server llama-server|path]
-#                      [--out ./out] [--dry-run]
+#                      [--out ./out] [--port 8080] [--dry-run]
 #
 # Exit 0 = harness ran and out/receipt.json exists. Exit 1 = a precondition
 # failed and nothing was measured. Exit 2 = usage.
@@ -15,6 +15,7 @@ EXPECT_CONTRACT="07ec4b2d6f3c07e6bfa74047a64426aaf3a3e6a2b92d11b9753e5d759361a94
 MODEL=""
 SERVER="llama-server"
 OUT="$HERE/out"
+PORT=8080
 DRY=0
 
 while [ $# -gt 0 ]; do
@@ -22,6 +23,7 @@ while [ $# -gt 0 ]; do
     --model) MODEL="${2:-}"; shift 2 ;;
     --server) SERVER="${2:-}"; shift 2 ;;
     --out) OUT="${2:-}"; shift 2 ;;
+    --port) PORT="${2:-}"; shift 2 ;;
     --dry-run) DRY=1; shift ;;
     *) echo "unknown argument: $1" >&2; exit 2 ;;
   esac
@@ -75,14 +77,27 @@ else
 fi
 
 say ""
+# 6. the port must be free: harness.py binds it and dies with a traceback if not
+probe=$(python3 -c 'import socket,sys
+s=socket.socket()
+try:
+  s.bind(("127.0.0.1", int(sys.argv[1]))); print("free")
+except OSError as e:
+  print("busy: %s" % e)
+finally:
+  s.close()' "$PORT")
+[ "$probe" = "free" ] || die "port $PORT is not free ($probe). Pick another with --port; a run that cannot bind measures nothing."
+say "port: $PORT (free)"
+
+say ""
 say "== command =="
-say "python3 harness.py --server $SERVER_PATH --model $MODEL --out $OUT"
+say "python3 harness.py --server $SERVER_PATH --model $MODEL --out $OUT --port $PORT"
 [ "$DRY" -eq 1 ] && { say ""; say "RESULT: DRY RUN (nothing measured)"; exit 0; }
 
 mkdir -p "$OUT"
 say ""
 say "== running =="
-python3 "$HERE/harness.py" --server "$SERVER_PATH" --model "$MODEL" --out "$OUT"
+python3 "$HERE/harness.py" --server "$SERVER_PATH" --model "$MODEL" --out "$OUT" --port "$PORT"
 rc=$?
 [ "$rc" -eq 0 ] || die "harness exited $rc"
 [ -f "$OUT/receipt.json" ] || die "harness exited 0 but wrote no receipt.json"

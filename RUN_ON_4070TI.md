@@ -37,7 +37,10 @@ Before you start, confirm this is the frozen tree:
     bash run_4070ti.sh --model /path/to/model.gguf
 
 `run_4070ti.sh` refuses to run if the tree is dirty, if CONTRACT.md does not
-hash to the frozen value, or if the server binary is missing. It captures
+hash to the frozen value, if the server binary is missing, or if port 8080 is
+already taken. That last one was a real defect, found by the simulation lane
+below: the harness died with a bare traceback instead of a sentence. If 8080 is
+busy, add `--port 18080` (any free port) and the harness uses it. It captures
 `nvidia-smi -q` at start and end, hashes the model, records the stack commit,
 then calls the frozen `harness.py` unchanged and packs `out/` into a tarball.
 
@@ -64,3 +67,14 @@ style pairs.
 Nothing about hosted models, nothing about long contexts, nothing about
 whether anything is experienced. See CONTRACT.md §7. A result that flatters
 nobody is the expected outcome and gets published either way.
+## Rehearsal, not evidence: `sim/`
+
+There is a simulation lane that runs this same script against a stub
+`nvidia-smi`, a mock HTTP server and a 4 KB fake model:
+
+    bash sim/run_simulation.sh          # writes sim/runs/<stamp>/, all labelled simulated
+    python3 sim/check_evidence.py       # table of every receipt in the repo and its class
+
+It proves the glue executes. Its verdicts are deleted before the files are
+written, so it cannot be quoted as a measurement. It is not a substitute for
+this run and does not move the milestone.
