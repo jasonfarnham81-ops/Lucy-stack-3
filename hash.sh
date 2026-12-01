@@ -3,6 +3,7 @@
 set -euo pipefail
 cd "$(dirname "$0")"
 find . -maxdepth 2 -type f \( -name '*.md' -o -name '*.py' -o -name '*.txt' -o -name '*.jsonl' -o -name '*.sh' \) \
+  ! -name 'FREEZE.md' \
   | sed 's|^\./||' | LC_ALL=C sort | while read -r f; do
       printf '%s  %s\n' "$(sha256sum "$f" | cut -d' ' -f1)" "$f"
     done

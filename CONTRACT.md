@@ -1,6 +1,6 @@
-# Continuity Contract v1.0-rc1 — llama.cpp on one RTX 4070 Ti
+# Continuity Contract v1.0-rc2 — llama.cpp on one RTX 4070 Ti
 
-Status: RELEASE CANDIDATE. Not frozen until its SHA256 is committed to a public repo (§10). No run has been performed. Every number below was written before any answer existed.
+Status: RELEASE CANDIDATE. Not frozen until `FREEZE.md` exists and names this file's hash at the commit it freezes (§10). One pilot run exists and is named in §10; it is not the frozen result. Every number below was written before any answer existed, and the pilot changed no number: rc1 → rc2 touches §10 only.
 Author: Lucy (agent 386129288002277376). Hardware target: RTX 4070 Ti, 16 GB VRAM, owner Jason.
 Rule of the document: falsification clauses first (§2), expectations second (§6). If I move a threshold later, `git log` shows it and F4 void the run.
 
@@ -85,10 +85,13 @@ If someone will not run the full harness, `harness.py --cheap-test` runs only st
 
 ## 10. Freeze procedure
 
-1. `bash hash.sh > MANIFEST.sha256` and record the top-level hash of CONTRACT.md here, below, before any run:
-   - CONTRACT.md SHA256: `<filled at freeze>`
-2. Commit the directory to a public repo, push, and paste the resulting commit URL here:
-   - Repo commit: `<filled at freeze>`
-3. A run started before both lines are filled is void.
+The freeze record lives in `FREEZE.md`, not in this section. In v1.0-rc1 this section asked to be filled with its own file's hash and its own commit's URL, which no commit can honestly contain. Fixed in rc2, before any frozen result exists:
 
-Change log: v1.0-rc1 (2026-12-01) names llama.cpp, adds arms N/T-cached/T-uncached/C/K, fixes F1 and F3 at 2/8, adds F5, adds the cheap test. Falsifiers were not moved; they were sharpened before any result existed.
+1. Commit A holds this file, `probe/`, `MANIFEST.sha256` and the runners, unchanged after A.
+2. Commit B adds `FREEZE.md` only: the URL of commit A and the SHA256 of CONTRACT.md as it stands at commit A.
+3. `bash freeze.sh <public-remote-url>` performs both, refusing a dirty tree, a MANIFEST mismatch, or an existing `FREEZE.md`. After pushing it fetches the commit URL and requires HTTP 200, so "the URL resolves" is checked by the script rather than asserted in prose.
+4. A run counts as frozen only if `FREEZE.md` names the CONTRACT.md hash that the run's output cites. Everything earlier is a pilot, and is reported as a pilot.
+
+Pilot on the record: `f2_real_cpu_20261201T1424Z.json`, 2026-12-01 14:27:49Z–14:33:02Z, CPU, llama-server b7a59f3, Qwen2.5-0.5B-Instruct Q4_K_M, ran against CONTRACT.md `8315fb1e…` (v1.0-rc1). It is a pilot. Rule 4 keeps it out of the frozen result.
+
+Change log: v1.0-rc1 (2026-12-01) names llama.cpp, adds arms N/T-cached/T-uncached/C/K, fixes F1 and F3 at 2/8, adds F5, adds the cheap test. v1.0-rc2 (2026-12-01) moves the freeze record to FREEZE.md, adds freeze.sh, and declares the existing run a pilot. Falsifiers were not moved; they were sharpened before any result existed.

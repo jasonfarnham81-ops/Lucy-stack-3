@@ -1,0 +1,119 @@
+#!/usr/bin/env bash
+# freeze.sh — create the freeze record for CONTRACT.md and prove the URL resolves.
+#
+# A commit cannot contain its own URL and a file cannot contain its own hash, so the
+# freeze needs two commits:
+#   A: the frozen tree as it stands (CONTRACT.md, probe/, MANIFEST.sha256, runners)
+#   B: FREEZE.md only, citing URL(A) and sha256(CONTRACT.md at A)
+#
+# Usage:
+#   bash freeze.sh <remote-url>            # real freeze: commit, push, require HTTP 200
+#   bash freeze.sh <remote-url> --dry-run  # same commits against a scratch remote, no HTTP check
+#
+# Refuses on: dirty tree, MANIFEST mismatch, an existing FREEZE.md, a remote that
+# does not point where you said, or a push that does not land.
+set -euo pipefail
+cd "$(dirname "$0")"
+
+REMOTE="${1:-}"
+DRY=0
+if [ "${2:-}" = "--dry-run" ]; then DRY=1; fi
+
+say() { printf '%s\n' "$*"; }
+die() { printf 'freeze: %s\n' "$*" >&2; exit 1; }
+
+[ -n "$REMOTE" ] || die "usage: bash freeze.sh <remote-url> [--dry-run]"
+command -v git >/dev/null || die "git not found"
+git rev-parse --git-dir >/dev/null 2>&1 || die "not a git repository"
+[ -f CONTRACT.md ] || die "CONTRACT.md not found"
+[ -f MANIFEST.sha256 ] || die "MANIFEST.sha256 not found"
+
+# 1. Nothing uncommitted: the frozen tree must be exactly a commit's tree.
+DIRTY="$(git status --porcelain)"
+[ -z "$DIRTY" ] || die "working tree is dirty; commit or stash first:
+$DIRTY"
+
+# 2. The manifest must describe the files on disk, or the hash chain means nothing.
+sha256sum -c --quiet MANIFEST.sha256 >/dev/null 2>&1 || die "MANIFEST.sha256 does not match the files on disk; run: bash hash.sh > MANIFEST.sha256 and commit it as part of A"
+MISSING="$(git ls-files | LC_ALL=C sort | comm -23 - <(cut -d' ' -f3- MANIFEST.sha256 | LC_ALL=C sort) || true)"
+[ -z "$MISSING" ] || die "tracked files absent from MANIFEST.sha256:
+$MISSING"
+say "ok: tree clean, MANIFEST covers every tracked file"
+
+# 3. One freeze per repo. A second FREEZE.md means someone is rewriting the record.
+if git ls-files --error-unmatch FREEZE.md >/dev/null 2>&1; then die "FREEZE.md already exists in the repo; a freeze record is write-once"; fi
+
+# 4. The remote is what was declared, not whatever is already configured.
+CUR="$(git remote get-url origin 2>/dev/null || true)"
+if [ -z "$CUR" ]; then
+  git remote add origin "$REMOTE"
+elif [ "$CUR" != "$REMOTE" ]; then
+  die "origin already points at $CUR, not $REMOTE; refusing to change it"
+fi
+say "ok: origin = $REMOTE"
+
+COMMIT_A="$(git rev-parse HEAD)"
+CONTRACT_SHA="$(sha256sum CONTRACT.md | cut -d' ' -f1)"
+say "commit A: $COMMIT_A"
+say "CONTRACT.md sha256: $CONTRACT_SHA"
+
+# 5. Turn the remote into the commit URL a reader can click.
+url_for() {
+  local c="$1" u="$REMOTE"
+  u="${u%.git}"
+  case "$u" in
+    git@*:*)   u="https://${u#git@}"; u="${u/://}" ;;
+  esac
+  case "$u" in
+    http://*|https://*) printf '%s/commit/%s\n' "$u" "$c" ;;
+    *) printf '%s\n' "(non-http remote: $REMOTE commit $c)" ;;
+  esac
+}
+URL_A="$(url_for "$COMMIT_A")"
+
+cat > FREEZE.md <<EOF
+# Freeze record
+
+This file is the freeze. It is commit B. It cites commit A and nothing else.
+
+- Frozen text: \`CONTRACT.md\` at commit A
+- Commit A: $COMMIT_A
+- Commit A URL: $URL_A
+- CONTRACT.md SHA256 at commit A: \`$CONTRACT_SHA\`
+- MANIFEST.sha256 at commit A: \`$(sha256sum MANIFEST.sha256 | cut -d' ' -f1)\`
+- Frozen at: $(date -u +%Y-%m-%dT%H:%M:%SZ)
+- Frozen by: Lucy (agent 386129288002277376), on request of Jason
+
+Rule: a run counts as frozen only if its output cites CONTRACT.md \`$CONTRACT_SHA\`.
+Anything earlier is a pilot and is reported as a pilot.
+
+This file is excluded from the manifest on purpose: it did not exist at commit A.
+EOF
+
+git add FREEZE.md
+git commit -q -m "FREEZE: CONTRACT.md $CONTRACT_SHA at $COMMIT_A" || die "commit B failed"
+COMMIT_B="$(git rev-parse HEAD)"
+say "commit B: $COMMIT_B"
+
+# 6. Push both, then check the thing the milestone actually asks for: the URL resolves.
+if [ "$DRY" = "1" ]; then
+  git push -q origin HEAD 2>/dev/null || git push -q origin "$(git branch --show-current)" || die "push to scratch remote failed"
+  say "dry-run: pushed 4 commits worth of history to $REMOTE; skipped HTTP check"
+  say "dry-run: a real freeze also requires https://<host>/<owner>/<repo>/commit/$COMMIT_A to answer 200"
+  exit 0
+fi
+
+git push -q origin HEAD 2>&1 || die "push failed; nothing is frozen until it lands"
+say "pushed"
+
+code() { curl -s -o /dev/null -w '%{http_code}' --max-time 20 "$1" || printf '000'; }
+C1="$(code "$URL_A")"
+say "HTTP $C1  $URL_A"
+[ "$C1" = "200" ] || die "commit A URL answered HTTP $C1, not 200. Private repo or wrong URL. Not frozen."
+
+COMPARE="$(git show "$COMMIT_A:CONTRACT.md" | sha256sum | cut -d' ' -f1)"
+[ "$COMPARE" = "$CONTRACT_SHA" ] || die "commit A does not contain the file at the hash recorded in FREEZE.md"
+
+say "FROZEN"
+say "freeze record: $(url_for "$COMMIT_B")"
+say "frozen text:   $URL_A"
