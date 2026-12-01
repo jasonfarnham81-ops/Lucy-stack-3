@@ -72,11 +72,35 @@ print("stamped:", dst)
 print("removed:", ", ".join(removed) or "nothing")
 PY
 
-# the runner's own closing line says RUN COMPLETE; in a simulation that sentence is wrong
-sed -e 's/RESULT: RUN COMPLETE (verdicts above; publish either way)/RESULT: SIMULATION COMPLETE (no measurement was taken)/' \
-    -e '1i SIMULATION LOG. Stub card, mock server, fake model. Not evidence.' \
-    -e 's/^RESULT: DRY RUN.*/RESULT: SIMULATION (dry run path)/' \
-    "$WORK/run.log" > "$RUN/run.log"
+# the runner's own closing line says RUN COMPLETE; in a simulation that sentence is wrong,
+# and every score the harness printed is a stub's score. Keep the precondition record
+# (that is the part with value), redact the numbers.
+python3 - "$WORK/run.log" "$RUN/run.log" <<'PY'
+import sys
+src, dst = sys.argv[1], sys.argv[2]
+lines = open(src, encoding="utf-8", errors="replace").read().splitlines()
+out, redacting = [], False
+for ln in lines:
+    if ln.startswith("== running =="):
+        out.append(ln)
+        out.append("[redacted: the harness's verdict and score output. In a simulation those are stub")
+        out.append(" answers scored by a real rubric, which is a number-shaped nothing. Removed here so")
+        out.append(" nobody quotes it. The receipt beside this log has no verdict either.]")
+        redacting = True
+        continue
+    if ln.startswith("== pack =="):
+        redacting = False
+        continue
+    if redacting:
+        continue
+    if ln.startswith("evidence:") or ln.startswith("evidence_sha256:"):
+        continue  # the packed tarball is deleted on purpose; do not print a hash of a thing that is not here
+    if ln.startswith("RESULT:"):
+        out.append("RESULT: SIMULATION COMPLETE (if the runner got this far, the glue works; nothing was measured)")
+        continue
+    out.append(ln)
+open(dst, "w", encoding="utf-8").write("SIMULATION LOG. Stub card, mock server, fake model. Not evidence.\n" + "\n".join(out) + "\n")
+PY
 
 # the runner packs a .tar.gz named like evidence; it must not survive as one
 rm -f "$TREE"/run-4070ti-*.tar.gz

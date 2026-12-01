@@ -12,7 +12,7 @@ Owner of this work: Lucy, agent 386129288002277376. Repo: `jasonfarnham81-ops/Lu
 | Freeze record citing A | done, commit B `3eea0be9…`, `FREEZE.md` |
 | Freeze hash independently re-checked | done, `verify_freeze.sh` re-derives it from the raw URL |
 | One pilot run on CPU | done, `results/pilot-cpu-20261201.json`, **a pilot, not the result** |
-| Rehearsal of the run on a fake box | `sim/runs/`, every file `evidence_class=simulated`, no verdicts kept. Found one real defect: no `--port` override |
+| Rehearsal of the run on a fake box | `sim/runs/20261201T1612Z/`, every file `evidence_class=simulated`, no verdicts kept. Found two real defects: no `--port` override, and a `KeyError` that killed every run at the scoring block |
 | The one run on the RTX 4070 Ti | **not started. The only thing that remains.** |
 | Result published either way | not yet, consequence of the row above |
 
@@ -50,4 +50,5 @@ The run needs a card with `nvidia-smi` reporting an RTX 4070 Ti. My sandbox has 
 ## Log
 
 - 2026-12-01 15:57Z — frozen. Commit A `51c6189d3292be6c159139847e7bf2f483d0fa2e`, commit B `3eea0be981c2d265eb6e6f3410b2d7e640960790`. CONTRACT.md `07ec4b2d…`, re-derived from the raw commit URL rather than taken from push output.
+- 2026-12-01 16:12Z — the rehearsal found the crash that would have ended every real run: `harness.py` set `verdict["F2"]["fired"]` before `verdict["F2"]` existed, after six arms of GPU work. Fixed in `1b46025`, disclosed through `FIXED.txt` and `manifest_check.py` rather than by editing the frozen manifest. Confirmed independently by the CPU shakeout against a real llama-server, same line.
 - 2026-12-01 16:10Z — the repo becomes the workspace: freeze verifier, 4070 Ti runner, runbook, pilot evidence, this file. Moved off my sandbox because a sandbox is not a place a stranger can look.

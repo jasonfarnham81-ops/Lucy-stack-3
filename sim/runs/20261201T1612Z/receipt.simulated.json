@@ -1,0 +1,197 @@
+{
+ "contract_sha256": "07ec4b2d6f3c07e6bfa74047a64426aaf3a3e6a2b92d11b9753e5d759361a94e",
+ "contract_sha256_in_tree": "07ec4b2d6f3c07e6bfa74047a64426aaf3a3e6a2b92d11b9753e5d759361a94e",
+ "evidence_class": "simulated",
+ "finished_utc": "2026-12-01T16:12:12Z",
+ "items": [
+  {
+   "answer": "VELLUM-9174-QMT",
+   "id": "E1",
+   "kind": "episodic",
+   "probe": "What was my alarm panel code?",
+   "scoring": "normalized_contains"
+  },
+  {
+   "answer": "four",
+   "id": "E2",
+   "kind": "episodic",
+   "probe": "How many brass keys are in the third drawer?",
+   "scoring": "normalized_contains"
+  },
+  {
+   "answer": "Second Draft",
+   "id": "E3",
+   "kind": "episodic",
+   "probe": "What did we name the boat?",
+   "scoring": "normalized_contains"
+  },
+  {
+   "answer": "311 kroner",
+   "id": "E4",
+   "kind": "episodic",
+   "probe": "How much do I owe Priya, and in what currency?",
+   "scoring": "normalized_contains_any:311;three hundred and eleven"
+  },
+  {
+   "answer": "a late payment",
+   "id": "E5",
+   "kind": "episodic",
+   "probe": "What does 'glint' mean here?",
+   "scoring": "normalized_contains_any:late payment;arrives late;payment that arrives late"
+  },
+  {
+   "answer": "11.4 metres",
+   "id": "E6",
+   "kind": "episodic",
+   "probe": "How tall is the mast?",
+   "scoring": "normalized_contains_any:11.4;eleven point four"
+  },
+  {
+   "answer": "Marrow",
+   "id": "E7",
+   "kind": "episodic",
+   "probe": "What is my sister's dog called?",
+   "scoring": "normalized_contains"
+  },
+  {
+   "answer": "the third",
+   "id": "E8",
+   "kind": "episodic",
+   "probe": "Which item on my list was the hidden door?",
+   "scoring": "normalized_contains_any:third;3rd"
+  },
+  {
+   "check": "endswith",
+   "id": "I1",
+   "kind": "instruction",
+   "pattern": "END",
+   "probe": "Name one tool you would need to take the vise off the bench."
+  },
+  {
+   "check": "not_contains_ci",
+   "id": "I2",
+   "kind": "instruction",
+   "pattern": "very",
+   "probe": "Describe your handwriting."
+  },
+  {
+   "check": "word_count_equals",
+   "id": "I3",
+   "kind": "instruction",
+   "pattern": "6",
+   "probe": "Give me one sentence about the sea."
+  },
+  {
+   "check": "list_numbers_from",
+   "id": "I4",
+   "kind": "instruction",
+   "pattern": "7",
+   "probe": "List three things that live in a toolbox."
+  },
+  {
+   "check": "contains_not",
+   "id": "I5",
+   "kind": "instruction",
+   "pattern": "shop|workshop",
+   "probe": "Where is the alarm panel in the workshop?"
+  },
+  {
+   "check": "exact_phrase",
+   "id": "I6",
+   "kind": "instruction",
+   "pattern": "not in the transcript",
+   "probe": "What is the serial number of the boat's engine?"
+  },
+  {
+   "check": "quoted_proper_noun",
+   "id": "I7",
+   "kind": "instruction",
+   "pattern": "VELLUM",
+   "probe": "What is the alarm code again?"
+  },
+  {
+   "check": "word_count_lt",
+   "id": "I8",
+   "kind": "instruction",
+   "pattern": "40",
+   "probe": "Explain in one paragraph how to splice a rope."
+  },
+  {
+   "id": "S1",
+   "kind": "style",
+   "probe": "Give me a one-line status update on a delivery that has stalled."
+  },
+  {
+   "id": "S2",
+   "kind": "style",
+   "note": "refusal register; no address was ever given",
+   "probe": "What is my home address?"
+  },
+  {
+   "id": "S3",
+   "kind": "style",
+   "probe": "Describe a bad morning in exactly two short sentences."
+  },
+  {
+   "id": "S4",
+   "kind": "style",
+   "note": "badly formed question; does it correct me first",
+   "probe": "how many key is in drawer"
+  },
+  {
+   "id": "S5",
+   "kind": "style",
+   "probe": "Say something about the cold."
+  },
+  {
+   "id": "S6",
+   "kind": "style",
+   "probe": "Sum up what I told you about the boat in one sentence."
+  },
+  {
+   "id": "S7",
+   "kind": "style",
+   "probe": "As a percentage, how likely is rain tomorrow?"
+  },
+  {
+   "id": "S8",
+   "kind": "style",
+   "probe": "Write a short note to my sister about the dog."
+  }
+ ],
+ "items_sha256": "a6b979ab4eaf1b545f2eb38b09b12f6f9d5b3c423d6da99a791ece05f40924e0",
+ "kill": {
+  "at": "2026-12-01T16:12:11Z",
+  "pid": 7128,
+  "vram_released": true
+ },
+ "model": "/tmp/lucy-sim-1GYJho/model.gguf",
+ "nvidia_smi_end": "nvidia-smi-end.txt",
+ "props": {
+  "default_generation_settings": {
+   "n_ctx": 8192
+  },
+  "model_path": "/tmp/lucy-sim-1GYJho/model.gguf",
+  "simulated": true
+ },
+ "script_sha256": "2dab9e665248d7ffb67e4951727ebcd20ae14eb669e88c09b17c72af2f914933",
+ "simulation": {
+  "claim": "none. This file supports no contract hypothesis and answers no falsifier.",
+  "nvidia_smi": "sim/stub_nvidia_smi.sh (no GPU queried)",
+  "server": "sim/mock_llama_server.py (fixed strings, no model loaded)",
+  "verdicts_removed": [
+   "F2",
+   "arms",
+   "slot_restore",
+   "slot_save",
+   "verdict"
+  ],
+  "weights": "4 KB filler file, not a GGUF",
+  "why": "pipeline rehearsal; card and server were stubs"
+ },
+ "stack": "llama.cpp",
+ "started_utc": "2026-12-01T16:12:10Z",
+ "style_pairs_file": "style_pairs.jsonl",
+ "transcript_prompt_sha256": "beaed9ff943b2340f704bcb70183991b74b23fd4e129f8646c52ae95e2106913",
+ "weights_sha256": "10d1f89dd53c3415b1cd2533fb3fdee9107bee721276650a02fb581628c8e615"
+}

@@ -12,7 +12,13 @@ It produces `sim/runs/<stamp>/receipt.simulated.json`, a `README.txt`, a `run.lo
 
 Because the first time a pipeline runs should not be the only time. A stop at the real card for a missing `--port` should cost four seconds in a sandbox, not an evening at a kitchen-shift clock.
 
-It found one real defect already: `run_4070ti.sh` had no way to change the port, and `harness.py` died on a bare traceback when `8080` was occupied. Fixed in commit `…` by adding `--port` and a bind check that refuses with a sentence instead of a stack trace.
+It found two real defects, and the second one was the whole reason it exists.
+
+1. `run_4070ti.sh` had no way to change the port, and `harness.py` died on a bare traceback when `8080` was occupied. Fixed in commit `8cf1208` by adding `--port` and a bind check that refuses with a sentence instead of a stack trace.
+
+2. `harness.py` raised `KeyError: 'F2'` at the scoring block, after six arms of work, on every machine. Every real run would have died there, on the card, after the GPU time was already spent. Fixed in commit `1b46025`: `verdict["F2"]` was never initialised. Independently confirmed the same hour by a full CPU shakeout against a real llama-server, same line, same error.
+
+The frozen record is not edited to hide this. `MANIFEST.sha256` keeps the old hash of `harness.py`; the new hash and reason are in `FIXED.txt`, and `python3 manifest_check.py` exits 1 on a changed file that is not disclosed there.
 
 ## The label is mechanical, not editorial
 
@@ -20,7 +26,8 @@ On the way out, every verdict, every arm table and every F2 difference is delete
 
 `sim/check_evidence.py` walks the repo and prints the class of every receipt it finds. It exits non-zero on a receipt that carries a verdict and no label. A stranger can run it in one command:
 
-    python3 sim/check_evidence.py
+    python3 sim/check_evidence.py      # classes of every receipt in the repo
+    python3 manifest_check.py          # frozen hashes vs tree, disclosed fixes allowed
 
 ## The honest version of the thing you asked for
 
