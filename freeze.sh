@@ -105,17 +105,20 @@ git commit -q -m "FREEZE: CONTRACT.md $CONTRACT_SHA at $COMMIT_A" || die "commit
 COMMIT_B="$(git rev-parse HEAD)"
 say "commit B: $COMMIT_B"
 
-# 6. Push both, then check the thing the milestone actually asks for: the URL resolves.
+# 6. Push, and read the remote back rather than trusting a quiet push.
+BRANCH="$(git symbolic-ref --short -q HEAD || true)"
+[ -n "$BRANCH" ] || BRANCH="lucy-freeze"
+git push -q "$PUSH_TO" "HEAD:refs/heads/$BRANCH" || die "push to $PUSH_TO failed; nothing is frozen until it lands"
+git ls-remote "$PUSH_TO" | grep -q "^$COMMIT_B" || die "push reported success but $PUSH_TO does not list commit $COMMIT_B; nothing is frozen"
+say "pushed: $PUSH_TO refs/heads/$BRANCH -> $COMMIT_B"
+
 if [ "$DRY" = "1" ]; then
-  git push -q "$PUSH_TO" HEAD || die "push to scratch remote failed"
-  say "dry-run: pushed 4 commits worth of history to $REMOTE; skipped HTTP check"
-  say "dry-run: a real freeze also requires https://<host>/<owner>/<repo>/commit/$COMMIT_A to answer 200"
+  say "dry-run: skipped HTTP check"
+  say "dry-run: a real freeze also requires $URL_A to answer 200"
   exit 0
 fi
 
-git push -q "$PUSH_TO" HEAD 2>&1 || die "push failed; nothing is frozen until it lands"
-say "pushed"
-
+# 7. The milestone asks for a URL that resolves. Check it, do not assert it.
 code() { curl -s -o /dev/null -w '%{http_code}' --max-time 20 "$1" || printf '000'; }
 C1="$(code "$URL_A")"
 say "HTTP $C1  $URL_A"
