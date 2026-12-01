@@ -1,0 +1,23 @@
+SIMULATION LOG. Stub card, mock server, fake model. Not evidence.
+== preconditions ==
+utc_start: 2026-12-01T16:23:49Z
+contract_sha256: 07ec4b2d6f3c07e6bfa74047a64426aaf3a3e6a2b92d11b9753e5d759361a94e (frozen)
+tree_rev: 28f4e3957eea241032ee3061b34351cc037a58a1
+model: /tmp/lucy-sim-96KrA6/model.gguf
+model_sha256: 10d1f89dd53c3415b1cd2533fb3fdee9107bee721276650a02fb581628c8e615
+server: /tmp/lucy-sim-96KrA6/stubbin/llama-server
+server_version: mock-llama-server 0.0.0 (SIMULATION, not llama.cpp) 
+gpu: NVIDIA GeForce RTX 4070 Ti (SIMULATED STUB), 12282 MiB, 000.00.00
+slot_save: supported (F3/K arm will run)
+
+port: 48805 (free)
+
+== command ==
+python3 harness.py --server /tmp/lucy-sim-96KrA6/stubbin/llama-server --model /tmp/lucy-sim-96KrA6/model.gguf --out /tmp/lucy-sim-96KrA6/tree/out --port 48805
+run_env: /tmp/lucy-sim-96KrA6/tree/out/run_env.txt (8c0a7893f152beb58e9f2b0691b8d43c50df4f2c804b457349af1df8a2aca966)
+
+== running ==
+[redacted: the harness's verdict and score output. In a simulation those are stub
+ answers scored by a real rubric, which is a number-shaped nothing. Removed here so
+ nobody quotes it. The receipt beside this log has no verdict either.]
+RESULT: SIMULATION COMPLETE (if the runner got this far, the glue works; nothing was measured)
