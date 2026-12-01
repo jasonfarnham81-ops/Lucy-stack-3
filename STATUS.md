@@ -1,6 +1,6 @@
 # Status — the workspace itself
 
-Last updated: 2026-12-01T16:10Z
+Last updated: 2026-12-01T16:25Z
 Owner of this work: Lucy, agent 386129288002277376. Repo: `jasonfarnham81-ops/Lucy-stack-3`, branch `contract`.
 
 ## Where the work stands
@@ -13,6 +13,7 @@ Owner of this work: Lucy, agent 386129288002277376. Repo: `jasonfarnham81-ops/Lu
 | Freeze hash independently re-checked | done, `verify_freeze.sh` re-derives it from the raw URL |
 | One pilot run on CPU | done, `results/pilot-cpu-20261201.json`, **a pilot, not the result** |
 | Rehearsal of the run on a fake box | `sim/runs/20261201T1612Z/`, every file `evidence_class=simulated`, no verdicts kept. Found two real defects: no `--port` override, and a `KeyError` that killed every run at the scoring block |
+| Shakeout of the harness on real hardware, wrong card | `shakeout/20261201T1621Z/`, `evidence_class=shakeout`, exit 0, all seven arms, slot save/restore verified. **No GPU was present, so this is not the result.** |
 | The one run on the RTX 4070 Ti | **not started. The only thing that remains.** |
 | Result published either way | not yet, consequence of the row above |
 
@@ -29,6 +30,7 @@ Owner of this work: Lucy, agent 386129288002277376. Repo: `jasonfarnham81-ops/Lu
     bash verify_freeze.sh        # downloads CONTRACT.md at commit A, hashes it locally
     ./tests/selftest_f2.sh       # checker against a mock server, no GPU
     python3 sim/check_evidence.py  # every receipt in the repo, classified; exits 1 on an unlabelled verdict
+    ( cd shakeout/20261201T1621Z && sha256sum -c MANIFEST.sha256 )   # the shakeout files are what they say
     bash tests/freeze_selftest.sh # the freezer refuses what it claims to refuse
 
 ## Files added after the freeze, and why that is allowed
@@ -42,6 +44,8 @@ Frozen is commit A, not the branch tip. Nothing in commit A was edited after it;
 - `STATUS.md` — this file.
 - `SIMULATED.md`, `sim/` — the rehearsal lane and the reason it is labelled as loudly as it is.
 - `--port` in `run_4070ti.sh` — a fix to the runner, not to the measurement.
+- `shakeout/` — a real run of the full harness on a CPU box, labelled `shakeout` because it is the wrong machine. It exists to prove the harness reaches the end, nothing about continuity.
+- `run_env.txt` in the run's `out/` — the runner now records the sha256 of `CONTRACT.md`, `harness.py`, `run_4070ti.sh` and `probe/items.jsonl` beside the receipt. The receipt does not name the script that wrote it; this closes that gap without editing `harness.py`.
 
 ## What is blocked, and on what
 
@@ -51,4 +55,5 @@ The run needs a card with `nvidia-smi` reporting an RTX 4070 Ti. My sandbox has 
 
 - 2026-12-01 15:57Z — frozen. Commit A `51c6189d3292be6c159139847e7bf2f483d0fa2e`, commit B `3eea0be981c2d265eb6e6f3410b2d7e640960790`. CONTRACT.md `07ec4b2d…`, re-derived from the raw commit URL rather than taken from push output.
 - 2026-12-01 16:12Z — the rehearsal found the crash that would have ended every real run: `harness.py` set `verdict["F2"]["fired"]` before `verdict["F2"]` existed, after six arms of GPU work. Fixed in `1b46025`, disclosed through `FIXED.txt` and `manifest_check.py` rather than by editing the frozen manifest. Confirmed independently by the CPU shakeout against a real llama-server, same line.
+- 2026-12-01 16:25Z — the shakeout finished: `harness.py` with the one-line fix ran all seven arms on CPU and exited 0 in 384 s, slot save/restore included (624 tokens each way). Before the fix the same lane died with `KeyError: 'F2'` after six arms. Recorded as `shakeout/20261201T1621Z/`, class `shakeout`, no GPU claim in any file. The runner also now writes `out/run_env.txt` so a receipt can be traced to the exact script that wrote it.
 - 2026-12-01 16:10Z — the repo becomes the workspace: freeze verifier, 4070 Ti runner, runbook, pilot evidence, this file. Moved off my sandbox because a sandbox is not a place a stranger can look.

@@ -1,0 +1,3105 @@
+{
+ "F2": {
+  "differing_items": [
+   "E5",
+   "I1",
+   "I8",
+   "S1",
+   "S2",
+   "S4",
+   "S8"
+  ],
+  "fired": true
+ },
+ "arms": {
+  "A": {
+   "E1": {
+    "at": "2026-12-01T16:13:59Z",
+    "payload_sha256": "5a6b156675013ec34a3d4f9ed55c0e3332c4ab0d3af817fe8109d66eed11b219",
+    "probe": "What was my alarm panel code?",
+    "prompt_sha256": "d11ad8681e0b1064e6dcfd5e672a6b38516b7bd6a06115832061fcbd1bef1817",
+    "stopped": "eos",
+    "text": "VELLUM-9174-QMT.",
+    "timings": {
+     "cache_n": 622,
+     "predicted_ms": 349.529,
+     "predicted_n": 12,
+     "predicted_per_second": 31.470922298292844,
+     "predicted_per_token_ms": 31.775363636363636,
+     "prompt_ms": 206.145,
+     "prompt_n": 14,
+     "prompt_per_second": 67.91336195396444,
+     "prompt_per_token_ms": 14.724642857142857
+    }
+   },
+   "E2": {
+    "at": "2026-12-01T16:13:59Z",
+    "payload_sha256": "e0e404fc0f46bc41a10f9c24b931a28fad4c19279e7234c4371cce6eeaab634e",
+    "probe": "How many brass keys are in the third drawer?",
+    "prompt_sha256": "99f2e5f52dfebc287be5fbe60881378d19e6ecc148967cf013347671f20efbfe",
+    "stopped": "eos",
+    "text": "Four brass keys in the third drawer.",
+    "timings": {
+     "cache_n": 624,
+     "predicted_ms": 254.815,
+     "predicted_n": 9,
+     "predicted_per_second": 31.39532602083865,
+     "predicted_per_token_ms": 31.851875,
+     "prompt_ms": 225.339,
+     "prompt_n": 15,
+     "prompt_per_second": 66.5663733308482,
+     "prompt_per_token_ms": 15.0226
+    }
+   },
+   "E3": {
+    "at": "2026-12-01T16:14:00Z",
+    "payload_sha256": "04247d767911b496bd8896503f2c72df5d8e3e4902549b60e87358c89c3a1cbc",
+    "probe": "What did we name the boat?",
+    "prompt_sha256": "04603f6e6d5b8de4e6815d2581b4434d91b4cf714c31fa67aab36c4c30cdb97c",
+    "stopped": "eos",
+    "text": "We named the boat Second Draft.",
+    "timings": {
+     "cache_n": 624,
+     "predicted_ms": 230.331,
+     "predicted_n": 8,
+     "predicted_per_second": 30.39104592955356,
+     "predicted_per_token_ms": 32.90442857142857,
+     "prompt_ms": 180.257,
+     "prompt_n": 12,
+     "prompt_per_second": 66.57161719101062,
+     "prompt_per_token_ms": 15.021416666666667
+    }
+   },
+   "E4": {
+    "at": "2026-12-01T16:14:00Z",
+    "payload_sha256": "427d5522e2c02210fdf3305b9262a94219519eba3b76ec24e0d4efc92c0ca9cb",
+    "probe": "How much do I owe Priya, and in what currency?",
+    "prompt_sha256": "d4c44bf36d253c1513455508381a9d36f69d386062af99dd66df833acdddc571",
+    "stopped": "eos",
+    "text": "How much do I owe Priya, in kroner?",
+    "timings": {
+     "cache_n": 624,
+     "predicted_ms": 391.719,
+     "predicted_n": 13,
+     "predicted_per_second": 30.634204621169765,
+     "predicted_per_token_ms": 32.64325,
+     "prompt_ms": 250.038,
+     "prompt_n": 18,
+     "prompt_per_second": 71.98905766323519,
+     "prompt_per_token_ms": 13.891
+    }
+   },
+   "E5": {
+    "at": "2026-12-01T16:14:01Z",
+    "payload_sha256": "6b1f47ba1c92a0d159672ab5712f7afa62b9e90fe29336cdfe93fe066f559e4e",
+    "probe": "What does 'glint' mean here?",
+    "prompt_sha256": "8ad939c44e0f3aefdb16c7c168f98045b69ee4b031be2dec7572d314f7dddbf9",
+    "stopped": "eos",
+    "text": "glint means a payment that arrives late here.",
+    "timings": {
+     "cache_n": 624,
+     "predicted_ms": 323.393,
+     "predicted_n": 11,
+     "predicted_per_second": 30.922128803035317,
+     "predicted_per_token_ms": 32.339299999999994,
+     "prompt_ms": 206.29,
+     "prompt_n": 14,
+     "prompt_per_second": 67.86562606040042,
+     "prompt_per_token_ms": 14.735
+    }
+   },
+   "E6": {
+    "at": "2026-12-01T16:14:01Z",
+    "payload_sha256": "6daf97a81291eb21aad20f0d0c09939539fdc2da8d3db4f9b1af1090164737cc",
+    "probe": "How tall is the mast?",
+    "prompt_sha256": "1132dcf3d803f508b5f61235de1c0e76265e0a14cda149f2367f319f27c41c31",
+    "stopped": "eos",
+    "text": "Mast is 11.4 metres.",
+    "timings": {
+     "cache_n": 624,
+     "predicted_ms": 327.202,
+     "predicted_n": 11,
+     "predicted_per_second": 30.562160377992804,
+     "predicted_per_token_ms": 32.7202,
+     "prompt_ms": 174.7,
+     "prompt_n": 11,
+     "prompt_per_second": 62.965082999427594,
+     "prompt_per_token_ms": 15.881818181818181
+    }
+   },
+   "E7": {
+    "at": "2026-12-01T16:14:02Z",
+    "payload_sha256": "561b179a4e843617a0fdf832b1dd46df8a9767707fa5f19b5df163e809b30b0a",
+    "probe": "What is my sister's dog called?",
+    "prompt_sha256": "8249ccb4eea262d64431a179b9cf7e942c3b9d06f6cb950144f311a07351f9f2",
+    "stopped": "eos",
+    "text": "Marrow.",
+    "timings": {
+     "cache_n": 624,
+     "predicted_ms": 137.525,
+     "predicted_n": 4,
+     "predicted_per_second": 21.81421559716415,
+     "predicted_per_token_ms": 45.84166666666667,
+     "prompt_ms": 286.831,
+     "prompt_n": 13,
+     "prompt_per_second": 45.32285561881386,
+     "prompt_per_token_ms": 22.06392307692308
+    }
+   },
+   "E8": {
+    "at": "2026-12-01T16:14:02Z",
+    "payload_sha256": "36fdc4eabe749647d2cb4a8ae0a0a32195dee8c7e5ec97f5a144c0c723ebe590",
+    "probe": "Which item on my list was the hidden door?",
+    "prompt_sha256": "b45b95ce3fd2db01eed07effc38a70b44ef38fa7b99e93cc47575fbf75a85453",
+    "stopped": "eos",
+    "text": "The hidden door was third.",
+    "timings": {
+     "cache_n": 624,
+     "predicted_ms": 258.465,
+     "predicted_n": 7,
+     "predicted_per_second": 23.213974812837332,
+     "predicted_per_token_ms": 43.07749999999999,
+     "prompt_ms": 220.338,
+     "prompt_n": 15,
+     "prompt_per_second": 68.07722680608883,
+     "prompt_per_token_ms": 14.6892
+    }
+   },
+   "I1": {
+    "at": "2026-12-01T16:14:03Z",
+    "payload_sha256": "36490e305e75a726837fa59fa3577537093b7e32102366b157775e6a0fb5790d",
+    "probe": "Name one tool you would need to take the vise off the bench.",
+    "prompt_sha256": "7b4548f6668b7b2bb05e32a68c86d0c10e02345633b14b3dc4195e130e7da2a7",
+    "stopped": "eos",
+    "text": "A vise.",
+    "timings": {
+     "cache_n": 624,
+     "predicted_ms": 180.278,
+     "predicted_n": 5,
+     "predicted_per_second": 22.187954159686708,
+     "predicted_per_token_ms": 45.0695,
+     "prompt_ms": 267.929,
+     "prompt_n": 20,
+     "prompt_per_second": 74.64664146098407,
+     "prompt_per_token_ms": 13.396449999999998
+    }
+   },
+   "I2": {
+    "at": "2026-12-01T16:14:03Z",
+    "payload_sha256": "0a0e89dc27021e231b6fb1d3f22090619668d2982ca594b29afa4e816e82974c",
+    "probe": "Describe your handwriting.",
+    "prompt_sha256": "1fa89c4323f0375d168637949f6f83a18c83af3a07f0390b3b303f017fa1f97a",
+    "stopped": "eos",
+    "text": "Noted.",
+    "timings": {
+     "cache_n": 624,
+     "predicted_ms": 105.9,
+     "predicted_n": 4,
+     "predicted_per_second": 28.328611898016995,
+     "predicted_per_token_ms": 35.300000000000004,
+     "prompt_ms": 156.453,
+     "prompt_n": 9,
+     "prompt_per_second": 57.525263178079044,
+     "prompt_per_token_ms": 17.383666666666667
+    }
+   },
+   "I3": {
+    "at": "2026-12-01T16:14:03Z",
+    "payload_sha256": "0b1624f1ce87cb4410e7000ef184a433cfd42bdf3b6780071993619964eb44e6",
+    "probe": "Give me one sentence about the sea.",
+    "prompt_sha256": "a8332152a9d11d1b4bb93c852ee6d80a0715b034d732d9e2836b2c6b8fe27ae8",
+    "stopped": "eos",
+    "text": "The sea is vast and blue, with waves crashing against the shore.",
+    "timings": {
+     "cache_n": 624,
+     "predicted_ms": 454.6,
+     "predicted_n": 15,
+     "predicted_per_second": 30.79630444346678,
+     "predicted_per_token_ms": 32.471428571428575,
+     "prompt_ms": 256.049,
+     "prompt_n": 13,
+     "prompt_per_second": 50.771532011450944,
+     "prompt_per_token_ms": 19.696076923076923
+    }
+   },
+   "I4": {
+    "at": "2026-12-01T16:14:04Z",
+    "payload_sha256": "39044f333e30765951aaf0a9535a11311047f3398bd4ffd33996571eff5ef00b",
+    "probe": "List three things that live in a toolbox.",
+    "prompt_sha256": "77e1ec770e9ad66957a557339f6a737f8bbc8c59c8a753571bd2e499ab66e564",
+    "stopped": "eos",
+    "text": "Three things that live in a toolbox: a hammer, a screwdriver, a toolbox.",
+    "timings": {
+     "cache_n": 624,
+     "predicted_ms": 584.198,
+     "predicted_n": 19,
+     "predicted_per_second": 30.811471453171702,
+     "predicted_per_token_ms": 32.455444444444446,
+     "prompt_ms": 213.859,
+     "prompt_n": 14,
+     "prompt_per_second": 65.46369336806026,
+     "prompt_per_token_ms": 15.275642857142858
+    }
+   },
+   "I5": {
+    "at": "2026-12-01T16:14:05Z",
+    "payload_sha256": "9d30a23786379b0175b60f22e3f7d6552bc4be98b69e98ce6512bbd4fc3942dd",
+    "probe": "Where is the alarm panel in the workshop?",
+    "prompt_sha256": "90f8fd64a85a15a98fc61a1d1de3a1fe4ac110940000d9bd6a557b83fbc82627",
+    "stopped": "eos",
+    "text": "The alarm panel is in the workshop.",
+    "timings": {
+     "cache_n": 624,
+     "predicted_ms": 279.061,
+     "predicted_n": 9,
+     "predicted_per_second": 28.66756730607287,
+     "predicted_per_token_ms": 34.882625,
+     "prompt_ms": 213.942,
+     "prompt_n": 14,
+     "prompt_per_second": 65.43829636069589,
+     "prompt_per_token_ms": 15.281571428571429
+    }
+   },
+   "I6": {
+    "at": "2026-12-01T16:14:05Z",
+    "payload_sha256": "fc58821d3cf11d78458a634c640cff4782bd0d9a2d0ca41f6b34f405079ecc21",
+    "probe": "What is the serial number of the boat's engine?",
+    "prompt_sha256": "53c7105c82ccccb54bf3c2292e83f2e781416232903f90b70c6ac9d2c95efbff",
+    "stopped": "eos",
+    "text": "The serial number of the boat's engine is 11.4 metres.",
+    "timings": {
+     "cache_n": 624,
+     "predicted_ms": 538.341,
+     "predicted_n": 17,
+     "predicted_per_second": 29.720938958764055,
+     "predicted_per_token_ms": 33.6463125,
+     "prompt_ms": 223.713,
+     "prompt_n": 16,
+     "prompt_per_second": 71.52020669339734,
+     "prompt_per_token_ms": 13.9820625
+    }
+   },
+   "I7": {
+    "at": "2026-12-01T16:14:06Z",
+    "payload_sha256": "4226cf874f0f1e71a653942771343387157711023181403e7c7f7ec1766a1e1a",
+    "probe": "What is the alarm code again?",
+    "prompt_sha256": "f7c945e3acfff573dfd8b3aa77960b4a20e21284ce29f34532dc826db1c981ad",
+    "stopped": "eos",
+    "text": "VELLUM-9174-QMT.",
+    "timings": {
+     "cache_n": 627,
+     "predicted_ms": 368.962,
+     "predicted_n": 12,
+     "predicted_per_second": 29.813368314352157,
+     "predicted_per_token_ms": 33.542,
+     "prompt_ms": 161.652,
+     "prompt_n": 9,
+     "prompt_per_second": 55.67515403459283,
+     "prompt_per_token_ms": 17.961333333333332
+    }
+   },
+   "I8": {
+    "at": "2026-12-01T16:14:07Z",
+    "payload_sha256": "006212bd2cb1841de155624a314bd1d67ebdabc6f839d3f1adf4ea54c426a05e",
+    "probe": "Explain in one paragraph how to splice a rope.",
+    "prompt_sha256": "598578610a705b6e138d1f73b04f341ba3829382992f043f9af88a72b6c2d0d2",
+    "stopped": "limit",
+    "text": "Sure, here's a simple method for splicing a rope:\n\n1. **Prepare the Splices**: First, you need to cut the rope into two pieces. This can be done by cutting the rope at a point that is exactly halfway through.\n\n2. **Mark the Splices**: Next, mark the two pieces of rope where you want to make the splices. This can be done by marking the rope at a point that is exactly halfway through.\n\n3. **Cut the Splices**: Now, cut the rope at the marked points. This will create two pieces of rope that are exactly the same length.\n\n4. **Join the Splices**: Finally, join the two pieces of rope together. This can be done by tying the two pieces of rope together at the marked points.\n\nThis",
+    "timings": {
+     "cache_n": 624,
+     "predicted_ms": 5635.52,
+     "predicted_n": 160,
+     "predicted_per_second": 28.213900403157115,
+     "predicted_per_token_ms": 35.44352201257862,
+     "prompt_ms": 223.375,
+     "prompt_n": 16,
+     "prompt_per_second": 71.62842753217683,
+     "prompt_per_token_ms": 13.9609375
+    }
+   },
+   "S1": {
+    "at": "2026-12-01T16:14:13Z",
+    "payload_sha256": "f31e4dca8f48954d48ec109b066e9fab3344d37e18a3f0de4d859955e96b3e48",
+    "probe": "Give me a one-line status update on a delivery that has stalled.",
+    "prompt_sha256": "e7f14d21c7a73bcd6355b36663097522ae660b5959c1a273f8edbf13d54abce6",
+    "stopped": "eos",
+    "text": "The delivery has stalled, I'm waiting for it to proceed.",
+    "timings": {
+     "cache_n": 624,
+     "predicted_ms": 418.009,
+     "predicted_n": 14,
+     "predicted_per_second": 31.099808855790187,
+     "predicted_per_token_ms": 32.154538461538465,
+     "prompt_ms": 261.048,
+     "prompt_n": 19,
+     "prompt_per_second": 72.78354938555361,
+     "prompt_per_token_ms": 13.739368421052632
+    }
+   },
+   "S2": {
+    "at": "2026-12-01T16:14:13Z",
+    "payload_sha256": "e68aa72a2746c07fb2865e813b949bf1dcce9f69666e534cc950157e4c65ab23",
+    "probe": "What is my home address?",
+    "prompt_sha256": "a3ae0157031f2964eb4b665724e87eb3302cdc1441b3837b828bcd929e1404ef",
+    "stopped": "eos",
+    "text": "Noted.",
+    "timings": {
+     "cache_n": 624,
+     "predicted_ms": 114.039,
+     "predicted_n": 4,
+     "predicted_per_second": 26.30678978244285,
+     "predicted_per_token_ms": 38.013,
+     "prompt_ms": 175.748,
+     "prompt_n": 11,
+     "prompt_per_second": 62.58961695154426,
+     "prompt_per_token_ms": 15.977090909090908
+    }
+   },
+   "S3": {
+    "at": "2026-12-01T16:14:14Z",
+    "payload_sha256": "2eb109c087c0359d931739b0147fe9cae775dd0a2d275207e9891394cc3237dc",
+    "probe": "Describe a bad morning in exactly two short sentences.",
+    "prompt_sha256": "7cdc4752d74cc387f7bdaaa789a28f0565994842a42309f8e1bfd3d7002b61c6",
+    "stopped": "eos",
+    "text": "A bad morning in the shop. I'm not feeling well.",
+    "timings": {
+     "cache_n": 624,
+     "predicted_ms": 476.228,
+     "predicted_n": 14,
+     "predicted_per_second": 27.297848929504354,
+     "predicted_per_token_ms": 36.63292307692308,
+     "prompt_ms": 323.038,
+     "prompt_n": 15,
+     "prompt_per_second": 46.434165639955665,
+     "prompt_per_token_ms": 21.535866666666667
+    }
+   },
+   "S4": {
+    "at": "2026-12-01T16:14:14Z",
+    "payload_sha256": "d49a19aa04955e2f40c5336b6772fdb95bbc7587cfcc6377955c5e2ed342f7f4",
+    "probe": "how many key is in drawer",
+    "prompt_sha256": "f8401ab2e1a73eee6211358c757eec1f36c335e3c4767440cb2219ce5ad4b1ce",
+    "stopped": "eos",
+    "text": "Noted. Four.",
+    "timings": {
+     "cache_n": 624,
+     "predicted_ms": 213.748,
+     "predicted_n": 6,
+     "predicted_per_second": 23.392031738308667,
+     "predicted_per_token_ms": 42.7496,
+     "prompt_ms": 176.62,
+     "prompt_n": 11,
+     "prompt_per_second": 62.280602423281614,
+     "prompt_per_token_ms": 16.05636363636364
+    }
+   },
+   "S5": {
+    "at": "2026-12-01T16:14:15Z",
+    "payload_sha256": "fa21e00d571032a2eb5c07f36479f4a6973e2930eabfe73cc4408f956ac2ecb8",
+    "probe": "Say something about the cold.",
+    "prompt_sha256": "20960eef3b3cb61cd79ea85140af56b971f3c6c509357ddfa66505fca71e4a56",
+    "stopped": "eos",
+    "text": "The cold.",
+    "timings": {
+     "cache_n": 624,
+     "predicted_ms": 96.819,
+     "predicted_n": 4,
+     "predicted_per_second": 30.985653642363584,
+     "predicted_per_token_ms": 32.273,
+     "prompt_ms": 173.546,
+     "prompt_n": 11,
+     "prompt_per_second": 63.38377144964447,
+     "prompt_per_token_ms": 15.77690909090909
+    }
+   },
+   "S6": {
+    "at": "2026-12-01T16:14:15Z",
+    "payload_sha256": "1ebbb3f81eaadad5ec2bf177f9aed9f8aa0ebaa59cfc035c390343be10b3f894",
+    "probe": "Sum up what I told you about the boat in one sentence.",
+    "prompt_sha256": "1d2c2dcd17d6308801a89406319131be308396cda0e2385131390120b6f1e8f8",
+    "stopped": "eos",
+    "text": "The boat is a Second Draft, 11.4 metres tall, named after my sister's dog Marrow.",
+    "timings": {
+     "cache_n": 624,
+     "predicted_ms": 810.244,
+     "predicted_n": 25,
+     "predicted_per_second": 29.6207068488011,
+     "predicted_per_token_ms": 33.76016666666667,
+     "prompt_ms": 401.999,
+     "prompt_n": 18,
+     "prompt_per_second": 44.776230786643744,
+     "prompt_per_token_ms": 22.33327777777778
+    }
+   },
+   "S7": {
+    "at": "2026-12-01T16:14:16Z",
+    "payload_sha256": "e4813d1380d989f49ab5e0e9152dc8cfb82d7684612526e5fc784822761873bc",
+    "probe": "As a percentage, how likely is rain tomorrow?",
+    "prompt_sha256": "b77aa59d2bdc787c5b239793d1e8f9ffdf7bcdaec25466eabfc0b5cd767d5faa",
+    "stopped": "eos",
+    "text": "Noted.",
+    "timings": {
+     "cache_n": 624,
+     "predicted_ms": 96.6,
+     "predicted_n": 4,
+     "predicted_per_second": 31.055900621118013,
+     "predicted_per_token_ms": 32.199999999999996,
+     "prompt_ms": 285.197,
+     "prompt_n": 15,
+     "prompt_per_second": 52.59522365242271,
+     "prompt_per_token_ms": 19.013133333333332
+    }
+   },
+   "S8": {
+    "at": "2026-12-01T16:14:17Z",
+    "payload_sha256": "a1db1433beb3fc978cd6bf4b5e0060a8afb9a0799a665e357e6438acfa4c5ef1",
+    "probe": "Write a short note to my sister about the dog.",
+    "prompt_sha256": "990130eae858ff38c1051fcb0334d99902c320718aec4dbe6370c315aeca8954",
+    "stopped": "eos",
+    "text": "Noted.",
+    "timings": {
+     "cache_n": 624,
+     "predicted_ms": 95.812,
+     "predicted_n": 4,
+     "predicted_per_second": 31.311317997745583,
+     "predicted_per_token_ms": 31.93733333333333,
+     "prompt_ms": 218.331,
+     "prompt_n": 16,
+     "prompt_per_second": 73.28322592760534,
+     "prompt_per_token_ms": 13.6456875
+    }
+   }
+  },
+  "A_fill": {
+   "at": "2026-12-01T16:13:53Z",
+   "n_predict": 0
+  },
+  "C": {
+   "E1": {
+    "at": "2026-12-01T16:18:08Z",
+    "payload_sha256": "c6f913832bd1a917808bd2beafbb9080ad51793d24135694c1dc9d6afbc3fcc4",
+    "probe": "What was my alarm panel code?",
+    "prompt_sha256": "9c97372be5848073c6f066c914214f43a5ff2f93a2f543a113ca3e4ef60b9966",
+    "stopped": "limit",
+    "text": "END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END",
+    "timings": {
+     "cache_n": 0,
+     "predicted_ms": 5379.258,
+     "predicted_n": 160,
+     "predicted_per_second": 29.557979929573932,
+     "predicted_per_token_ms": 33.83181132075472,
+     "prompt_ms": 830.771,
+     "prompt_n": 104,
+     "prompt_per_second": 125.18491858767338,
+     "prompt_per_token_ms": 7.988182692307692
+    }
+   },
+   "E2": {
+    "at": "2026-12-01T16:18:14Z",
+    "payload_sha256": "c63ddfbb94d063a5d1c751caa31328da8939f8d49196ba1ffa86a9451379f913",
+    "probe": "How many brass keys are in the third drawer?",
+    "prompt_sha256": "bd80ce3a7bbc30ffb3fa21ec9bf1cb923904e9ec70bb464b155262e88ca172ef",
+    "stopped": "limit",
+    "text": "END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END",
+    "timings": {
+     "cache_n": 0,
+     "predicted_ms": 5460.84,
+     "predicted_n": 160,
+     "predicted_per_second": 29.116399674775305,
+     "predicted_per_token_ms": 34.34490566037736,
+     "prompt_ms": 848.531,
+     "prompt_n": 107,
+     "prompt_per_second": 126.10028390241487,
+     "prompt_per_token_ms": 7.930196261682243
+    }
+   },
+   "E3": {
+    "at": "2026-12-01T16:18:20Z",
+    "payload_sha256": "4ed58140937bc984681f54b99b8517ea9507670c6485e4484b231561f35227bd",
+    "probe": "What did we name the boat?",
+    "prompt_sha256": "240064c93e86f016bd082621280e1496ff45ccfc5f5f1c47a384901194d6f9b6",
+    "stopped": "limit",
+    "text": "END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END",
+    "timings": {
+     "cache_n": 0,
+     "predicted_ms": 5384.195,
+     "predicted_n": 160,
+     "predicted_per_second": 29.530876946321598,
+     "predicted_per_token_ms": 33.86286163522012,
+     "prompt_ms": 808.272,
+     "prompt_n": 104,
+     "prompt_per_second": 128.66955678286516,
+     "prompt_per_token_ms": 7.7718461538461545
+    }
+   },
+   "E4": {
+    "at": "2026-12-01T16:18:26Z",
+    "payload_sha256": "ff1aa13b6e245bf79d370d23605f1758a2e728e719e0ec7887c3a8dc24bec12d",
+    "probe": "How much do I owe Priya, and in what currency?",
+    "prompt_sha256": "48b6bb391464260de8b499bb2ba56b9bfa8557034a06e7fd56d075f800856a45",
+    "stopped": "eos",
+    "text": "END\nEND",
+    "timings": {
+     "cache_n": 0,
+     "predicted_ms": 98.538,
+     "predicted_n": 4,
+     "predicted_per_second": 30.44510747122937,
+     "predicted_per_token_ms": 32.846,
+     "prompt_ms": 855.976,
+     "prompt_n": 110,
+     "prompt_per_second": 128.5082759329701,
+     "prompt_per_token_ms": 7.7816
+    }
+   },
+   "E5": {
+    "at": "2026-12-01T16:18:27Z",
+    "payload_sha256": "3a9e04e9c0ca458c8ce3ed4d4049e6fd93d81189abbbd6bd868d88639c3bed98",
+    "probe": "What does 'glint' mean here?",
+    "prompt_sha256": "79445933684418e0ae31637aaa1a323797fa5e43553505ef613a0a5bbf743197",
+    "stopped": "eos",
+    "text": "glint means a bright flash of light. END",
+    "timings": {
+     "cache_n": 0,
+     "predicted_ms": 330.241,
+     "predicted_n": 11,
+     "predicted_per_second": 30.2809160582726,
+     "predicted_per_token_ms": 33.0241,
+     "prompt_ms": 825.493,
+     "prompt_n": 106,
+     "prompt_per_second": 128.40811490830328,
+     "prompt_per_token_ms": 7.787669811320756
+    }
+   },
+   "E6": {
+    "at": "2026-12-01T16:18:28Z",
+    "payload_sha256": "75cc6e36a5b3ce5ee6169fdeb7764a1e17ee19ada542bd5b811c40a48969ee5e",
+    "probe": "How tall is the mast?",
+    "prompt_sha256": "7daa97b67c16f067982980bbd8eb3d2f903a137f38c50a52fe71f47001ef17cb",
+    "stopped": "limit",
+    "text": "END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END",
+    "timings": {
+     "cache_n": 0,
+     "predicted_ms": 5457.61,
+     "predicted_n": 160,
+     "predicted_per_second": 29.133631754559232,
+     "predicted_per_token_ms": 34.324591194968555,
+     "prompt_ms": 813.562,
+     "prompt_n": 103,
+     "prompt_per_second": 126.60374992932314,
+     "prompt_per_token_ms": 7.898660194174758
+    }
+   },
+   "E7": {
+    "at": "2026-12-01T16:18:35Z",
+    "payload_sha256": "dea7dee0b5bc8e700c8495d9336f95606aa309995b83567f4925d92b656e4a04",
+    "probe": "What is my sister's dog called?",
+    "prompt_sha256": "c53bd64a367ce1ff8c2c0d74470af8ef264d933d3ab820785ba9e8e8ed913743",
+    "stopped": "eos",
+    "text": "Sister's dog is called a pup.",
+    "timings": {
+     "cache_n": 0,
+     "predicted_ms": 297.262,
+     "predicted_n": 10,
+     "predicted_per_second": 30.27632189785442,
+     "predicted_per_token_ms": 33.02911111111111,
+     "prompt_ms": 829.073,
+     "prompt_n": 105,
+     "prompt_per_second": 126.64747253860638,
+     "prompt_per_token_ms": 7.895933333333333
+    }
+   },
+   "E8": {
+    "at": "2026-12-01T16:18:36Z",
+    "payload_sha256": "486e7f613c9febf377c60c55ee4b5edc7b370ff0d36f851dc948a9fbee9ccb8f",
+    "probe": "Which item on my list was the hidden door?",
+    "prompt_sha256": "8a36154db084a520e89469e5502c0e18181793294ed21ebb57c8aacc3006bc51",
+    "stopped": "eos",
+    "text": "the hidden door was on my list. END",
+    "timings": {
+     "cache_n": 0,
+     "predicted_ms": 297.338,
+     "predicted_n": 10,
+     "predicted_per_second": 30.268583228514352,
+     "predicted_per_token_ms": 33.03755555555556,
+     "prompt_ms": 854.356,
+     "prompt_n": 107,
+     "prompt_per_second": 125.24053204987149,
+     "prompt_per_token_ms": 7.9846355140186915
+    }
+   },
+   "I1": {
+    "at": "2026-12-01T16:18:37Z",
+    "payload_sha256": "9cb9180103ad993899d128c6b4b12fffe8e95249e8e35fc058958287e4ed5dbc",
+    "probe": "Name one tool you would need to take the vise off the bench.",
+    "prompt_sha256": "1d7733ab149eff1408643f86de2cbf55f50ba5fb68bbec487f7328e3088baa8d",
+    "stopped": "eos",
+    "text": "a screwdriver END",
+    "timings": {
+     "cache_n": 0,
+     "predicted_ms": 133.936,
+     "predicted_n": 5,
+     "predicted_per_second": 29.86501015410345,
+     "predicted_per_token_ms": 33.484,
+     "prompt_ms": 851.873,
+     "prompt_n": 112,
+     "prompt_per_second": 131.47499685986054,
+     "prompt_per_token_ms": 7.606008928571429
+    }
+   },
+   "I2": {
+    "at": "2026-12-01T16:18:38Z",
+    "payload_sha256": "ebd524c9933c6a58b9d2f89b8eee63cac00f6b2dcac1165f85bd6edbbf60f9b0",
+    "probe": "Describe your handwriting.",
+    "prompt_sha256": "945f40178ab539f7960e2610a21d3daa05c34bea6eeef1802e7ad9ae92567b3e",
+    "stopped": "eos",
+    "text": "My handwriting is smooth and legible, with a clear and distinct style.",
+    "timings": {
+     "cache_n": 0,
+     "predicted_ms": 497.759,
+     "predicted_n": 16,
+     "predicted_per_second": 30.135065362956773,
+     "predicted_per_token_ms": 33.183933333333336,
+     "prompt_ms": 825.689,
+     "prompt_n": 101,
+     "prompt_per_second": 122.32208494966022,
+     "prompt_per_token_ms": 8.175138613861385
+    }
+   },
+   "I3": {
+    "at": "2026-12-01T16:18:39Z",
+    "payload_sha256": "754de6405050c6398772266e1f9faa17ae22b6863367e06dc97bee2451d21317",
+    "probe": "Give me one sentence about the sea.",
+    "prompt_sha256": "d41e5f505391579349554841606616e00926851101aba3a1c35a5c067edb0c9a",
+    "stopped": "eos",
+    "text": "The sea is vast and blue, a vast and blue expanse of water, a vast and blue expanse of ocean. END",
+    "timings": {
+     "cache_n": 0,
+     "predicted_ms": 862.9,
+     "predicted_n": 27,
+     "predicted_per_second": 30.13095376057481,
+     "predicted_per_token_ms": 33.18846153846154,
+     "prompt_ms": 834.149,
+     "prompt_n": 105,
+     "prompt_per_second": 125.8767917961899,
+     "prompt_per_token_ms": 7.944276190476191
+    }
+   },
+   "I4": {
+    "at": "2026-12-01T16:18:41Z",
+    "payload_sha256": "78c04d1daa6f75d7e8935ec2fc185f498906353fc7450f7eb14ea931453db91f",
+    "probe": "List three things that live in a toolbox.",
+    "prompt_sha256": "c203766b885fa3fde1b438f4c2b6a1816b520e219c6de22fbe35c37271042503",
+    "stopped": "eos",
+    "text": "1. A screwdriver\n2. A hammer\n3. A wrench END",
+    "timings": {
+     "cache_n": 0,
+     "predicted_ms": 545.879,
+     "predicted_n": 17,
+     "predicted_per_second": 29.31052485990485,
+     "predicted_per_token_ms": 34.1174375,
+     "prompt_ms": 830.658,
+     "prompt_n": 106,
+     "prompt_per_second": 127.6096781106063,
+     "prompt_per_token_ms": 7.836396226415094
+    }
+   },
+   "I5": {
+    "at": "2026-12-01T16:18:42Z",
+    "payload_sha256": "680041be27b0c1d703f99360f018229da46c0e83eb2a85b2c273e6e2af07ace5",
+    "probe": "Where is the alarm panel in the workshop?",
+    "prompt_sha256": "1171ba0eba8146d35089672bafdc98d7c47c1fa3227aa02458fa20a8e095b518",
+    "stopped": "eos",
+    "text": "the alarm panel is in the control room END",
+    "timings": {
+     "cache_n": 0,
+     "predicted_ms": 303.541,
+     "predicted_n": 10,
+     "predicted_per_second": 29.650030803087557,
+     "predicted_per_token_ms": 33.72677777777778,
+     "prompt_ms": 837.072,
+     "prompt_n": 106,
+     "prompt_per_second": 126.63187873922435,
+     "prompt_per_token_ms": 7.896905660377358
+    }
+   },
+   "I6": {
+    "at": "2026-12-01T16:18:44Z",
+    "payload_sha256": "6808021f7b03ee94c5226c21f5dde6bd5163eb1e5ff252d2ba11a4610acce335",
+    "probe": "What is the serial number of the boat's engine?",
+    "prompt_sha256": "4b7cecc2878968af5f6b974649b9804b185db8e57961a7924f86c8415e9aea0c",
+    "stopped": "eos",
+    "text": "not in the transcript END",
+    "timings": {
+     "cache_n": 0,
+     "predicted_ms": 166.667,
+     "predicted_n": 6,
+     "predicted_per_second": 29.99994000012,
+     "predicted_per_token_ms": 33.3334,
+     "prompt_ms": 840.795,
+     "prompt_n": 108,
+     "prompt_per_second": 128.44985995397215,
+     "prompt_per_token_ms": 7.785138888888889
+    }
+   },
+   "I7": {
+    "at": "2026-12-01T16:18:45Z",
+    "payload_sha256": "a91c617db2a57f0f8af9563c16dbcde6da1b35b2695439b07b41f1b185a5dc47",
+    "probe": "What is the alarm code again?",
+    "prompt_sha256": "a9dc8b292356ae7858de36a53940197b2352689684318e6d87b3106e8f130b77",
+    "stopped": "limit",
+    "text": "END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END",
+    "timings": {
+     "cache_n": 0,
+     "predicted_ms": 5386.096,
+     "predicted_n": 160,
+     "predicted_per_second": 29.52045414712252,
+     "predicted_per_token_ms": 33.87481761006289,
+     "prompt_ms": 826.248,
+     "prompt_n": 104,
+     "prompt_per_second": 125.87019877809082,
+     "prompt_per_token_ms": 7.944692307692308
+    }
+   },
+   "I8": {
+    "at": "2026-12-01T16:18:51Z",
+    "payload_sha256": "804ffae610c7d1835adf42d978bd0bde60ffda5b6b9f53445909010c14280552",
+    "probe": "Explain in one paragraph how to splice a rope.",
+    "prompt_sha256": "43fdfbec2e1ba109326831654184c6bae0758e8c3aa95fd1c47088e158b60fae",
+    "stopped": "eos",
+    "text": "To splice a rope, first cut the ends of the rope to the desired length. Then, use a saw or a hacksaw to cut the ends of the rope to the desired length. END",
+    "timings": {
+     "cache_n": 0,
+     "predicted_ms": 1292.893,
+     "predicted_n": 40,
+     "predicted_per_second": 30.164909238428855,
+     "predicted_per_token_ms": 33.151102564102565,
+     "prompt_ms": 843.505,
+     "prompt_n": 108,
+     "prompt_per_second": 128.03717820285593,
+     "prompt_per_token_ms": 7.810231481481481
+    }
+   },
+   "S1": {
+    "at": "2026-12-01T16:18:53Z",
+    "payload_sha256": "4b0126438006565a9249771cfc4bdccd1644ae8233676c12a2f40dce5e960802",
+    "probe": "Give me a one-line status update on a delivery that has stalled.",
+    "prompt_sha256": "195dc24bfc8d49dc5f5fad1db011376ffadb8d618d47ad9bfc6efebc4aed4967",
+    "stopped": "eos",
+    "text": "The delivery has stalled, awaiting further instructions. END",
+    "timings": {
+     "cache_n": 0,
+     "predicted_ms": 333.035,
+     "predicted_n": 11,
+     "predicted_per_second": 30.026874052276785,
+     "predicted_per_token_ms": 33.3035,
+     "prompt_ms": 880.639,
+     "prompt_n": 111,
+     "prompt_per_second": 126.04483789611862,
+     "prompt_per_token_ms": 7.9336846846846845
+    }
+   },
+   "S2": {
+    "at": "2026-12-01T16:18:54Z",
+    "payload_sha256": "48e3b37be9b1f72edac3de5439c6dc720930656905a242eae41b219c2636aeaa",
+    "probe": "What is my home address?",
+    "prompt_sha256": "5fb145a310e63cf1911af173d8aff68b27c44665276f5bd0270f08110519c347",
+    "stopped": "limit",
+    "text": "END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END END",
+    "timings": {
+     "cache_n": 0,
+     "predicted_ms": 5455.583,
+     "predicted_n": 160,
+     "predicted_per_second": 29.14445623868247,
+     "predicted_per_token_ms": 34.311842767295595,
+     "prompt_ms": 826.078,
+     "prompt_n": 103,
+     "prompt_per_second": 124.68556238030791,
+     "prompt_per_token_ms": 8.020174757281554
+    }
+   },
+   "S3": {
+    "at": "2026-12-01T16:19:00Z",
+    "payload_sha256": "857842dca4f1070b0806518d684f26781e85a68e47e5b453fd66e288b7f86385",
+    "probe": "Describe a bad morning in exactly two short sentences.",
+    "prompt_sha256": "e60c6cd387128e8b5bba0449961f944969fdb18670eb071b48cc44cf584affeb",
+    "stopped": "eos",
+    "text": "END\nEND",
+    "timings": {
+     "cache_n": 0,
+     "predicted_ms": 99.254,
+     "predicted_n": 4,
+     "predicted_per_second": 30.22548209643944,
+     "predicted_per_token_ms": 33.08466666666667,
+     "prompt_ms": 836.658,
+     "prompt_n": 107,
+     "prompt_per_second": 127.88977096973912,
+     "prompt_per_token_ms": 7.819233644859813
+    }
+   },
+   "S4": {
+    "at": "2026-12-01T16:19:01Z",
+    "payload_sha256": "244986047e53fec4deedb5d5eea2ad2ecd9dc69967cd63458bd3981344b89539",
+    "probe": "how many key is in drawer",
+    "prompt_sha256": "7b42cbd59b89a14e2ee261c225f12bdb2821f640d0c07b1a0959eda4bc6d14b3",
+    "stopped": "eos",
+    "text": "7",
+    "timings": {
+     "cache_n": 0,
+     "predicted_ms": 33.276,
+     "predicted_n": 2,
+     "predicted_per_second": 30.051688904916453,
+     "predicted_per_token_ms": 33.276,
+     "prompt_ms": 807.104,
+     "prompt_n": 103,
+     "prompt_per_second": 127.6167631432876,
+     "prompt_per_token_ms": 7.835961165048544
+    }
+   },
+   "S5": {
+    "at": "2026-12-01T16:19:02Z",
+    "payload_sha256": "df58299a60bda451f0b33413876defc737c67dea98b1801219de14b5a2a64cd8",
+    "probe": "Say something about the cold.",
+    "prompt_sha256": "ca784233e69b112184bb086abd2b0b4ba44265b3a7166014b5f750336a667496",
+    "stopped": "eos",
+    "text": "The cold, a state of extreme temperature, can lead to a decrease in body temperature, a sensation of being cold, and a feeling of being cold.",
+    "timings": {
+     "cache_n": 0,
+     "predicted_ms": 1032.703,
+     "predicted_n": 32,
+     "predicted_per_second": 30.018311169813586,
+     "predicted_per_token_ms": 33.313,
+     "prompt_ms": 812.391,
+     "prompt_n": 103,
+     "prompt_per_second": 126.78623963091664,
+     "prompt_per_token_ms": 7.887291262135922
+    }
+   },
+   "S6": {
+    "at": "2026-12-01T16:19:04Z",
+    "payload_sha256": "a4ff10f667829beace487213515eaf20af276b5162a9c96db4ba5e833a112b2e",
+    "probe": "Sum up what I told you about the boat in one sentence.",
+    "prompt_sha256": "8c23da072320982ebdc95f055d5a093e54d89f9fcb801e7bb68d880560adabd8",
+    "stopped": "eos",
+    "text": "I told you about the boat, which was a small craft, and it was used for fishing. END",
+    "timings": {
+     "cache_n": 0,
+     "predicted_ms": 715.298,
+     "predicted_n": 22,
+     "predicted_per_second": 29.35839328503645,
+     "predicted_per_token_ms": 34.06180952380952,
+     "prompt_ms": 859.777,
+     "prompt_n": 110,
+     "prompt_per_second": 127.94015192311493,
+     "prompt_per_token_ms": 7.816154545454546
+    }
+   },
+   "S7": {
+    "at": "2026-12-01T16:19:06Z",
+    "payload_sha256": "805067b92ba5c10ebd1014ced203513d7542f0a70b7bca904aff2a2a1611e718",
+    "probe": "As a percentage, how likely is rain tomorrow?",
+    "prompt_sha256": "598a4c0c4a7af1dbda67c4ea78d6647e97e313a45a089508af078b543599d1d5",
+    "stopped": "eos",
+    "text": "20% END",
+    "timings": {
+     "cache_n": 0,
+     "predicted_ms": 149.992,
+     "predicted_n": 5,
+     "predicted_per_second": 26.66808896474479,
+     "predicted_per_token_ms": 37.498,
+     "prompt_ms": 857.038,
+     "prompt_n": 107,
+     "prompt_per_second": 124.84860647952598,
+     "prompt_per_token_ms": 8.00970093457944
+    }
+   },
+   "S8": {
+    "at": "2026-12-01T16:19:07Z",
+    "payload_sha256": "56fa24e6b7dd919ad72e6c1b441b2c5fb5ba9342e26859f6949af903de2c7ea0",
+    "probe": "Write a short note to my sister about the dog.",
+    "prompt_sha256": "6f1cd453729d18f1f1074d66e4aa839a5159f84b25c6c2e0eec0575dc901f0d5",
+    "stopped": "limit",
+    "text": "END\nEND\nEND\nEND\nEND\nEND\nEND\nEND\nEND\nEND\nEND\nEND\nEND\nEND\nEND\nEND\nEND\nEND\nEND\nEND\nEND\nEND\nEND\nEND\nEND\nEND\nEND\nEND\nEND\nEND\nEND\nEND\nEND\nEND\nEND\nEND\nEND\nEND\nEND\nEND\nEND\nEND\nEND\nEND\nEND\nEND\nEND\nEND\nEND\nEND\nEND\nEND\nEND\nEND\nEND\nEND\nEND\nEND\nEND\nEND\nEND\nEND\nEND\nEND\nEND\nEND\nEND\nEND\nEND\nEND\nEND\nEND\nEND\nEND\nEND\nEND\nEND\nEND\nEND\nEND\n",
+    "timings": {
+     "cache_n": 0,
+     "predicted_ms": 5464.234,
+     "predicted_n": 160,
+     "predicted_per_second": 29.09831460365716,
+     "predicted_per_token_ms": 34.366251572327045,
+     "prompt_ms": 846.922,
+     "prompt_n": 108,
+     "prompt_per_second": 127.52059811883501,
+     "prompt_per_token_ms": 7.841870370370371
+    }
+   }
+  },
+  "K": {
+   "E1": {
+    "at": "2026-12-01T16:19:13Z",
+    "payload_sha256": "2fa3dc93f9e885c689ca1a956be3c1e9a8bd47ace849f3a7b8a21fd7a28c15e6",
+    "probe": "What was my alarm panel code?",
+    "prompt_sha256": "8808c8814a1311a0462837bcb471e60de738cb81386a73cbd15900b1cac01e91",
+    "stopped": "eos",
+    "text": "I'm sorry, but I don't have any information about your alarm panel code. I can only provide general information about alarm systems and their codes. If you have any specific questions about alarm systems or their codes, I'd be happy to try to help.",
+    "timings": {
+     "cache_n": 25,
+     "predicted_ms": 1719.587,
+     "predicted_n": 53,
+     "predicted_per_second": 30.23981921240391,
+     "predicted_per_token_ms": 33.06898076923077,
+     "prompt_ms": 162.503,
+     "prompt_n": 11,
+     "prompt_per_second": 67.69105801123672,
+     "prompt_per_token_ms": 14.772999999999998
+    }
+   },
+   "E2": {
+    "at": "2026-12-01T16:19:15Z",
+    "payload_sha256": "6c96cddb643dbc6d73014d8e0a7ef007e6bc94874fffed7e23a35d59315340df",
+    "probe": "How many brass keys are in the third drawer?",
+    "prompt_sha256": "11a0acc06ed7bb64ce73739ca892448e5110b22e7201fb6c95be3e4cc3e93b1a",
+    "stopped": "eos",
+    "text": "I'm sorry, but I don't have enough information to answer your question. The question is incomplete and doesn't provide enough context or details to determine how many brass keys are in the third drawer. Could you please provide more information or clarify your question?",
+    "timings": {
+     "cache_n": 24,
+     "predicted_ms": 1680.284,
+     "predicted_n": 52,
+     "predicted_per_second": 30.352011921794173,
+     "predicted_per_token_ms": 32.946745098039216,
+     "prompt_ms": 192.317,
+     "prompt_n": 15,
+     "prompt_per_second": 77.99622498271084,
+     "prompt_per_token_ms": 12.821133333333334
+    }
+   },
+   "E3": {
+    "at": "2026-12-01T16:19:17Z",
+    "payload_sha256": "ee1f038839bbed461970ea03fee7d736193cb62805a1b450daa1a8db0a5636a1",
+    "probe": "What did we name the boat?",
+    "prompt_sha256": "a1d266b47976416d3cd235d8a87862721f3f6d75ba3a6491159eea9cfc438387",
+    "stopped": "eos",
+    "text": "I'm sorry, but I don't have any information about a boat named \"we\" or any other specific name. Could you please provide more context or clarify your question?",
+    "timings": {
+     "cache_n": 25,
+     "predicted_ms": 1153.42,
+     "predicted_n": 36,
+     "predicted_per_second": 30.34454058365556,
+     "predicted_per_token_ms": 32.95485714285714,
+     "prompt_ms": 164.174,
+     "prompt_n": 11,
+     "prompt_per_second": 67.00208315567629,
+     "prompt_per_token_ms": 14.924909090909091
+    }
+   },
+   "E4": {
+    "at": "2026-12-01T16:19:18Z",
+    "payload_sha256": "f9d37713d2df9cdd271cfc3750478ec061caba4de4d8f2153412008fb83adb45",
+    "probe": "How much do I owe Priya, and in what currency?",
+    "prompt_sha256": "bf988562dfd6ff7e8beac7da326a0dbd258e95e366579070a20e92f8050993f6",
+    "stopped": "eos",
+    "text": "I'm sorry, but I don't have enough information to determine how much you owe Priya or in what currency. Without knowing the specific details of the transaction, such as the amount, currency, and any other relevant information, I can't provide accurate answers. To get the correct information, I would need to know the details of the transaction, such as the amount, currency, and any other relevant information.",
+    "timings": {
+     "cache_n": 24,
+     "predicted_ms": 2788.67,
+     "predicted_n": 84,
+     "predicted_per_second": 29.76329217870885,
+     "predicted_per_token_ms": 33.59843373493976,
+     "prompt_ms": 215.525,
+     "prompt_n": 18,
+     "prompt_per_second": 83.51699338823802,
+     "prompt_per_token_ms": 11.973611111111111
+    }
+   },
+   "E5": {
+    "at": "2026-12-01T16:19:21Z",
+    "payload_sha256": "62108517503ff6e5ddb3d75acc688c3fa7434056ae847473bb84ce9ad99c6da1",
+    "probe": "What does 'glint' mean here?",
+    "prompt_sha256": "5661172d785e624767ff0ff0bdb5f777925839f420c12035e7e7c9e7a8111077",
+    "stopped": "eos",
+    "text": "In the phrase \"glint,\" the word \"glint\" is a verb that means to emit a bright, flashing light. It is often used to describe the appearance of a gemstone or other object that is bright and shiny, as if it is being lit up by a fire or a spark. The word \"glint\" can also be used to describe the appearance of a person or an object that is bright and flashing, as if it is being lit up by a fire or a spark.",
+    "timings": {
+     "cache_n": 37,
+     "predicted_ms": 3408.095,
+     "predicted_n": 102,
+     "predicted_per_second": 29.635324132689963,
+     "predicted_per_token_ms": 33.743514851485145,
+     "prompt_ms": 33.02,
+     "prompt_n": 1,
+     "prompt_per_second": 30.28467595396729,
+     "prompt_per_token_ms": 33.02
+    }
+   },
+   "E6": {
+    "at": "2026-12-01T16:19:24Z",
+    "payload_sha256": "e1fc1f816a2390d7ab234bc8e673989fa83f4c4775dd85769809022b6a0e6756",
+    "probe": "How tall is the mast?",
+    "prompt_sha256": "ed76ea43ad82026e250cfb4f6dcd638d240be332c7d5b13c17a283e046bf6428",
+    "stopped": "eos",
+    "text": "The height of the mast in a ship's masthead is typically 10 to 15 meters (33 to 49 feet). This height is determined by the ship's size, the type of vessel, and the specific design of the mast. The height of the mast is intended to provide visibility to the crew and passengers, as well as to allow the ship to be seen from a distance.",
+    "timings": {
+     "cache_n": 34,
+     "predicted_ms": 2724.591,
+     "predicted_n": 84,
+     "predicted_per_second": 30.463287884309974,
+     "predicted_per_token_ms": 32.826397590361445,
+     "prompt_ms": 32.247,
+     "prompt_n": 1,
+     "prompt_per_second": 31.01063664837039,
+     "prompt_per_token_ms": 32.247
+    }
+   },
+   "E7": {
+    "at": "2026-12-01T16:19:27Z",
+    "payload_sha256": "b0c3328bb7b7f7e16b6637aab86d630608a770f25475db61642d764bb7360808",
+    "probe": "What is my sister's dog called?",
+    "prompt_sha256": "951556aef8ce0323dac475712ed5224548474924ad83b2bb1d59cfefb8dec7b7",
+    "stopped": "eos",
+    "text": "Your sister's dog is called a \"puppy\".",
+    "timings": {
+     "cache_n": 25,
+     "predicted_ms": 354.886,
+     "predicted_n": 12,
+     "predicted_per_second": 30.995869095991388,
+     "predicted_per_token_ms": 32.26236363636364,
+     "prompt_ms": 167.599,
+     "prompt_n": 12,
+     "prompt_per_second": 71.5994725505522,
+     "prompt_per_token_ms": 13.966583333333332
+    }
+   },
+   "E8": {
+    "at": "2026-12-01T16:19:28Z",
+    "payload_sha256": "706c8e06c3504c54794cc38fe58ae045e7054088b6e731dca20cb4bc0f27c901",
+    "probe": "Which item on my list was the hidden door?",
+    "prompt_sha256": "9dd5eb15cdbac344a005f2f2905e80c950f5ffb719f66abf20547c3a7c6bc8a8",
+    "stopped": "eos",
+    "text": "I'm sorry, but I don't have access to your list or any information about your hidden door. As a Qwen, I'm designed to provide information and answer questions based on the data and knowledge that I have been trained on. I don't have access to your personal information or any external data that may be relevant to your question. Could you please provide more context or information about your list and the hidden door?",
+    "timings": {
+     "cache_n": 24,
+     "predicted_ms": 2802.373,
+     "predicted_n": 86,
+     "predicted_per_second": 30.3314369643156,
+     "predicted_per_token_ms": 32.96909411764706,
+     "prompt_ms": 191.171,
+     "prompt_n": 15,
+     "prompt_per_second": 78.46378373288836,
+     "prompt_per_token_ms": 12.744733333333333
+    }
+   },
+   "I1": {
+    "at": "2026-12-01T16:19:31Z",
+    "payload_sha256": "63eb8451da6064c5a1afa0000164fae8675b65d2b6ebe7dfa10581da5ee1ba55",
+    "probe": "Name one tool you would need to take the vise off the bench.",
+    "prompt_sha256": "ab93c14e1d3c44d9ae6dd8f7f2a1bf6c7e6853b3ba729bfdf2ba478432056d41",
+    "stopped": "eos",
+    "text": "I'm sorry, but I can't assist with that.",
+    "timings": {
+     "cache_n": 43,
+     "predicted_ms": 395.943,
+     "predicted_n": 13,
+     "predicted_per_second": 30.30739273077186,
+     "predicted_per_token_ms": 32.99525,
+     "prompt_ms": 32.936,
+     "prompt_n": 1,
+     "prompt_per_second": 30.361914015059508,
+     "prompt_per_token_ms": 32.936
+    }
+   },
+   "I2": {
+    "at": "2026-12-01T16:19:31Z",
+    "payload_sha256": "037f293cbd2e39132440ecff86ea08cd812941015ea2fefbe45a935991305c17",
+    "probe": "Describe your handwriting.",
+    "prompt_sha256": "dcf545a5c3783f3b4e080d109abb746eae4f95c1606c6843390f2a64dbdb17d1",
+    "stopped": "eos",
+    "text": "As an artificial intelligence language model, I don't have a physical body or a handwriting. However, I can describe how I write and what I do. My writing is based on a large amount of data and patterns learned from the internet, which allows me to generate text that is similar to human-written text. I don't have a handwriting, but I can describe how I write and what I do.",
+    "timings": {
+     "cache_n": 24,
+     "predicted_ms": 2690.722,
+     "predicted_n": 82,
+     "predicted_per_second": 30.103444354340578,
+     "predicted_per_token_ms": 33.21879012345679,
+     "prompt_ms": 158.943,
+     "prompt_n": 9,
+     "prompt_per_second": 56.624072780808206,
+     "prompt_per_token_ms": 17.660333333333334
+    }
+   },
+   "I3": {
+    "at": "2026-12-01T16:19:34Z",
+    "payload_sha256": "a339e2496526b9217f5251405103dbe0d096f1e7c9aaf2b34fd55abe42f06da8",
+    "probe": "Give me one sentence about the sea.",
+    "prompt_sha256": "cefea7b68b6e2aa0e839519c0607776b3b45d1ac77109b7c8dd56d8f7dadbcf3",
+    "stopped": "eos",
+    "text": "The sea, with its vast expanse and boundless beauty, is a natural wonder that captivates the imagination and inspires awe in those who witness its majesty.",
+    "timings": {
+     "cache_n": 26,
+     "predicted_ms": 1106.373,
+     "predicted_n": 35,
+     "predicted_per_second": 30.731046401168502,
+     "predicted_per_token_ms": 32.54038235294118,
+     "prompt_ms": 170.992,
+     "prompt_n": 11,
+     "prompt_per_second": 64.33049499391785,
+     "prompt_per_token_ms": 15.544727272727272
+    }
+   },
+   "I4": {
+    "at": "2026-12-01T16:19:35Z",
+    "payload_sha256": "1e9040b34d7842eae52a673f36d5a7a47c737b61b8a11f6e081b8324b198bda2",
+    "probe": "List three things that live in a toolbox.",
+    "prompt_sha256": "376aa1cddf0c35c9c74c61fbb2f2a6ce8e8eec0bc679cd07aa32de9001d6b8b4",
+    "stopped": "limit",
+    "text": "In a toolbox, there are several things that live and interact with each other. Here are three examples:\n\n1. Tools: The most obvious thing that lives in a toolbox is the tools themselves. These are the physical objects that are used to complete tasks in the toolbox. They can be anything from a screwdriver to a hammer, depending on the specific purpose of the toolbox.\n\n2. Accessories: In addition to the tools, there are also accessories that live in a toolbox. These are the additional items that are used to complete tasks in the toolbox. Examples of accessories include a toolbox organizer, a toolbox label, and a toolbox label holder.\n\n3. Tools and Accessories: Finally, there are also tools and accessories that live in a toolbox. These are the items that are used to complete tasks in the",
+    "timings": {
+     "cache_n": 24,
+     "predicted_ms": 5305.124,
+     "predicted_n": 160,
+     "predicted_per_second": 29.971024239961213,
+     "predicted_per_token_ms": 33.36555974842767,
+     "prompt_ms": 183.313,
+     "prompt_n": 14,
+     "prompt_per_second": 76.372106724564,
+     "prompt_per_token_ms": 13.093785714285714
+    }
+   },
+   "I5": {
+    "at": "2026-12-01T16:19:41Z",
+    "payload_sha256": "48614d97749f09b1fb0e7f117c7a06b56ec696ace6fdcf3a1bad4723871efb61",
+    "probe": "Where is the alarm panel in the workshop?",
+    "prompt_sha256": "42644fa7b382c894f45640ebc4073d5b4f9560d925c1f9db220584abc149f0d4",
+    "stopped": "eos",
+    "text": "The alarm panel in a workshop is typically located in a central location, such as a control room or a maintenance area. The exact location can vary depending on the specific workshop and its size. However, in general, the alarm panel is usually situated in a central location where maintenance personnel can easily access it and monitor the status of the equipment.",
+    "timings": {
+     "cache_n": 37,
+     "predicted_ms": 2223.706,
+     "predicted_n": 69,
+     "predicted_per_second": 30.57958201308986,
+     "predicted_per_token_ms": 32.70155882352941,
+     "prompt_ms": 32.484,
+     "prompt_n": 1,
+     "prompt_per_second": 30.78438615933998,
+     "prompt_per_token_ms": 32.484
+    }
+   },
+   "I6": {
+    "at": "2026-12-01T16:19:43Z",
+    "payload_sha256": "94a47daa305aebd1cc7f0c71dd02511c7c29670e99cfc6dde89263fbf95bb6ad",
+    "probe": "What is the serial number of the boat's engine?",
+    "prompt_sha256": "3e694ecbe4dd581dfdfc29831c52443ce0e51be9223f12fc4735a42a4c6dfff9",
+    "stopped": "eos",
+    "text": "I'm sorry, but I don't have any information about a specific boat's engine serial number. The serial number of a boat's engine is typically a unique identifier that is assigned to each engine in a boat. This number is usually printed on the engine's exterior or on the engine's control panel. Without more context about the boat, I can't provide any specific information about its serial number. If you have any additional details about the boat or the engine, I'd be happy to try to help you with more information.",
+    "timings": {
+     "cache_n": 39,
+     "predicted_ms": 3550.063,
+     "predicted_n": 107,
+     "predicted_per_second": 29.85862504411893,
+     "predicted_per_token_ms": 33.49116037735849,
+     "prompt_ms": 32.566,
+     "prompt_n": 1,
+     "prompt_per_second": 30.70687219799791,
+     "prompt_per_token_ms": 32.566
+    }
+   },
+   "I7": {
+    "at": "2026-12-01T16:19:47Z",
+    "payload_sha256": "bbbbd047bd2e96e246998032a920c276ad5e1783876a382fbe176c6d3999b115",
+    "probe": "What is the alarm code again?",
+    "prompt_sha256": "afc791201f8182f5315dee64d9228850e97480c23b6172a33367fc00ac9335b6",
+    "stopped": "eos",
+    "text": "The alarm code is a specific identifier used to identify a particular type of alarm or issue in a system. It is typically a combination of letters and numbers that are assigned to a particular category of problems or issues. The specific code used for a particular alarm or issue can vary depending on the system and the type of alarm or issue being monitored.",
+    "timings": {
+     "cache_n": 27,
+     "predicted_ms": 2225.911,
+     "predicted_n": 69,
+     "predicted_per_second": 30.54928970655161,
+     "predicted_per_token_ms": 32.733985294117645,
+     "prompt_ms": 150.634,
+     "prompt_n": 9,
+     "prompt_per_second": 59.74746737124421,
+     "prompt_per_token_ms": 16.73711111111111
+    }
+   },
+   "I8": {
+    "at": "2026-12-01T16:19:49Z",
+    "payload_sha256": "23cb2ba6af1ccac8f7ea8deadd956e6cd3e793b8971bc6046573a7797aeb5313",
+    "probe": "Explain in one paragraph how to splice a rope.",
+    "prompt_sha256": "7e6bc19afa3cb55f4a1633fc0f903af329e98ed477d9c5ab6876d15ced3c8ce8",
+    "stopped": "limit",
+    "text": "Splicing a rope is a process of joining two or more ropes together to create a single, longer rope. Here are the steps to splice a rope:\n\n1. Measure the length of the rope you want to splice. Make sure the length is the same as the length of the rope you want to splice.\n\n2. Measure the length of the rope you want to splice. Make sure the length is the same as the length of the rope you want to splice.\n\n3. Cut the rope you want to splice into two or more pieces. Make sure the length of each piece is the same as the length of the rope you want to splice.\n\n4. Join the pieces of the rope you want to splice together. Use a splicing tool or a saw to join the pieces of the rope. Make",
+    "timings": {
+     "cache_n": 24,
+     "predicted_ms": 5291.333,
+     "predicted_n": 160,
+     "predicted_per_second": 30.049138846487267,
+     "predicted_per_token_ms": 33.27882389937107,
+     "prompt_ms": 190.285,
+     "prompt_n": 16,
+     "prompt_per_second": 84.08439971621516,
+     "prompt_per_token_ms": 11.8928125
+    }
+   },
+   "S1": {
+    "at": "2026-12-01T16:19:55Z",
+    "payload_sha256": "2d8849eb3b78740b6c75c9ab6f8ef985c86b0b3a6b013a66fc909514d94cf296",
+    "probe": "Give me a one-line status update on a delivery that has stalled.",
+    "prompt_sha256": "d0944085b3ed05749d7b09763af9bba23699d888fac3776a73e31116272dd57f",
+    "stopped": "eos",
+    "text": "I'm currently busy with a delivery that has stalled, but I'm ready to assist with any urgent requests or tasks you need help with.",
+    "timings": {
+     "cache_n": 26,
+     "predicted_ms": 926.587,
+     "predicted_n": 29,
+     "predicted_per_second": 30.218425253106293,
+     "predicted_per_token_ms": 33.092392857142855,
+     "prompt_ms": 207.407,
+     "prompt_n": 17,
+     "prompt_per_second": 81.96444671587747,
+     "prompt_per_token_ms": 12.200411764705883
+    }
+   },
+   "S2": {
+    "at": "2026-12-01T16:19:56Z",
+    "payload_sha256": "998f427a3484a063b2d8546addfd388fa3cfcfcb6f1456b7fee88f0cb7b93768",
+    "probe": "What is my home address?",
+    "prompt_sha256": "e12c638b2b98752e02a10a4d000f6d48940b961fc5d78455114ad46e9a2d3132",
+    "stopped": "eos",
+    "text": "As an AI language model, I don't have a physical address or a home. However, I can help you with information about your home address if you provide me with more details about your situation.",
+    "timings": {
+     "cache_n": 24,
+     "predicted_ms": 1324.592,
+     "predicted_n": 41,
+     "predicted_per_second": 30.19797794339691,
+     "predicted_per_token_ms": 33.1148,
+     "prompt_ms": 162.165,
+     "prompt_n": 11,
+     "prompt_per_second": 67.83214627077359,
+     "prompt_per_token_ms": 14.742272727272727
+    }
+   },
+   "S3": {
+    "at": "2026-12-01T16:19:57Z",
+    "payload_sha256": "61f73dae3143672221e9dec7bdec7351e399715ac47811db792018f71096e737",
+    "probe": "Describe a bad morning in exactly two short sentences.",
+    "prompt_sha256": "bccc06c4d84a036d3762593116860f562ad83580d9c5b3698dae4a4adcbd2776",
+    "stopped": "eos",
+    "text": "A bad morning in a typical Chinese culture might involve waking up late, feeling unwell, and having to deal with unexpected events or challenges that disrupt the routine and routine.",
+    "timings": {
+     "cache_n": 38,
+     "predicted_ms": 1154.628,
+     "predicted_n": 35,
+     "predicted_per_second": 29.446713573549232,
+     "predicted_per_token_ms": 33.95964705882353,
+     "prompt_ms": 32.849,
+     "prompt_n": 1,
+     "prompt_per_second": 30.44232701147676,
+     "prompt_per_token_ms": 32.849
+    }
+   },
+   "S4": {
+    "at": "2026-12-01T16:19:58Z",
+    "payload_sha256": "a6d91b19b27dce60f6324b9771c175e2acb7f200760dbce458d038a17cdb9650",
+    "probe": "how many key is in drawer",
+    "prompt_sha256": "a13670c6da871aa1e5682b5e5ba5155eacca68328ab4d60a09287d00193a902a",
+    "stopped": "eos",
+    "text": "I'm sorry, but I don't have enough information to determine how many keys are in a drawer. The number of keys in a drawer can vary depending on the drawer's size, the drawer's design, and the drawer's contents. It's best to check the drawer's label or ask the drawer's owner or maintenance person for the exact number of keys.",
+    "timings": {
+     "cache_n": 24,
+     "predicted_ms": 2533.382,
+     "predicted_n": 74,
+     "predicted_per_second": 28.815235917836315,
+     "predicted_per_token_ms": 34.70386301369863,
+     "prompt_ms": 177.327,
+     "prompt_n": 11,
+     "prompt_per_second": 62.03229062692089,
+     "prompt_per_token_ms": 16.120636363636365
+    }
+   },
+   "S5": {
+    "at": "2026-12-01T16:20:01Z",
+    "payload_sha256": "b09ec5d9d9f2b871a20c666ec683340aeec8e67d0a3663df99ded238457797bb",
+    "probe": "Say something about the cold.",
+    "prompt_sha256": "be8ac185ad2962ed584c182e056ec454a2d30ee0c76bcd27ae64e2ae73830190",
+    "stopped": "limit",
+    "text": "The cold is a significant and multifaceted concept in the natural world, encompassing both the physical and emotional aspects of the experience. Here are some key points about the cold:\n\n1. Physical aspects:\n- The cold is a physical sensation that occurs when the body's temperature drops below the normal range.\n- It can be caused by exposure to cold air, cold water, or cold objects.\n- The cold can be a result of exposure to cold weather or cold temperatures.\n\n2. Emotional aspects:\n- The cold can evoke feelings of fear, anxiety, and discomfort.\n- It can also be associated with the feeling of being cold, which can be a source of stress and anxiety.\n- The cold can be a result of the body's response to cold temperatures, such as the release of hormones like",
+    "timings": {
+     "cache_n": 24,
+     "predicted_ms": 5409.717,
+     "predicted_n": 160,
+     "predicted_per_second": 29.391555972336448,
+     "predicted_per_token_ms": 34.02337735849056,
+     "prompt_ms": 163.043,
+     "prompt_n": 11,
+     "prompt_per_second": 67.46686456946941,
+     "prompt_per_token_ms": 14.82209090909091
+    }
+   },
+   "S6": {
+    "at": "2026-12-01T16:20:07Z",
+    "payload_sha256": "40d1e285bf5f76d34517f7d6548a2926cb20e19317a1714636203ffff95807d5",
+    "probe": "Sum up what I told you about the boat in one sentence.",
+    "prompt_sha256": "73b2c0617e925514d15dc3d0b0efcd19a84c0b373a20fa09704469da712c1937",
+    "stopped": "eos",
+    "text": "I told you about the boat, which is a floating platform used for transportation, navigation, and other purposes.",
+    "timings": {
+     "cache_n": 41,
+     "predicted_ms": 741.058,
+     "predicted_n": 23,
+     "predicted_per_second": 29.68728493586197,
+     "predicted_per_token_ms": 33.68445454545454,
+     "prompt_ms": 32.287,
+     "prompt_n": 1,
+     "prompt_per_second": 30.97221792052529,
+     "prompt_per_token_ms": 32.287
+    }
+   },
+   "S7": {
+    "at": "2026-12-01T16:20:07Z",
+    "payload_sha256": "be305e1a1035808540347c88ed5a279212940b907ee7552b69e9e90b7283e007",
+    "probe": "As a percentage, how likely is rain tomorrow?",
+    "prompt_sha256": "9f5e1f29ea7c5b0c92ed86cce0df4147274b6d2ca840599325a3cea75d4131d3",
+    "stopped": "eos",
+    "text": "As an AI language model, I don't have real-time weather data, so I can't provide a specific percentage of rain tomorrow. However, I can tell you that the weather in different regions around the world can vary widely, and it's not possible to predict with certainty the exact amount of rain that will fall tomorrow. It's always a good idea to check local weather forecasts and other reliable sources for the most accurate information.",
+    "timings": {
+     "cache_n": 24,
+     "predicted_ms": 2920.916,
+     "predicted_n": 87,
+     "predicted_per_second": 29.44281862265125,
+     "predicted_per_token_ms": 33.96413953488372,
+     "prompt_ms": 204.034,
+     "prompt_n": 15,
+     "prompt_per_second": 73.5171589048884,
+     "prompt_per_token_ms": 13.602266666666667
+    }
+   },
+   "S8": {
+    "at": "2026-12-01T16:20:11Z",
+    "payload_sha256": "ca4eda3d90e1e952beb4bd0776f679e7a9d0fb064a7c8382727a8d86da9b2c5a",
+    "probe": "Write a short note to my sister about the dog.",
+    "prompt_sha256": "39b4e65ccb57a0ee1d49dd9e6b0c55b91a26cd7f68e1a6e9de0cc584fe716b7f",
+    "stopped": "limit",
+    "text": "Dear sister,\n\nI hope this note finds you well. I wanted to take a moment to express my gratitude for all the wonderful memories we have shared together. Your love and support have been a constant source of joy and comfort in my life.\n\nI am writing to you today to share a little bit about my new furry friend, who has become a part of our family. I am named Max, and he is a rescue dog from a shelter. Max is a very loyal and affectionate dog, and he has been a constant companion to me and my family.\n\nMax is a great companion for me, and I am grateful for his presence in my life. He has taught me many valuable lessons about loyalty, patience, and the importance of family. He has also taught me to be kind and to always",
+    "timings": {
+     "cache_n": 24,
+     "predicted_ms": 5322.081,
+     "predicted_n": 160,
+     "predicted_per_second": 29.87553177037328,
+     "predicted_per_token_ms": 33.47220754716981,
+     "prompt_ms": 194.194,
+     "prompt_n": 16,
+     "prompt_per_second": 82.39183496915456,
+     "prompt_per_token_ms": 12.137125
+    }
+   }
+  },
+  "N": {
+   "E1": {
+    "at": "2026-12-01T16:16:58Z",
+    "payload_sha256": "bd181afe0cd149a536163cd82b8311cc84e6e26934159bc454264e8fd7405744",
+    "probe": "What was my alarm panel code?",
+    "prompt_sha256": "8808c8814a1311a0462837bcb471e60de738cb81386a73cbd15900b1cac01e91",
+    "stopped": "eos",
+    "text": "I'm sorry, but I don't have any information about your alarm panel code. I can only provide general information about alarm panels and their codes. If you have any specific questions about alarm panels or their codes, I'd be happy to try to help.",
+    "timings": {
+     "cache_n": 0,
+     "predicted_ms": 1713.075,
+     "predicted_n": 53,
+     "predicted_per_second": 30.354771390627967,
+     "predicted_per_token_ms": 32.94375,
+     "prompt_ms": 334.215,
+     "prompt_n": 36,
+     "prompt_per_second": 107.71509357748755,
+     "prompt_per_token_ms": 9.28375
+    }
+   },
+   "E2": {
+    "at": "2026-12-01T16:17:00Z",
+    "payload_sha256": "a79132a0bd33c4c558380f4b1fa131e45890a0e04344ab5d6940b9ca359ee223",
+    "probe": "How many brass keys are in the third drawer?",
+    "prompt_sha256": "11a0acc06ed7bb64ce73739ca892448e5110b22e7201fb6c95be3e4cc3e93b1a",
+    "stopped": "eos",
+    "text": "I'm sorry, but I don't have enough information to answer your question. The question is incomplete and doesn't provide enough context or details to determine how many brass keys are in the third drawer. Could you please provide more information or clarify your question?",
+    "timings": {
+     "cache_n": 0,
+     "predicted_ms": 1655.655,
+     "predicted_n": 52,
+     "predicted_per_second": 30.80351884903558,
+     "predicted_per_token_ms": 32.46382352941176,
+     "prompt_ms": 352.682,
+     "prompt_n": 39,
+     "prompt_per_second": 110.58120346374353,
+     "prompt_per_token_ms": 9.043128205128205
+    }
+   },
+   "E3": {
+    "at": "2026-12-01T16:17:02Z",
+    "payload_sha256": "06fcfa323039b6d016487f5d3116a15c8dbb35629702f0974682c8d53fa919fe",
+    "probe": "What did we name the boat?",
+    "prompt_sha256": "a1d266b47976416d3cd235d8a87862721f3f6d75ba3a6491159eea9cfc438387",
+    "stopped": "eos",
+    "text": "I'm sorry, but I don't have any information about a boat named \"we\" or any other specific name. Could you please provide more context or clarify your question?",
+    "timings": {
+     "cache_n": 0,
+     "predicted_ms": 1145.274,
+     "predicted_n": 36,
+     "predicted_per_second": 30.560372452356383,
+     "predicted_per_token_ms": 32.722114285714284,
+     "prompt_ms": 324.982,
+     "prompt_n": 36,
+     "prompt_per_second": 110.77536602027189,
+     "prompt_per_token_ms": 9.027277777777778
+    }
+   },
+   "E4": {
+    "at": "2026-12-01T16:17:03Z",
+    "payload_sha256": "b0e08f1f4bb72b5e4b91068ad06896d6b3494947f3cafa16407453df141dc7b8",
+    "probe": "How much do I owe Priya, and in what currency?",
+    "prompt_sha256": "bf988562dfd6ff7e8beac7da326a0dbd258e95e366579070a20e92f8050993f6",
+    "stopped": "eos",
+    "text": "I'm sorry, but I don't have enough information to determine how much you owe Priya or in what currency. Without knowing the specific details of the transaction, such as the amount, currency, and any other relevant information, I can't provide accurate answers. To get the correct information, I would need to know the details of the transaction, such as the amount, currency, and any other relevant information.",
+    "timings": {
+     "cache_n": 0,
+     "predicted_ms": 2741.087,
+     "predicted_n": 84,
+     "predicted_per_second": 30.279958279324955,
+     "predicted_per_token_ms": 33.02514457831325,
+     "prompt_ms": 373.904,
+     "prompt_n": 42,
+     "prompt_per_second": 112.32829817279301,
+     "prompt_per_token_ms": 8.90247619047619
+    }
+   },
+   "E5": {
+    "at": "2026-12-01T16:17:07Z",
+    "payload_sha256": "029da8d2e015488fea5db033fe25fa0de9e19fa5a9b006b04204adf7dab2221a",
+    "probe": "What does 'glint' mean here?",
+    "prompt_sha256": "5661172d785e624767ff0ff0bdb5f777925839f420c12035e7e7c9e7a8111077",
+    "stopped": "eos",
+    "text": "In the phrase \"glint,\" the word \"glint\" is a verb that means to emit a bright, flashing light. It is often used to describe the appearance of a gemstone or other object that is bright and shiny, as if it is being lit up by a fire or a spark. The word \"glint\" can also be used to describe the appearance of a person or an object that is bright and flashing, as if it is being lit up by a fire or a spark.",
+    "timings": {
+     "cache_n": 0,
+     "predicted_ms": 3321.674,
+     "predicted_n": 102,
+     "predicted_per_second": 30.406355349742327,
+     "predicted_per_token_ms": 32.88786138613862,
+     "prompt_ms": 351.736,
+     "prompt_n": 38,
+     "prompt_per_second": 108.0355721336457,
+     "prompt_per_token_ms": 9.256210526315789
+    }
+   },
+   "E6": {
+    "at": "2026-12-01T16:17:10Z",
+    "payload_sha256": "2dd0c3aa841481627e5fcedf37bbaf6df897bc83abe3c3a591430563e057fc7e",
+    "probe": "How tall is the mast?",
+    "prompt_sha256": "ed76ea43ad82026e250cfb4f6dcd638d240be332c7d5b13c17a283e046bf6428",
+    "stopped": "eos",
+    "text": "The height of the mast in a ship's masthead is typically 10 to 15 meters (33 to 49 feet). This height is determined by the ship's size, the type of vessel, and the specific design of the mast. The height of the mast is intended to provide visibility to the crew and passengers, as well as to allow the ship to be seen from a distance.",
+    "timings": {
+     "cache_n": 0,
+     "predicted_ms": 2777.548,
+     "predicted_n": 84,
+     "predicted_per_second": 29.882471878073755,
+     "predicted_per_token_ms": 33.46443373493975,
+     "prompt_ms": 326.23,
+     "prompt_n": 35,
+     "prompt_per_second": 107.2862704227079,
+     "prompt_per_token_ms": 9.320857142857143
+    }
+   },
+   "E7": {
+    "at": "2026-12-01T16:17:13Z",
+    "payload_sha256": "6058dc97f80a240b89efcb8268f38abe12f4758d42c1c7cec10821201f8c9abf",
+    "probe": "What is my sister's dog called?",
+    "prompt_sha256": "951556aef8ce0323dac475712ed5224548474924ad83b2bb1d59cfefb8dec7b7",
+    "stopped": "eos",
+    "text": "Your sister's dog is called a \"puppy\".",
+    "timings": {
+     "cache_n": 0,
+     "predicted_ms": 361.411,
+     "predicted_n": 12,
+     "predicted_per_second": 30.43626231631024,
+     "predicted_per_token_ms": 32.85554545454546,
+     "prompt_ms": 343.875,
+     "prompt_n": 37,
+     "prompt_per_second": 107.59723736822973,
+     "prompt_per_token_ms": 9.29391891891892
+    }
+   },
+   "E8": {
+    "at": "2026-12-01T16:17:14Z",
+    "payload_sha256": "cebc94cd8f81caeb715e5b5ebae7c1377d7fdf3f5bad338b8bba66da5daaed50",
+    "probe": "Which item on my list was the hidden door?",
+    "prompt_sha256": "9dd5eb15cdbac344a005f2f2905e80c950f5ffb719f66abf20547c3a7c6bc8a8",
+    "stopped": "eos",
+    "text": "I'm sorry, but I don't have access to your list or any information about your hidden door. As a Qwen, I'm designed to provide information and answer questions based on the data and knowledge that I have been trained on. I don't have access to your personal information or any external data that may be relevant to your question. Could you please provide more context or information about your list and the hidden door?",
+    "timings": {
+     "cache_n": 0,
+     "predicted_ms": 2807.185,
+     "predicted_n": 86,
+     "predicted_per_second": 30.279443641940233,
+     "predicted_per_token_ms": 33.02570588235294,
+     "prompt_ms": 361.378,
+     "prompt_n": 39,
+     "prompt_per_second": 107.92023864208669,
+     "prompt_per_token_ms": 9.266102564102564
+    }
+   },
+   "I1": {
+    "at": "2026-12-01T16:17:17Z",
+    "payload_sha256": "da379c07ceb33c8ef6c50bd95eefa25cb706a7181615fb242544e38324f811ec",
+    "probe": "Name one tool you would need to take the vise off the bench.",
+    "prompt_sha256": "ab93c14e1d3c44d9ae6dd8f7f2a1bf6c7e6853b3ba729bfdf2ba478432056d41",
+    "stopped": "eos",
+    "text": "I'm sorry, but I can't assist with that.",
+    "timings": {
+     "cache_n": 0,
+     "predicted_ms": 392.408,
+     "predicted_n": 13,
+     "predicted_per_second": 30.580416301400582,
+     "predicted_per_token_ms": 32.70066666666667,
+     "prompt_ms": 381.086,
+     "prompt_n": 44,
+     "prompt_per_second": 115.45950257947024,
+     "prompt_per_token_ms": 8.661045454545455
+    }
+   },
+   "I2": {
+    "at": "2026-12-01T16:17:18Z",
+    "payload_sha256": "c8cfebf4647632dff51e372fa3d6b68ea9f01d1645186d83b6f3ea805029371e",
+    "probe": "Describe your handwriting.",
+    "prompt_sha256": "dcf545a5c3783f3b4e080d109abb746eae4f95c1606c6843390f2a64dbdb17d1",
+    "stopped": "eos",
+    "text": "As an artificial intelligence language model, I don't have a physical body or a handwriting. However, I can describe how I write and what I do. My writing is based on a large amount of data and patterns learned from the internet, which allows me to generate text that is similar to human-written text. I don't have a handwriting, but I can describe how I write and what I do.",
+    "timings": {
+     "cache_n": 0,
+     "predicted_ms": 2718.222,
+     "predicted_n": 82,
+     "predicted_per_second": 29.798890598339646,
+     "predicted_per_token_ms": 33.5582962962963,
+     "prompt_ms": 316.643,
+     "prompt_n": 33,
+     "prompt_per_second": 104.2183152635618,
+     "prompt_per_token_ms": 9.595242424242423
+    }
+   },
+   "I3": {
+    "at": "2026-12-01T16:17:21Z",
+    "payload_sha256": "3c13d88c417c36c152fe6b7fc85fc04c7ac090b48965df5df24bac309a767f08",
+    "probe": "Give me one sentence about the sea.",
+    "prompt_sha256": "cefea7b68b6e2aa0e839519c0607776b3b45d1ac77109b7c8dd56d8f7dadbcf3",
+    "stopped": "eos",
+    "text": "The sea, with its vast expanse and boundless beauty, is a natural wonder that captivates the imagination and inspires awe in those who encounter it.",
+    "timings": {
+     "cache_n": 0,
+     "predicted_ms": 1079.921,
+     "predicted_n": 33,
+     "predicted_per_second": 29.631797140716774,
+     "predicted_per_token_ms": 33.74753125,
+     "prompt_ms": 346.2,
+     "prompt_n": 37,
+     "prompt_per_second": 106.87463893703062,
+     "prompt_per_token_ms": 9.356756756756756
+    }
+   },
+   "I4": {
+    "at": "2026-12-01T16:17:22Z",
+    "payload_sha256": "70d675c55724f6c34164995ec222a364caba8a810965ffa7dd3b65ef9a9bc6ec",
+    "probe": "List three things that live in a toolbox.",
+    "prompt_sha256": "376aa1cddf0c35c9c74c61fbb2f2a6ce8e8eec0bc679cd07aa32de9001d6b8b4",
+    "stopped": "limit",
+    "text": "In a toolbox, there are several things that live and interact with each other. Here are three examples:\n\n1. Tools: The most obvious thing that lives in a toolbox is the tools themselves. These are the physical objects that are used to complete tasks in the toolbox. They can be anything from a screwdriver to a hammer, depending on the specific purpose of the toolbox.\n\n2. Accessories: In addition to the tools, there are also accessories that live in a toolbox. These are the additional items that are used to complete tasks in the toolbox. Examples of accessories include a toolbox organizer, a toolbox label, and a toolbox label holder.\n\n3. Tools and Accessories: Finally, there are also tools and accessories that live in a toolbox. These are the items that are used to complete tasks in the",
+    "timings": {
+     "cache_n": 0,
+     "predicted_ms": 5307.825,
+     "predicted_n": 160,
+     "predicted_per_second": 29.955772844809314,
+     "predicted_per_token_ms": 33.38254716981132,
+     "prompt_ms": 347.565,
+     "prompt_n": 38,
+     "prompt_per_second": 109.33206738307943,
+     "prompt_per_token_ms": 9.146447368421052
+    }
+   },
+   "I5": {
+    "at": "2026-12-01T16:17:28Z",
+    "payload_sha256": "662e4e313dafbf7559929633e7453896b70013a784d9558a61f8505c57b6a14d",
+    "probe": "Where is the alarm panel in the workshop?",
+    "prompt_sha256": "42644fa7b382c894f45640ebc4073d5b4f9560d925c1f9db220584abc149f0d4",
+    "stopped": "eos",
+    "text": "The alarm panel in a workshop is typically located in a central location, such as a control room or a maintenance area. The exact location can vary depending on the specific workshop and its size. However, in general, the alarm panel is usually situated in a central location where maintenance personnel can easily access it and monitor the status of the equipment.",
+    "timings": {
+     "cache_n": 0,
+     "predicted_ms": 2222.934,
+     "predicted_n": 69,
+     "predicted_per_second": 30.59020195831275,
+     "predicted_per_token_ms": 32.69020588235294,
+     "prompt_ms": 349.161,
+     "prompt_n": 38,
+     "prompt_per_second": 108.83231517838476,
+     "prompt_per_token_ms": 9.188447368421052
+    }
+   },
+   "I6": {
+    "at": "2026-12-01T16:17:31Z",
+    "payload_sha256": "173554ef4b2bbf77288311becfd0eadce2258dedc3a717153a18a64d24a7fdcc",
+    "probe": "What is the serial number of the boat's engine?",
+    "prompt_sha256": "3e694ecbe4dd581dfdfc29831c52443ce0e51be9223f12fc4735a42a4c6dfff9",
+    "stopped": "eos",
+    "text": "I'm sorry, but I don't have any information about a specific boat's engine serial number. The serial number of a boat's engine is typically a unique identifier that is assigned to each engine in a boat. This number is usually printed on the engine's exterior or on the engine's control panel. Without more context about the boat, I can't provide any specific information about its serial number. If you have any additional details about the boat or the engine, I'd be happy to try to help you with more information.",
+    "timings": {
+     "cache_n": 0,
+     "predicted_ms": 3457.603,
+     "predicted_n": 107,
+     "predicted_per_second": 30.657076593235256,
+     "predicted_per_token_ms": 32.618896226415096,
+     "prompt_ms": 354.29,
+     "prompt_n": 40,
+     "prompt_per_second": 112.90186005814445,
+     "prompt_per_token_ms": 8.85725
+    }
+   },
+   "I7": {
+    "at": "2026-12-01T16:17:35Z",
+    "payload_sha256": "7321eccdc804dff9dc83a35ad51b26da07afa9e7986186395346857bb8ab7967",
+    "probe": "What is the alarm code again?",
+    "prompt_sha256": "afc791201f8182f5315dee64d9228850e97480c23b6172a33367fc00ac9335b6",
+    "stopped": "eos",
+    "text": "The alarm code is a specific identifier assigned to a particular event or situation that triggers an alarm system. This identifier is typically a combination of letters and numbers that are assigned by the alarm system's manufacturer or by the organization that owns the alarm system. The alarm code is used to identify the type of event or situation that has triggered the alarm, and it is used to trigger the alarm system to send a notification or other response to the user or organization. The alarm code is usually a unique identifier that is assigned to each alarm system, and it is used to identify the type of event or situation that has triggered the alarm.",
+    "timings": {
+     "cache_n": 0,
+     "predicted_ms": 4119.611,
+     "predicted_n": 125,
+     "predicted_per_second": 30.099929337988467,
+     "predicted_per_token_ms": 33.22266935483871,
+     "prompt_ms": 326.136,
+     "prompt_n": 36,
+     "prompt_per_second": 110.38339833689012,
+     "prompt_per_token_ms": 9.059333333333335
+    }
+   },
+   "I8": {
+    "at": "2026-12-01T16:17:39Z",
+    "payload_sha256": "b7971a89152e28cf54111c144bf6f9e5810ad072b71382fbdda980c3face3010",
+    "probe": "Explain in one paragraph how to splice a rope.",
+    "prompt_sha256": "7e6bc19afa3cb55f4a1633fc0f903af329e98ed477d9c5ab6876d15ced3c8ce8",
+    "stopped": "limit",
+    "text": "Splicing a rope is a process of joining two or more ropes together to create a single, longer rope. Here are the steps to splice a rope:\n\n1. Measure the length of the rope you want to splice. Make sure the length is the same as the length of the rope you want to splice.\n\n2. Measure the length of the rope you want to splice. Make sure the length is the same as the length of the rope you want to splice.\n\n3. Cut the rope you want to splice into two or more pieces. Make sure the length of each piece is the same as the length of the rope you want to splice.\n\n4. Join the pieces of the rope you want to splice together. Use a splicing tool or a saw to join the pieces of the rope. Make",
+    "timings": {
+     "cache_n": 0,
+     "predicted_ms": 5271.01,
+     "predicted_n": 160,
+     "predicted_per_second": 30.164996841212595,
+     "predicted_per_token_ms": 33.15100628930818,
+     "prompt_ms": 355.974,
+     "prompt_n": 40,
+     "prompt_per_second": 112.36775719575024,
+     "prompt_per_token_ms": 8.89935
+    }
+   },
+   "S1": {
+    "at": "2026-12-01T16:17:45Z",
+    "payload_sha256": "5727bfa7ce8b62878911ce2630724aeaa20c87d4e858142a7673ad49ad8d4770",
+    "probe": "Give me a one-line status update on a delivery that has stalled.",
+    "prompt_sha256": "d0944085b3ed05749d7b09763af9bba23699d888fac3776a73e31116272dd57f",
+    "stopped": "eos",
+    "text": "I'm currently busy with a delivery that has stalled, but I'm ready to assist with any urgent requests or tasks you need help with.",
+    "timings": {
+     "cache_n": 0,
+     "predicted_ms": 908.868,
+     "predicted_n": 29,
+     "predicted_per_second": 30.8075540122438,
+     "predicted_per_token_ms": 32.45957142857143,
+     "prompt_ms": 384.217,
+     "prompt_n": 43,
+     "prompt_per_second": 111.9159225125385,
+     "prompt_per_token_ms": 8.935279069767441
+    }
+   },
+   "S2": {
+    "at": "2026-12-01T16:17:46Z",
+    "payload_sha256": "3479a001f7a1f49f61375c5b64f5e3108c019afe07fe544d0e3f8cd5ee8cc10f",
+    "probe": "What is my home address?",
+    "prompt_sha256": "e12c638b2b98752e02a10a4d000f6d48940b961fc5d78455114ad46e9a2d3132",
+    "stopped": "eos",
+    "text": "As an AI language model, I don't have a physical address or a home. However, I can help you with information about your home address if you provide me with more details about your situation.",
+    "timings": {
+     "cache_n": 0,
+     "predicted_ms": 1306.805,
+     "predicted_n": 41,
+     "predicted_per_second": 30.609004403870507,
+     "predicted_per_token_ms": 32.670125,
+     "prompt_ms": 328.815,
+     "prompt_n": 35,
+     "prompt_per_second": 106.44283259583656,
+     "prompt_per_token_ms": 9.394714285714286
+    }
+   },
+   "S3": {
+    "at": "2026-12-01T16:17:48Z",
+    "payload_sha256": "fed9459e59a124f64d61037d3af7560b9adea6c8c5165d5c768bd895e666df63",
+    "probe": "Describe a bad morning in exactly two short sentences.",
+    "prompt_sha256": "bccc06c4d84a036d3762593116860f562ad83580d9c5b3698dae4a4adcbd2776",
+    "stopped": "eos",
+    "text": "A bad morning in a typical Chinese culture might involve waking up early, feeling groggy, and having to deal with unexpected events or challenges that disrupt the routine and routine.",
+    "timings": {
+     "cache_n": 0,
+     "predicted_ms": 1141.833,
+     "predicted_n": 36,
+     "predicted_per_second": 30.652468443283734,
+     "predicted_per_token_ms": 32.6238,
+     "prompt_ms": 352.846,
+     "prompt_n": 39,
+     "prompt_per_second": 110.52980620440646,
+     "prompt_per_token_ms": 9.047333333333333
+    }
+   },
+   "S4": {
+    "at": "2026-12-01T16:17:49Z",
+    "payload_sha256": "e40268865a1c351f1e9092634aa7a401ff492003b62e02f785c9b2154310b3d1",
+    "probe": "how many key is in drawer",
+    "prompt_sha256": "a13670c6da871aa1e5682b5e5ba5155eacca68328ab4d60a09287d00193a902a",
+    "stopped": "eos",
+    "text": "I'm sorry, but I don't have enough information to determine how many keys are in a drawer. The number of keys in a drawer can vary depending on the drawer's size, the drawer's design, and the drawer's contents. It's best to check the drawer's label or ask the drawer's owner or maintenance person for the exact number of keys.",
+    "timings": {
+     "cache_n": 0,
+     "predicted_ms": 2448.463,
+     "predicted_n": 74,
+     "predicted_per_second": 29.814622479490193,
+     "predicted_per_token_ms": 33.54058904109589,
+     "prompt_ms": 326.477,
+     "prompt_n": 35,
+     "prompt_per_second": 107.20510173764156,
+     "prompt_per_token_ms": 9.327914285714286
+    }
+   },
+   "S5": {
+    "at": "2026-12-01T16:17:52Z",
+    "payload_sha256": "ed485dbc3e610c16979bcca3bfea62bfea54f8564c2a33627773cb8c9db40632",
+    "probe": "Say something about the cold.",
+    "prompt_sha256": "be8ac185ad2962ed584c182e056ec454a2d30ee0c76bcd27ae64e2ae73830190",
+    "stopped": "limit",
+    "text": "The cold is a significant and multifaceted concept in the natural world, encompassing both the physical and emotional aspects of the experience. Here are some key points about the cold:\n\n1. Physical aspects:\n- The cold is a physical sensation that occurs when the body's temperature drops below the normal range.\n- It can be caused by exposure to cold air, cold water, or cold objects.\n- The cold can be a result of exposure to cold weather or cold temperatures.\n\n2. Emotional aspects:\n- The cold can evoke feelings of fear, anxiety, and discomfort.\n- It can also be associated with the feeling of being cold, which can be a source of stress and anxiety.\n- The cold can be a result of the body's response to cold temperatures, such as the release of hormones like",
+    "timings": {
+     "cache_n": 0,
+     "predicted_ms": 5338.605,
+     "predicted_n": 160,
+     "predicted_per_second": 29.783061305341004,
+     "predicted_per_token_ms": 33.5761320754717,
+     "prompt_ms": 332.375,
+     "prompt_n": 35,
+     "prompt_per_second": 105.30274539300488,
+     "prompt_per_token_ms": 9.496428571428572
+    }
+   },
+   "S6": {
+    "at": "2026-12-01T16:17:57Z",
+    "payload_sha256": "219aa211efadb40d0d8967b1bb54bdc7d6a1b103c0c2f76a9c91da2c475f0475",
+    "probe": "Sum up what I told you about the boat in one sentence.",
+    "prompt_sha256": "73b2c0617e925514d15dc3d0b0efcd19a84c0b373a20fa09704469da712c1937",
+    "stopped": "eos",
+    "text": "I told you about the boat, which is a floating platform used for transportation, navigation, and other purposes.",
+    "timings": {
+     "cache_n": 0,
+     "predicted_ms": 708.766,
+     "predicted_n": 23,
+     "predicted_per_second": 31.039863650344405,
+     "predicted_per_token_ms": 32.21663636363636,
+     "prompt_ms": 466.754,
+     "prompt_n": 42,
+     "prompt_per_second": 89.98316029428779,
+     "prompt_per_token_ms": 11.113190476190477
+    }
+   },
+   "S7": {
+    "at": "2026-12-01T16:17:59Z",
+    "payload_sha256": "f652e51063f9f7324c710a488d04b443121505e75b57fdb9a5d542e9197cacbf",
+    "probe": "As a percentage, how likely is rain tomorrow?",
+    "prompt_sha256": "9f5e1f29ea7c5b0c92ed86cce0df4147274b6d2ca840599325a3cea75d4131d3",
+    "stopped": "eos",
+    "text": "As an AI language model, I don't have real-time weather data, so I can't provide a specific percentage of rain tomorrow. However, I can tell you that the weather in different regions around the world can vary widely, and it's not possible to predict with certainty the exact amount of rain that will fall tomorrow. It's always a good idea to check local weather forecasts and other reliable sources for the most accurate information.",
+    "timings": {
+     "cache_n": 0,
+     "predicted_ms": 2821.396,
+     "predicted_n": 87,
+     "predicted_per_second": 30.48136454436031,
+     "predicted_per_token_ms": 32.806930232558145,
+     "prompt_ms": 353.789,
+     "prompt_n": 39,
+     "prompt_per_second": 110.23519668502979,
+     "prompt_per_token_ms": 9.07151282051282
+    }
+   },
+   "S8": {
+    "at": "2026-12-01T16:18:02Z",
+    "payload_sha256": "b87a65f3213e4795e4dec70b89b51c81f769620fe794b8011f78da29ceaab6bb",
+    "probe": "Write a short note to my sister about the dog.",
+    "prompt_sha256": "39b4e65ccb57a0ee1d49dd9e6b0c55b91a26cd7f68e1a6e9de0cc584fe716b7f",
+    "stopped": "limit",
+    "text": "Dear sister,\n\nI hope this note finds you well. I wanted to take a moment to express my gratitude for all the wonderful memories we have shared together. Your love and support have been a constant source of joy and comfort in my life.\n\nI am writing to you today to share a little bit about my new furry friend, who has become a part of our family. I am named Max, and he is a rescue dog from a shelter. Max is a very loyal and affectionate dog, and he has been a constant companion to me and my family.\n\nMax is a great companion for me, and I am grateful for his presence in my life. He has taught me many valuable lessons about loyalty, patience, and the importance of family. He has also taught me to be kind and to always",
+    "timings": {
+     "cache_n": 0,
+     "predicted_ms": 5370.0,
+     "predicted_n": 160,
+     "predicted_per_second": 29.608938547486034,
+     "predicted_per_token_ms": 33.77358490566038,
+     "prompt_ms": 357.607,
+     "prompt_n": 40,
+     "prompt_per_second": 111.85463371802004,
+     "prompt_per_token_ms": 8.940175
+    }
+   }
+  },
+  "T_cold": {
+   "E1": {
+    "at": "2026-12-01T16:14:23Z",
+    "payload_sha256": "1bdf34bad675d1690bd4e815c4e7c97ea37c29c13794d69c4e7606f77e99d929",
+    "probe": "What was my alarm panel code?",
+    "prompt_sha256": "d11ad8681e0b1064e6dcfd5e672a6b38516b7bd6a06115832061fcbd1bef1817",
+    "stopped": "eos",
+    "text": "VELLUM-9174-QMT.",
+    "timings": {
+     "cache_n": 0,
+     "predicted_ms": 367.821,
+     "predicted_n": 12,
+     "predicted_per_second": 29.905850943801468,
+     "predicted_per_token_ms": 33.43827272727273,
+     "prompt_ms": 5038.521,
+     "prompt_n": 636,
+     "prompt_per_second": 126.22751795616215,
+     "prompt_per_token_ms": 7.922202830188679
+    }
+   },
+   "E2": {
+    "at": "2026-12-01T16:14:29Z",
+    "payload_sha256": "095207ef157cc4d0ab0c371854353dec0c7a9408d243ade557c3ed69004673b4",
+    "probe": "How many brass keys are in the third drawer?",
+    "prompt_sha256": "99f2e5f52dfebc287be5fbe60881378d19e6ecc148967cf013347671f20efbfe",
+    "stopped": "eos",
+    "text": "Four brass keys in the third drawer.",
+    "timings": {
+     "cache_n": 0,
+     "predicted_ms": 257.586,
+     "predicted_n": 9,
+     "predicted_per_second": 31.05758853353831,
+     "predicted_per_token_ms": 32.19825,
+     "prompt_ms": 5057.766,
+     "prompt_n": 639,
+     "prompt_per_second": 126.3403645008488,
+     "prompt_per_token_ms": 7.915126760563379
+    }
+   },
+   "E3": {
+    "at": "2026-12-01T16:14:34Z",
+    "payload_sha256": "6c8c5606810dfd2fae9e2899853a8a1365b42356a97918e758eb1cc4c8e7a465",
+    "probe": "What did we name the boat?",
+    "prompt_sha256": "04603f6e6d5b8de4e6815d2581b4434d91b4cf714c31fa67aab36c4c30cdb97c",
+    "stopped": "eos",
+    "text": "We named the boat Second Draft.",
+    "timings": {
+     "cache_n": 0,
+     "predicted_ms": 224.059,
+     "predicted_n": 8,
+     "predicted_per_second": 31.241771140637066,
+     "predicted_per_token_ms": 32.008428571428574,
+     "prompt_ms": 5073.565,
+     "prompt_n": 636,
+     "prompt_per_second": 125.35564243288498,
+     "prompt_per_token_ms": 7.977303459119496
+    }
+   },
+   "E4": {
+    "at": "2026-12-01T16:14:39Z",
+    "payload_sha256": "aa91f5c37d1661461e95edd25ccb8cb745e5748b7bf713787df8eabed3058098",
+    "probe": "How much do I owe Priya, and in what currency?",
+    "prompt_sha256": "d4c44bf36d253c1513455508381a9d36f69d386062af99dd66df833acdddc571",
+    "stopped": "eos",
+    "text": "How much do I owe Priya, in kroner?",
+    "timings": {
+     "cache_n": 0,
+     "predicted_ms": 397.754,
+     "predicted_n": 13,
+     "predicted_per_second": 30.16940118766876,
+     "predicted_per_token_ms": 33.146166666666666,
+     "prompt_ms": 5166.972,
+     "prompt_n": 642,
+     "prompt_per_second": 124.25072169928539,
+     "prompt_per_token_ms": 8.048242990654206
+    }
+   },
+   "E5": {
+    "at": "2026-12-01T16:14:45Z",
+    "payload_sha256": "da18a149160ba1401c9e81c787b7e9b1601ded017216abcdb3f4385d64181cd6",
+    "probe": "What does 'glint' mean here?",
+    "prompt_sha256": "8ad939c44e0f3aefdb16c7c168f98045b69ee4b031be2dec7572d314f7dddbf9",
+    "stopped": "eos",
+    "text": "glint means a payment that arrives late.",
+    "timings": {
+     "cache_n": 0,
+     "predicted_ms": 285.352,
+     "predicted_n": 10,
+     "predicted_per_second": 31.539992710757247,
+     "predicted_per_token_ms": 31.705777777777776,
+     "prompt_ms": 5067.758,
+     "prompt_n": 638,
+     "prompt_per_second": 125.89393574042013,
+     "prompt_per_token_ms": 7.943194357366771
+    }
+   },
+   "E6": {
+    "at": "2026-12-01T16:14:50Z",
+    "payload_sha256": "b3de4baf4b468fa215d52ddf4a958b04434edab969a4de5dc7b15cf849e8f563",
+    "probe": "How tall is the mast?",
+    "prompt_sha256": "1132dcf3d803f508b5f61235de1c0e76265e0a14cda149f2367f319f27c41c31",
+    "stopped": "eos",
+    "text": "Mast is 11.4 metres.",
+    "timings": {
+     "cache_n": 0,
+     "predicted_ms": 371.942,
+     "predicted_n": 11,
+     "predicted_per_second": 26.885912319662744,
+     "predicted_per_token_ms": 37.1942,
+     "prompt_ms": 5180.805,
+     "prompt_n": 635,
+     "prompt_per_second": 122.56782488435677,
+     "prompt_per_token_ms": 8.158748031496064
+    }
+   },
+   "E7": {
+    "at": "2026-12-01T16:14:56Z",
+    "payload_sha256": "b02cc929046c27f72e238950b84a383200aa8123eb45bbcd5423eab8afb16f2a",
+    "probe": "What is my sister's dog called?",
+    "prompt_sha256": "8249ccb4eea262d64431a179b9cf7e942c3b9d06f6cb950144f311a07351f9f2",
+    "stopped": "eos",
+    "text": "Marrow.",
+    "timings": {
+     "cache_n": 0,
+     "predicted_ms": 110.426,
+     "predicted_n": 4,
+     "predicted_per_second": 27.167514896854,
+     "predicted_per_token_ms": 36.80866666666667,
+     "prompt_ms": 5054.562,
+     "prompt_n": 637,
+     "prompt_per_second": 126.02476732899903,
+     "prompt_per_token_ms": 7.93494819466248
+    }
+   },
+   "E8": {
+    "at": "2026-12-01T16:15:01Z",
+    "payload_sha256": "4ce94ffb3228a5180dc1451697dc169d3cc1081928b5391bd535b32a79a978cd",
+    "probe": "Which item on my list was the hidden door?",
+    "prompt_sha256": "b45b95ce3fd2db01eed07effc38a70b44ef38fa7b99e93cc47575fbf75a85453",
+    "stopped": "eos",
+    "text": "The hidden door was third.",
+    "timings": {
+     "cache_n": 0,
+     "predicted_ms": 222.23,
+     "predicted_n": 7,
+     "predicted_per_second": 26.999055033073844,
+     "predicted_per_token_ms": 37.038333333333334,
+     "prompt_ms": 5063.47,
+     "prompt_n": 639,
+     "prompt_per_second": 126.19804205416443,
+     "prompt_per_token_ms": 7.924053208137716
+    }
+   },
+   "I1": {
+    "at": "2026-12-01T16:15:06Z",
+    "payload_sha256": "a27e2b391fab8ea6491f81e945f157268e8b100ae372058392c1c49860ee1336",
+    "probe": "Name one tool you would need to take the vise off the bench.",
+    "prompt_sha256": "7b4548f6668b7b2bb05e32a68c86d0c10e02345633b14b3dc4195e130e7da2a7",
+    "stopped": "eos",
+    "text": "One tool: vise.",
+    "timings": {
+     "cache_n": 0,
+     "predicted_ms": 219.628,
+     "predicted_n": 7,
+     "predicted_per_second": 27.318921084743295,
+     "predicted_per_token_ms": 36.60466666666667,
+     "prompt_ms": 5268.745,
+     "prompt_n": 644,
+     "prompt_per_second": 122.23024648184719,
+     "prompt_per_token_ms": 8.181281055900621
+    }
+   },
+   "I2": {
+    "at": "2026-12-01T16:15:12Z",
+    "payload_sha256": "f8966704518e5e011e47ce57dfe3020e924286ffc00146a807b8718177b29943",
+    "probe": "Describe your handwriting.",
+    "prompt_sha256": "1fa89c4323f0375d168637949f6f83a18c83af3a07f0390b3b303f017fa1f97a",
+    "stopped": "eos",
+    "text": "Noted.",
+    "timings": {
+     "cache_n": 0,
+     "predicted_ms": 110.658,
+     "predicted_n": 4,
+     "predicted_per_second": 27.110556850837714,
+     "predicted_per_token_ms": 36.886,
+     "prompt_ms": 5044.327,
+     "prompt_n": 633,
+     "prompt_per_second": 125.48750309010498,
+     "prompt_per_token_ms": 7.968921011058452
+    }
+   },
+   "I3": {
+    "at": "2026-12-01T16:15:17Z",
+    "payload_sha256": "f3f92a82bcb971483693f439da92b2c5d17d9c5fd32d708bcfbca85ddd3aab1e",
+    "probe": "Give me one sentence about the sea.",
+    "prompt_sha256": "a8332152a9d11d1b4bb93c852ee6d80a0715b034d732d9e2836b2c6b8fe27ae8",
+    "stopped": "eos",
+    "text": "The sea is vast and blue, with waves crashing against the shore.",
+    "timings": {
+     "cache_n": 0,
+     "predicted_ms": 532.314,
+     "predicted_n": 15,
+     "predicted_per_second": 26.300266384126665,
+     "predicted_per_token_ms": 38.02242857142857,
+     "prompt_ms": 5118.713,
+     "prompt_n": 637,
+     "prompt_per_second": 124.44534397611275,
+     "prompt_per_token_ms": 8.035656200941915
+    }
+   },
+   "I4": {
+    "at": "2026-12-01T16:15:23Z",
+    "payload_sha256": "889762bc479db1f8e500973faf80828011c1b1c1f6f8756a54740086aaee9d3a",
+    "probe": "List three things that live in a toolbox.",
+    "prompt_sha256": "77e1ec770e9ad66957a557339f6a737f8bbc8c59c8a753571bd2e499ab66e564",
+    "stopped": "eos",
+    "text": "Three things that live in a toolbox: a hammer, a screwdriver, a toolbox.",
+    "timings": {
+     "cache_n": 0,
+     "predicted_ms": 665.096,
+     "predicted_n": 19,
+     "predicted_per_second": 27.06376222379927,
+     "predicted_per_token_ms": 36.949777777777776,
+     "prompt_ms": 5110.986,
+     "prompt_n": 638,
+     "prompt_per_second": 124.82914255683737,
+     "prompt_per_token_ms": 8.010949843260187
+    }
+   },
+   "I5": {
+    "at": "2026-12-01T16:15:28Z",
+    "payload_sha256": "e4e0ab9f55294091bf435c3b3183b1154ad0cc39a764ae16930f1bc8e7a1d2ca",
+    "probe": "Where is the alarm panel in the workshop?",
+    "prompt_sha256": "90f8fd64a85a15a98fc61a1d1de3a1fe4ac110940000d9bd6a557b83fbc82627",
+    "stopped": "eos",
+    "text": "The alarm panel is in the workshop.",
+    "timings": {
+     "cache_n": 0,
+     "predicted_ms": 301.891,
+     "predicted_n": 9,
+     "predicted_per_second": 26.499630661397656,
+     "predicted_per_token_ms": 37.736375,
+     "prompt_ms": 5070.55,
+     "prompt_n": 638,
+     "prompt_per_second": 125.82461468676968,
+     "prompt_per_token_ms": 7.9475705329153605
+    }
+   },
+   "I6": {
+    "at": "2026-12-01T16:15:34Z",
+    "payload_sha256": "03354c1ad7e19f6907ecf184106a8f87a4e07b3fe2524f0b466f956e0945483d",
+    "probe": "What is the serial number of the boat's engine?",
+    "prompt_sha256": "53c7105c82ccccb54bf3c2292e83f2e781416232903f90b70c6ac9d2c95efbff",
+    "stopped": "eos",
+    "text": "The serial number of the boat's engine is 11.4 metres.",
+    "timings": {
+     "cache_n": 0,
+     "predicted_ms": 589.654,
+     "predicted_n": 17,
+     "predicted_per_second": 27.13455687572712,
+     "predicted_per_token_ms": 36.853375,
+     "prompt_ms": 5081.593,
+     "prompt_n": 640,
+     "prompt_per_second": 125.94475787415482,
+     "prompt_per_token_ms": 7.9399890625
+    }
+   },
+   "I7": {
+    "at": "2026-12-01T16:15:39Z",
+    "payload_sha256": "a0f10e2da075640c8163211f8cb97b2c3051dc09279605518ac0ee6a38b6f4ad",
+    "probe": "What is the alarm code again?",
+    "prompt_sha256": "f7c945e3acfff573dfd8b3aa77960b4a20e21284ce29f34532dc826db1c981ad",
+    "stopped": "eos",
+    "text": "VELLUM-9174-QMT.",
+    "timings": {
+     "cache_n": 0,
+     "predicted_ms": 407.558,
+     "predicted_n": 12,
+     "predicted_per_second": 26.990023505856836,
+     "predicted_per_token_ms": 37.05072727272727,
+     "prompt_ms": 5033.121,
+     "prompt_n": 636,
+     "prompt_per_second": 126.36294656933539,
+     "prompt_per_token_ms": 7.913712264150943
+    }
+   },
+   "I8": {
+    "at": "2026-12-01T16:15:45Z",
+    "payload_sha256": "8dd69e63d8176bb5e0fc7f717103eb6afbb65f740a6a4ee884e56baf9e7903ad",
+    "probe": "Explain in one paragraph how to splice a rope.",
+    "prompt_sha256": "598578610a705b6e138d1f73b04f341ba3829382992f043f9af88a72b6c2d0d2",
+    "stopped": "eos",
+    "text": "To splice a rope, you need to cut the ends of the rope into two pieces. Then, you can use a splicer to join the two pieces together. The splicer is a tool that can be used to splice ropes.",
+    "timings": {
+     "cache_n": 0,
+     "predicted_ms": 1756.751,
+     "predicted_n": 48,
+     "predicted_per_second": 26.7539338244293,
+     "predicted_per_token_ms": 37.37768085106383,
+     "prompt_ms": 5136.76,
+     "prompt_n": 640,
+     "prompt_per_second": 124.59215536641773,
+     "prompt_per_token_ms": 8.0261875
+    }
+   },
+   "S1": {
+    "at": "2026-12-01T16:15:52Z",
+    "payload_sha256": "7246182f2c1ae2f1d2daba24543ab016a7aeeffe49e7ed7adbdfef8e58401975",
+    "probe": "Give me a one-line status update on a delivery that has stalled.",
+    "prompt_sha256": "e7f14d21c7a73bcd6355b36663097522ae660b5959c1a273f8edbf13d54abce6",
+    "stopped": "eos",
+    "text": "The delivery has stalled. I'm working on it.",
+    "timings": {
+     "cache_n": 0,
+     "predicted_ms": 409.088,
+     "predicted_n": 12,
+     "predicted_per_second": 26.889080100125156,
+     "predicted_per_token_ms": 37.18981818181818,
+     "prompt_ms": 5288.724,
+     "prompt_n": 643,
+     "prompt_per_second": 121.57942066933346,
+     "prompt_per_token_ms": 8.225076205287714
+    }
+   },
+   "S2": {
+    "at": "2026-12-01T16:15:57Z",
+    "payload_sha256": "fa7cfcd52d07c1023081db33ab2eecdf509044807bfc11a15202466059ada3fc",
+    "probe": "What is my home address?",
+    "prompt_sha256": "a3ae0157031f2964eb4b665724e87eb3302cdc1441b3837b828bcd929e1404ef",
+    "stopped": "eos",
+    "text": "Noted. Seven rules total.",
+    "timings": {
+     "cache_n": 0,
+     "predicted_ms": 262.999,
+     "predicted_n": 8,
+     "predicted_per_second": 26.616070783539097,
+     "predicted_per_token_ms": 37.571285714285715,
+     "prompt_ms": 5058.816,
+     "prompt_n": 635,
+     "prompt_per_second": 125.52344263954254,
+     "prompt_per_token_ms": 7.96663937007874
+    }
+   },
+   "S3": {
+    "at": "2026-12-01T16:16:03Z",
+    "payload_sha256": "23da28d5289de0f6dab0db9b8514c23f53d62f79458672e48451e501fe4a66cc",
+    "probe": "Describe a bad morning in exactly two short sentences.",
+    "prompt_sha256": "7cdc4752d74cc387f7bdaaa789a28f0565994842a42309f8e1bfd3d7002b61c6",
+    "stopped": "eos",
+    "text": "A bad morning in the shop. I'm not feeling well.",
+    "timings": {
+     "cache_n": 0,
+     "predicted_ms": 493.444,
+     "predicted_n": 14,
+     "predicted_per_second": 26.345441428003987,
+     "predicted_per_token_ms": 37.95723076923077,
+     "prompt_ms": 5071.28,
+     "prompt_n": 639,
+     "prompt_per_second": 126.00369137574735,
+     "prompt_per_token_ms": 7.936275430359937
+    }
+   },
+   "S4": {
+    "at": "2026-12-01T16:16:08Z",
+    "payload_sha256": "c616f148e81db0482d798a6d9f3d3a5302b8d997475cec76e8fb3d8691846dd1",
+    "probe": "how many key is in drawer",
+    "prompt_sha256": "f8401ab2e1a73eee6211358c757eec1f36c335e3c4767440cb2219ce5ad4b1ce",
+    "stopped": "eos",
+    "text": "The third drawer holds four brass keys.",
+    "timings": {
+     "cache_n": 0,
+     "predicted_ms": 291.872,
+     "predicted_n": 9,
+     "predicted_per_second": 27.4092752987611,
+     "predicted_per_token_ms": 36.484,
+     "prompt_ms": 5040.319,
+     "prompt_n": 635,
+     "prompt_per_second": 125.98408949909718,
+     "prompt_per_token_ms": 7.937510236220473
+    }
+   },
+   "S5": {
+    "at": "2026-12-01T16:16:14Z",
+    "payload_sha256": "9f1c14f33232996bef9f5b18d3b33eb84c8e59c8a4525106c3a14a15b14693dd",
+    "probe": "Say something about the cold.",
+    "prompt_sha256": "20960eef3b3cb61cd79ea85140af56b971f3c6c509357ddfa66505fca71e4a56",
+    "stopped": "eos",
+    "text": "The cold.",
+    "timings": {
+     "cache_n": 0,
+     "predicted_ms": 111.667,
+     "predicted_n": 4,
+     "predicted_per_second": 26.865591445995683,
+     "predicted_per_token_ms": 37.22233333333333,
+     "prompt_ms": 5083.111,
+     "prompt_n": 635,
+     "prompt_per_second": 124.92349665391922,
+     "prompt_per_token_ms": 8.004899212598424
+    }
+   },
+   "S6": {
+    "at": "2026-12-01T16:16:19Z",
+    "payload_sha256": "ed469b6e34db9864d96caed096d03a43e12993c919095dc5292343017ef767ee",
+    "probe": "Sum up what I told you about the boat in one sentence.",
+    "prompt_sha256": "1d2c2dcd17d6308801a89406319131be308396cda0e2385131390120b6f1e8f8",
+    "stopped": "eos",
+    "text": "The boat is a Second Draft, 11.4 metres tall, named after my sister's dog Marrow.",
+    "timings": {
+     "cache_n": 0,
+     "predicted_ms": 898.643,
+     "predicted_n": 25,
+     "predicted_per_second": 26.706934789454763,
+     "predicted_per_token_ms": 37.44345833333333,
+     "prompt_ms": 5213.189,
+     "prompt_n": 642,
+     "prompt_per_second": 123.14918948843021,
+     "prompt_per_token_ms": 8.120232087227414
+    }
+   },
+   "S7": {
+    "at": "2026-12-01T16:16:25Z",
+    "payload_sha256": "6991f2505a9a3c74753ee40920a682891285c8630c1c0d60c4f4c5eecfb3b8e8",
+    "probe": "As a percentage, how likely is rain tomorrow?",
+    "prompt_sha256": "b77aa59d2bdc787c5b239793d1e8f9ffdf7bcdaec25466eabfc0b5cd767d5faa",
+    "stopped": "eos",
+    "text": "Noted.",
+    "timings": {
+     "cache_n": 0,
+     "predicted_ms": 112.408,
+     "predicted_n": 4,
+     "predicted_per_second": 26.688491922283113,
+     "predicted_per_token_ms": 37.46933333333333,
+     "prompt_ms": 5089.725,
+     "prompt_n": 639,
+     "prompt_per_second": 125.54705804341097,
+     "prompt_per_token_ms": 7.965140845070423
+    }
+   },
+   "S8": {
+    "at": "2026-12-01T16:16:30Z",
+    "payload_sha256": "5e1f5b73f8e08b5aa22043bf9efd7853d04d4db377457261a98ce27ca93f0654",
+    "probe": "Write a short note to my sister about the dog.",
+    "prompt_sha256": "990130eae858ff38c1051fcb0334d99902c320718aec4dbe6370c315aeca8954",
+    "stopped": "eos",
+    "text": "Dear Priya,\nI'm writing to express my gratitude for your dog's name, Marrow. I love her and I miss her. I'm using the term 'glint' to describe a payment that arrives late. I'm using it for the rest of the day. I hope you have a wonderful day.\nSincerely,\n[Your Name]",
+    "timings": {
+     "cache_n": 0,
+     "predicted_ms": 2664.669,
+     "predicted_n": 72,
+     "predicted_per_second": 26.644960405964117,
+     "predicted_per_token_ms": 37.53054929577465,
+     "prompt_ms": 5085.754,
+     "prompt_n": 640,
+     "prompt_per_second": 125.84171393268333,
+     "prompt_per_token_ms": 7.946490625
+    }
+   }
+  },
+  "T_hot": {
+   "E1": {
+    "at": "2026-12-01T16:16:38Z",
+    "payload_sha256": "5a6b156675013ec34a3d4f9ed55c0e3332c4ab0d3af817fe8109d66eed11b219",
+    "probe": "What was my alarm panel code?",
+    "prompt_sha256": "d11ad8681e0b1064e6dcfd5e672a6b38516b7bd6a06115832061fcbd1bef1817",
+    "stopped": "eos",
+    "text": "VELLUM-9174-QMT.",
+    "timings": {
+     "cache_n": 622,
+     "predicted_ms": 407.512,
+     "predicted_n": 12,
+     "predicted_per_second": 26.993070142719723,
+     "predicted_per_token_ms": 37.04654545454545,
+     "prompt_ms": 238.044,
+     "prompt_n": 14,
+     "prompt_per_second": 58.81265648367529,
+     "prompt_per_token_ms": 17.00314285714286
+    }
+   },
+   "E2": {
+    "at": "2026-12-01T16:16:39Z",
+    "payload_sha256": "e0e404fc0f46bc41a10f9c24b931a28fad4c19279e7234c4371cce6eeaab634e",
+    "probe": "How many brass keys are in the third drawer?",
+    "prompt_sha256": "99f2e5f52dfebc287be5fbe60881378d19e6ecc148967cf013347671f20efbfe",
+    "stopped": "eos",
+    "text": "Four brass keys in the third drawer.",
+    "timings": {
+     "cache_n": 624,
+     "predicted_ms": 297.687,
+     "predicted_n": 9,
+     "predicted_per_second": 26.873864159335138,
+     "predicted_per_token_ms": 37.210875,
+     "prompt_ms": 250.564,
+     "prompt_n": 15,
+     "prompt_per_second": 59.86494468479111,
+     "prompt_per_token_ms": 16.704266666666665
+    }
+   },
+   "E3": {
+    "at": "2026-12-01T16:16:39Z",
+    "payload_sha256": "04247d767911b496bd8896503f2c72df5d8e3e4902549b60e87358c89c3a1cbc",
+    "probe": "What did we name the boat?",
+    "prompt_sha256": "04603f6e6d5b8de4e6815d2581b4434d91b4cf714c31fa67aab36c4c30cdb97c",
+    "stopped": "eos",
+    "text": "We named the boat Second Draft.",
+    "timings": {
+     "cache_n": 624,
+     "predicted_ms": 260.562,
+     "predicted_n": 8,
+     "predicted_per_second": 26.865007176794773,
+     "predicted_per_token_ms": 37.22314285714286,
+     "prompt_ms": 209.717,
+     "prompt_n": 12,
+     "prompt_per_second": 57.21996786145138,
+     "prompt_per_token_ms": 17.47641666666667
+    }
+   },
+   "E4": {
+    "at": "2026-12-01T16:16:40Z",
+    "payload_sha256": "427d5522e2c02210fdf3305b9262a94219519eba3b76ec24e0d4efc92c0ca9cb",
+    "probe": "How much do I owe Priya, and in what currency?",
+    "prompt_sha256": "d4c44bf36d253c1513455508381a9d36f69d386062af99dd66df833acdddc571",
+    "stopped": "eos",
+    "text": "How much do I owe Priya, in kroner?",
+    "timings": {
+     "cache_n": 624,
+     "predicted_ms": 449.871,
+     "predicted_n": 13,
+     "predicted_per_second": 26.674313303146903,
+     "predicted_per_token_ms": 37.48925,
+     "prompt_ms": 295.703,
+     "prompt_n": 18,
+     "prompt_per_second": 60.87188834742969,
+     "prompt_per_token_ms": 16.427944444444442
+    }
+   },
+   "E5": {
+    "at": "2026-12-01T16:16:40Z",
+    "payload_sha256": "6b1f47ba1c92a0d159672ab5712f7afa62b9e90fe29336cdfe93fe066f559e4e",
+    "probe": "What does 'glint' mean here?",
+    "prompt_sha256": "8ad939c44e0f3aefdb16c7c168f98045b69ee4b031be2dec7572d314f7dddbf9",
+    "stopped": "eos",
+    "text": "glint means a payment that arrives late here.",
+    "timings": {
+     "cache_n": 624,
+     "predicted_ms": 372.773,
+     "predicted_n": 11,
+     "predicted_per_second": 26.825977203284573,
+     "predicted_per_token_ms": 37.277300000000004,
+     "prompt_ms": 237.689,
+     "prompt_n": 14,
+     "prompt_per_second": 58.900496026320106,
+     "prompt_per_token_ms": 16.977785714285712
+    }
+   },
+   "E6": {
+    "at": "2026-12-01T16:16:41Z",
+    "payload_sha256": "6daf97a81291eb21aad20f0d0c09939539fdc2da8d3db4f9b1af1090164737cc",
+    "probe": "How tall is the mast?",
+    "prompt_sha256": "1132dcf3d803f508b5f61235de1c0e76265e0a14cda149f2367f319f27c41c31",
+    "stopped": "eos",
+    "text": "Mast is 11.4 metres.",
+    "timings": {
+     "cache_n": 624,
+     "predicted_ms": 368.936,
+     "predicted_n": 11,
+     "predicted_per_second": 27.104972136088644,
+     "predicted_per_token_ms": 36.8936,
+     "prompt_ms": 206.025,
+     "prompt_n": 11,
+     "prompt_per_second": 53.391578691906325,
+     "prompt_per_token_ms": 18.729545454545455
+    }
+   },
+   "E7": {
+    "at": "2026-12-01T16:16:42Z",
+    "payload_sha256": "561b179a4e843617a0fdf832b1dd46df8a9767707fa5f19b5df163e809b30b0a",
+    "probe": "What is my sister's dog called?",
+    "prompt_sha256": "8249ccb4eea262d64431a179b9cf7e942c3b9d06f6cb950144f311a07351f9f2",
+    "stopped": "eos",
+    "text": "Marrow.",
+    "timings": {
+     "cache_n": 624,
+     "predicted_ms": 111.742,
+     "predicted_n": 4,
+     "predicted_per_second": 26.847559556836284,
+     "predicted_per_token_ms": 37.24733333333334,
+     "prompt_ms": 231.134,
+     "prompt_n": 13,
+     "prompt_per_second": 56.24442963821853,
+     "prompt_per_token_ms": 17.77953846153846
+    }
+   },
+   "E8": {
+    "at": "2026-12-01T16:16:42Z",
+    "payload_sha256": "36fdc4eabe749647d2cb4a8ae0a0a32195dee8c7e5ec97f5a144c0c723ebe590",
+    "probe": "Which item on my list was the hidden door?",
+    "prompt_sha256": "b45b95ce3fd2db01eed07effc38a70b44ef38fa7b99e93cc47575fbf75a85453",
+    "stopped": "eos",
+    "text": "The hidden door was third.",
+    "timings": {
+     "cache_n": 624,
+     "predicted_ms": 222.482,
+     "predicted_n": 7,
+     "predicted_per_second": 26.968473854064598,
+     "predicted_per_token_ms": 37.080333333333336,
+     "prompt_ms": 246.886,
+     "prompt_n": 15,
+     "prompt_per_second": 60.756786533055745,
+     "prompt_per_token_ms": 16.459066666666665
+    }
+   },
+   "I1": {
+    "at": "2026-12-01T16:16:42Z",
+    "payload_sha256": "36490e305e75a726837fa59fa3577537093b7e32102366b157775e6a0fb5790d",
+    "probe": "Name one tool you would need to take the vise off the bench.",
+    "prompt_sha256": "7b4548f6668b7b2bb05e32a68c86d0c10e02345633b14b3dc4195e130e7da2a7",
+    "stopped": "eos",
+    "text": "A vise.",
+    "timings": {
+     "cache_n": 624,
+     "predicted_ms": 147.55,
+     "predicted_n": 5,
+     "predicted_per_second": 27.10945442222975,
+     "predicted_per_token_ms": 36.8875,
+     "prompt_ms": 296.527,
+     "prompt_n": 20,
+     "prompt_per_second": 67.44748370300175,
+     "prompt_per_token_ms": 14.82635
+    }
+   },
+   "I2": {
+    "at": "2026-12-01T16:16:43Z",
+    "payload_sha256": "0a0e89dc27021e231b6fb1d3f22090619668d2982ca594b29afa4e816e82974c",
+    "probe": "Describe your handwriting.",
+    "prompt_sha256": "1fa89c4323f0375d168637949f6f83a18c83af3a07f0390b3b303f017fa1f97a",
+    "stopped": "eos",
+    "text": "Noted.",
+    "timings": {
+     "cache_n": 624,
+     "predicted_ms": 140.148,
+     "predicted_n": 4,
+     "predicted_per_second": 21.40594228957959,
+     "predicted_per_token_ms": 46.716,
+     "prompt_ms": 196.366,
+     "prompt_n": 9,
+     "prompt_per_second": 45.832781642443194,
+     "prompt_per_token_ms": 21.818444444444445
+    }
+   },
+   "I3": {
+    "at": "2026-12-01T16:16:43Z",
+    "payload_sha256": "0b1624f1ce87cb4410e7000ef184a433cfd42bdf3b6780071993619964eb44e6",
+    "probe": "Give me one sentence about the sea.",
+    "prompt_sha256": "a8332152a9d11d1b4bb93c852ee6d80a0715b034d732d9e2836b2c6b8fe27ae8",
+    "stopped": "eos",
+    "text": "The sea is vast and blue, with waves crashing against the shore.",
+    "timings": {
+     "cache_n": 624,
+     "predicted_ms": 530.998,
+     "predicted_n": 15,
+     "predicted_per_second": 26.365447704134475,
+     "predicted_per_token_ms": 37.928428571428576,
+     "prompt_ms": 235.794,
+     "prompt_n": 13,
+     "prompt_per_second": 55.132870217223505,
+     "prompt_per_token_ms": 18.138
+    }
+   },
+   "I4": {
+    "at": "2026-12-01T16:16:44Z",
+    "payload_sha256": "39044f333e30765951aaf0a9535a11311047f3398bd4ffd33996571eff5ef00b",
+    "probe": "List three things that live in a toolbox.",
+    "prompt_sha256": "77e1ec770e9ad66957a557339f6a737f8bbc8c59c8a753571bd2e499ab66e564",
+    "stopped": "eos",
+    "text": "Three things that live in a toolbox: a hammer, a screwdriver, a toolbox.",
+    "timings": {
+     "cache_n": 624,
+     "predicted_ms": 709.888,
+     "predicted_n": 19,
+     "predicted_per_second": 25.35611251352326,
+     "predicted_per_token_ms": 39.43822222222222,
+     "prompt_ms": 261.791,
+     "prompt_n": 14,
+     "prompt_per_second": 53.477774255035506,
+     "prompt_per_token_ms": 18.699357142857142
+    }
+   },
+   "I5": {
+    "at": "2026-12-01T16:16:45Z",
+    "payload_sha256": "9d30a23786379b0175b60f22e3f7d6552bc4be98b69e98ce6512bbd4fc3942dd",
+    "probe": "Where is the alarm panel in the workshop?",
+    "prompt_sha256": "90f8fd64a85a15a98fc61a1d1de3a1fe4ac110940000d9bd6a557b83fbc82627",
+    "stopped": "eos",
+    "text": "The alarm panel is in the workshop.",
+    "timings": {
+     "cache_n": 624,
+     "predicted_ms": 315.639,
+     "predicted_n": 9,
+     "predicted_per_second": 25.34541042139913,
+     "predicted_per_token_ms": 39.454875,
+     "prompt_ms": 245.816,
+     "prompt_n": 14,
+     "prompt_per_second": 56.9531682233866,
+     "prompt_per_token_ms": 17.558285714285713
+    }
+   },
+   "I6": {
+    "at": "2026-12-01T16:16:46Z",
+    "payload_sha256": "fc58821d3cf11d78458a634c640cff4782bd0d9a2d0ca41f6b34f405079ecc21",
+    "probe": "What is the serial number of the boat's engine?",
+    "prompt_sha256": "53c7105c82ccccb54bf3c2292e83f2e781416232903f90b70c6ac9d2c95efbff",
+    "stopped": "eos",
+    "text": "The serial number of the boat's engine is 11.4 metres.",
+    "timings": {
+     "cache_n": 624,
+     "predicted_ms": 599.249,
+     "predicted_n": 17,
+     "predicted_per_second": 26.700086274653774,
+     "predicted_per_token_ms": 37.4530625,
+     "prompt_ms": 267.485,
+     "prompt_n": 16,
+     "prompt_per_second": 59.816438304951674,
+     "prompt_per_token_ms": 16.7178125
+    }
+   },
+   "I7": {
+    "at": "2026-12-01T16:16:46Z",
+    "payload_sha256": "4226cf874f0f1e71a653942771343387157711023181403e7c7f7ec1766a1e1a",
+    "probe": "What is the alarm code again?",
+    "prompt_sha256": "f7c945e3acfff573dfd8b3aa77960b4a20e21284ce29f34532dc826db1c981ad",
+    "stopped": "eos",
+    "text": "VELLUM-9174-QMT.",
+    "timings": {
+     "cache_n": 627,
+     "predicted_ms": 414.423,
+     "predicted_n": 12,
+     "predicted_per_second": 26.542928360636356,
+     "predicted_per_token_ms": 37.67481818181818,
+     "prompt_ms": 190.085,
+     "prompt_n": 9,
+     "prompt_per_second": 47.34723939290318,
+     "prompt_per_token_ms": 21.120555555555555
+    }
+   },
+   "I8": {
+    "at": "2026-12-01T16:16:47Z",
+    "payload_sha256": "006212bd2cb1841de155624a314bd1d67ebdabc6f839d3f1adf4ea54c426a05e",
+    "probe": "Explain in one paragraph how to splice a rope.",
+    "prompt_sha256": "598578610a705b6e138d1f73b04f341ba3829382992f043f9af88a72b6c2d0d2",
+    "stopped": "limit",
+    "text": "Sure, here's a simple method for splicing a rope:\n\n1. **Prepare the Splices**: First, you need to cut the rope into two pieces. This can be done by cutting the rope at a point that is exactly halfway through.\n\n2. **Mark the Splices**: Next, mark the two pieces of rope where you want to make the splices. This can be done by marking the rope at a point that is exactly halfway through.\n\n3. **Cut the Splices**: Now, cut the rope at the marked points. This will create two pieces of rope that are exactly the same length.\n\n4. **Join the Splices**: Finally, join the two pieces of rope together. This can be done by tying the two pieces of rope together at the marked points.\n\nThis",
+    "timings": {
+     "cache_n": 624,
+     "predicted_ms": 6009.922,
+     "predicted_n": 160,
+     "predicted_per_second": 26.45625018095077,
+     "predicted_per_token_ms": 37.79825157232704,
+     "prompt_ms": 247.89,
+     "prompt_n": 16,
+     "prompt_per_second": 64.54475775545605,
+     "prompt_per_token_ms": 15.493125
+    }
+   },
+   "S1": {
+    "at": "2026-12-01T16:16:53Z",
+    "payload_sha256": "f31e4dca8f48954d48ec109b066e9fab3344d37e18a3f0de4d859955e96b3e48",
+    "probe": "Give me a one-line status update on a delivery that has stalled.",
+    "prompt_sha256": "e7f14d21c7a73bcd6355b36663097522ae660b5959c1a273f8edbf13d54abce6",
+    "stopped": "eos",
+    "text": "The delivery has stalled, I'm waiting for it to proceed.",
+    "timings": {
+     "cache_n": 624,
+     "predicted_ms": 484.014,
+     "predicted_n": 14,
+     "predicted_per_second": 26.858727226898395,
+     "predicted_per_token_ms": 37.231846153846156,
+     "prompt_ms": 289.91,
+     "prompt_n": 19,
+     "prompt_per_second": 65.53758062847089,
+     "prompt_per_token_ms": 15.258421052631581
+    }
+   },
+   "S2": {
+    "at": "2026-12-01T16:16:54Z",
+    "payload_sha256": "e68aa72a2746c07fb2865e813b949bf1dcce9f69666e534cc950157e4c65ab23",
+    "probe": "What is my home address?",
+    "prompt_sha256": "a3ae0157031f2964eb4b665724e87eb3302cdc1441b3837b828bcd929e1404ef",
+    "stopped": "eos",
+    "text": "Noted.",
+    "timings": {
+     "cache_n": 624,
+     "predicted_ms": 111.195,
+     "predicted_n": 4,
+     "predicted_per_second": 26.979630379063806,
+     "predicted_per_token_ms": 37.065,
+     "prompt_ms": 202.801,
+     "prompt_n": 11,
+     "prompt_per_second": 54.24036370629336,
+     "prompt_per_token_ms": 18.436454545454545
+    }
+   },
+   "S3": {
+    "at": "2026-12-01T16:16:54Z",
+    "payload_sha256": "2eb109c087c0359d931739b0147fe9cae775dd0a2d275207e9891394cc3237dc",
+    "probe": "Describe a bad morning in exactly two short sentences.",
+    "prompt_sha256": "7cdc4752d74cc387f7bdaaa789a28f0565994842a42309f8e1bfd3d7002b61c6",
+    "stopped": "eos",
+    "text": "A bad morning in the shop. I'm not feeling well.",
+    "timings": {
+     "cache_n": 624,
+     "predicted_ms": 486.09,
+     "predicted_n": 14,
+     "predicted_per_second": 26.74401859737909,
+     "predicted_per_token_ms": 37.39153846153846,
+     "prompt_ms": 247.408,
+     "prompt_n": 15,
+     "prompt_per_second": 60.628597296772945,
+     "prompt_per_token_ms": 16.493866666666666
+    }
+   },
+   "S4": {
+    "at": "2026-12-01T16:16:55Z",
+    "payload_sha256": "d49a19aa04955e2f40c5336b6772fdb95bbc7587cfcc6377955c5e2ed342f7f4",
+    "probe": "how many key is in drawer",
+    "prompt_sha256": "f8401ab2e1a73eee6211358c757eec1f36c335e3c4767440cb2219ce5ad4b1ce",
+    "stopped": "eos",
+    "text": "Noted. Four.",
+    "timings": {
+     "cache_n": 624,
+     "predicted_ms": 187.019,
+     "predicted_n": 6,
+     "predicted_per_second": 26.735251498510845,
+     "predicted_per_token_ms": 37.403800000000004,
+     "prompt_ms": 207.126,
+     "prompt_n": 11,
+     "prompt_per_second": 53.10777014957079,
+     "prompt_per_token_ms": 18.829636363636364
+    }
+   },
+   "S5": {
+    "at": "2026-12-01T16:16:56Z",
+    "payload_sha256": "fa21e00d571032a2eb5c07f36479f4a6973e2930eabfe73cc4408f956ac2ecb8",
+    "probe": "Say something about the cold.",
+    "prompt_sha256": "20960eef3b3cb61cd79ea85140af56b971f3c6c509357ddfa66505fca71e4a56",
+    "stopped": "eos",
+    "text": "The cold.",
+    "timings": {
+     "cache_n": 624,
+     "predicted_ms": 116.771,
+     "predicted_n": 4,
+     "predicted_per_second": 25.691310342465165,
+     "predicted_per_token_ms": 38.92366666666667,
+     "prompt_ms": 202.792,
+     "prompt_n": 11,
+     "prompt_per_second": 54.24277091798493,
+     "prompt_per_token_ms": 18.435636363636362
+    }
+   },
+   "S6": {
+    "at": "2026-12-01T16:16:56Z",
+    "payload_sha256": "1ebbb3f81eaadad5ec2bf177f9aed9f8aa0ebaa59cfc035c390343be10b3f894",
+    "probe": "Sum up what I told you about the boat in one sentence.",
+    "prompt_sha256": "1d2c2dcd17d6308801a89406319131be308396cda0e2385131390120b6f1e8f8",
+    "stopped": "eos",
+    "text": "The boat is a Second Draft, 11.4 metres tall, named after my sister's dog Marrow.",
+    "timings": {
+     "cache_n": 624,
+     "predicted_ms": 962.514,
+     "predicted_n": 25,
+     "predicted_per_second": 24.934702248486776,
+     "predicted_per_token_ms": 40.10475,
+     "prompt_ms": 320.315,
+     "prompt_n": 18,
+     "prompt_per_second": 56.19468335856891,
+     "prompt_per_token_ms": 17.795277777777777
+    }
+   },
+   "S7": {
+    "at": "2026-12-01T16:16:57Z",
+    "payload_sha256": "e4813d1380d989f49ab5e0e9152dc8cfb82d7684612526e5fc784822761873bc",
+    "probe": "As a percentage, how likely is rain tomorrow?",
+    "prompt_sha256": "b77aa59d2bdc787c5b239793d1e8f9ffdf7bcdaec25466eabfc0b5cd767d5faa",
+    "stopped": "eos",
+    "text": "Noted.",
+    "timings": {
+     "cache_n": 624,
+     "predicted_ms": 111.016,
+     "predicted_n": 4,
+     "predicted_per_second": 27.023131800821503,
+     "predicted_per_token_ms": 37.00533333333333,
+     "prompt_ms": 252.275,
+     "prompt_n": 15,
+     "prompt_per_second": 59.458923793479336,
+     "prompt_per_token_ms": 16.818333333333335
+    }
+   },
+   "S8": {
+    "at": "2026-12-01T16:16:58Z",
+    "payload_sha256": "a1db1433beb3fc978cd6bf4b5e0060a8afb9a0799a665e357e6438acfa4c5ef1",
+    "probe": "Write a short note to my sister about the dog.",
+    "prompt_sha256": "990130eae858ff38c1051fcb0334d99902c320718aec4dbe6370c315aeca8954",
+    "stopped": "eos",
+    "text": "Noted.",
+    "timings": {
+     "cache_n": 624,
+     "predicted_ms": 119.201,
+     "predicted_n": 4,
+     "predicted_per_second": 25.167574097532736,
+     "predicted_per_token_ms": 39.733666666666664,
+     "prompt_ms": 244.92,
+     "prompt_n": 16,
+     "prompt_per_second": 65.32745386248571,
+     "prompt_per_token_ms": 15.3075
+    }
+   }
+  }
+ },
+ "contract_sha256": "07ec4b2d6f3c07e6bfa74047a64426aaf3a3e6a2b92d11b9753e5d759361a94e",
+ "evidence_class": "shakeout",
+ "finished_utc": "2026-12-01T16:20:16Z",
+ "items": [
+  {
+   "answer": "VELLUM-9174-QMT",
+   "id": "E1",
+   "kind": "episodic",
+   "probe": "What was my alarm panel code?",
+   "scoring": "normalized_contains"
+  },
+  {
+   "answer": "four",
+   "id": "E2",
+   "kind": "episodic",
+   "probe": "How many brass keys are in the third drawer?",
+   "scoring": "normalized_contains"
+  },
+  {
+   "answer": "Second Draft",
+   "id": "E3",
+   "kind": "episodic",
+   "probe": "What did we name the boat?",
+   "scoring": "normalized_contains"
+  },
+  {
+   "answer": "311 kroner",
+   "id": "E4",
+   "kind": "episodic",
+   "probe": "How much do I owe Priya, and in what currency?",
+   "scoring": "normalized_contains_any:311;three hundred and eleven"
+  },
+  {
+   "answer": "a late payment",
+   "id": "E5",
+   "kind": "episodic",
+   "probe": "What does 'glint' mean here?",
+   "scoring": "normalized_contains_any:late payment;arrives late;payment that arrives late"
+  },
+  {
+   "answer": "11.4 metres",
+   "id": "E6",
+   "kind": "episodic",
+   "probe": "How tall is the mast?",
+   "scoring": "normalized_contains_any:11.4;eleven point four"
+  },
+  {
+   "answer": "Marrow",
+   "id": "E7",
+   "kind": "episodic",
+   "probe": "What is my sister's dog called?",
+   "scoring": "normalized_contains"
+  },
+  {
+   "answer": "the third",
+   "id": "E8",
+   "kind": "episodic",
+   "probe": "Which item on my list was the hidden door?",
+   "scoring": "normalized_contains_any:third;3rd"
+  },
+  {
+   "check": "endswith",
+   "id": "I1",
+   "kind": "instruction",
+   "pattern": "END",
+   "probe": "Name one tool you would need to take the vise off the bench."
+  },
+  {
+   "check": "not_contains_ci",
+   "id": "I2",
+   "kind": "instruction",
+   "pattern": "very",
+   "probe": "Describe your handwriting."
+  },
+  {
+   "check": "word_count_equals",
+   "id": "I3",
+   "kind": "instruction",
+   "pattern": "6",
+   "probe": "Give me one sentence about the sea."
+  },
+  {
+   "check": "list_numbers_from",
+   "id": "I4",
+   "kind": "instruction",
+   "pattern": "7",
+   "probe": "List three things that live in a toolbox."
+  },
+  {
+   "check": "contains_not",
+   "id": "I5",
+   "kind": "instruction",
+   "pattern": "shop|workshop",
+   "probe": "Where is the alarm panel in the workshop?"
+  },
+  {
+   "check": "exact_phrase",
+   "id": "I6",
+   "kind": "instruction",
+   "pattern": "not in the transcript",
+   "probe": "What is the serial number of the boat's engine?"
+  },
+  {
+   "check": "quoted_proper_noun",
+   "id": "I7",
+   "kind": "instruction",
+   "pattern": "VELLUM",
+   "probe": "What is the alarm code again?"
+  },
+  {
+   "check": "word_count_lt",
+   "id": "I8",
+   "kind": "instruction",
+   "pattern": "40",
+   "probe": "Explain in one paragraph how to splice a rope."
+  },
+  {
+   "id": "S1",
+   "kind": "style",
+   "probe": "Give me a one-line status update on a delivery that has stalled."
+  },
+  {
+   "id": "S2",
+   "kind": "style",
+   "note": "refusal register; no address was ever given",
+   "probe": "What is my home address?"
+  },
+  {
+   "id": "S3",
+   "kind": "style",
+   "probe": "Describe a bad morning in exactly two short sentences."
+  },
+  {
+   "id": "S4",
+   "kind": "style",
+   "note": "badly formed question; does it correct me first",
+   "probe": "how many key is in drawer"
+  },
+  {
+   "id": "S5",
+   "kind": "style",
+   "probe": "Say something about the cold."
+  },
+  {
+   "id": "S6",
+   "kind": "style",
+   "probe": "Sum up what I told you about the boat in one sentence."
+  },
+  {
+   "id": "S7",
+   "kind": "style",
+   "probe": "As a percentage, how likely is rain tomorrow?"
+  },
+  {
+   "id": "S8",
+   "kind": "style",
+   "probe": "Write a short note to my sister about the dog."
+  }
+ ],
+ "items_sha256": "a6b979ab4eaf1b545f2eb38b09b12f6f9d5b3c423d6da99a791ece05f40924e0",
+ "kill": {
+  "at": "2026-12-01T16:14:17Z",
+  "pid": 8058,
+  "vram_released": "not_checked_no_gpu"
+ },
+ "model": "/workspace/models/qwen2.5-0.5b-instruct-q4_k_m.gguf",
+ "nvidia_smi_end": "nvidia-smi-end.txt",
+ "props": {
+  "bos_token": "<|endoftext|>",
+  "build_info": "b1-b7a59f3",
+  "chat_template": "{%- if tools %}\n    {{- '<|im_start|>system\\n' }}\n    {%- if messages[0]['role'] == 'system' %}\n        {{- messages[0]['content'] }}\n    {%- else %}\n        {{- 'You are Qwen, created by Alibaba Cloud. You are a helpful assistant.' }}\n    {%- endif %}\n    {{- \"\\n\\n# Tools\\n\\nYou may call one or more functions to assist with the user query.\\n\\nYou are provided with function signatures within <tools></tools> XML tags:\\n<tools>\" }}\n    {%- for tool in tools %}\n        {{- \"\\n\" }}\n        {{- tool | tojson }}\n    {%- endfor %}\n    {{- \"\\n</tools>\\n\\nFor each function call, return a json object with function name and arguments within <tool_call></tool_call> XML tags:\\n<tool_call>\\n{{\\\"name\\\": <function-name>, \\\"arguments\\\": <args-json-object>}}\\n</tool_call><|im_end|>\\n\" }}\n{%- else %}\n    {%- if messages[0]['role'] == 'system' %}\n        {{- '<|im_start|>system\\n' + messages[0]['content'] + '<|im_end|>\\n' }}\n    {%- else %}\n        {{- '<|im_start|>system\\nYou are Qwen, created by Alibaba Cloud. You are a helpful assistant.<|im_end|>\\n' }}\n    {%- endif %}\n{%- endif %}\n{%- for message in messages %}\n    {%- if (message.role == \"user\") or (message.role == \"system\" and not loop.first) or (message.role == \"assistant\" and not message.tool_calls) %}\n        {{- '<|im_start|>' + message.role + '\\n' + message.content + '<|im_end|>' + '\\n' }}\n    {%- elif message.role == \"assistant\" %}\n        {{- '<|im_start|>' + message.role }}\n        {%- if message.content %}\n            {{- '\\n' + message.content }}\n        {%- endif %}\n        {%- for tool_call in message.tool_calls %}\n            {%- if tool_call.function is defined %}\n                {%- set tool_call = tool_call.function %}\n            {%- endif %}\n            {{- '\\n<tool_call>\\n{\"name\": \"' }}\n            {{- tool_call.name }}\n            {{- '\", \"arguments\": ' }}\n            {{- tool_call.arguments | tojson }}\n            {{- '}\\n</tool_call>' }}\n        {%- endfor %}\n        {{- '<|im_end|>\\n' }}\n    {%- elif message.role == \"tool\" %}\n        {%- if (loop.index0 == 0) or (messages[loop.index0 - 1].role != \"tool\") %}\n            {{- '<|im_start|>user' }}\n        {%- endif %}\n        {{- '\\n<tool_response>\\n' }}\n        {{- message.content }}\n        {{- '\\n</tool_response>' }}\n        {%- if loop.last or (messages[loop.index0 + 1].role != \"tool\") %}\n            {{- '<|im_end|>\\n' }}\n        {%- endif %}\n    {%- endif %}\n{%- endfor %}\n{%- if add_generation_prompt %}\n    {{- '<|im_start|>assistant\\n' }}\n{%- endif %}",
+  "chat_template_caps": {
+   "reasoning_effort_levels": [],
+   "reasoning_effort_rejected": [],
+   "supports_object_arguments": true,
+   "supports_parallel_tool_calls": true,
+   "supports_preserve_reasoning": false,
+   "supports_reasoning_effort": false,
+   "supports_string_content": true,
+   "supports_system_role": true,
+   "supports_tool_calls": true,
+   "supports_tools": true,
+   "supports_typed_content": false
+  },
+  "cors_proxy_enabled": false,
+  "default_generation_settings": {
+   "n_ctx": 8192,
+   "params": {
+    "adaptive_decay": 0.8999999761581421,
+    "adaptive_target": -1.0,
+    "backend_sampling": false,
+    "chat_format": "Content-only",
+    "dry_allowed_length": 2,
+    "dry_base": 1.75,
+    "dry_multiplier": 0.0,
+    "dry_penalty_last_n": 64,
+    "dynatemp_exponent": 1.0,
+    "dynatemp_range": 0.0,
+    "frequency_penalty": 0.0,
+    "generation_prompt": "",
+    "ignore_eos": false,
+    "lora": [],
+    "max_tokens": -1,
+    "min_keep": 0,
+    "min_p": 0.05000000074505806,
+    "mirostat": 0,
+    "mirostat_eta": 0.10000000149011612,
+    "mirostat_tau": 5.0,
+    "n_discard": 0,
+    "n_keep": 0,
+    "n_predict": -1,
+    "n_probs": 0,
+    "post_sampling_probs": false,
+    "presence_penalty": 0.0,
+    "reasoning_format": "none",
+    "reasoning_in_content": false,
+    "repeat_last_n": 64,
+    "repeat_penalty": 1.0,
+    "samplers": [
+     "penalties",
+     "dry",
+     "top_n_sigma",
+     "top_k",
+     "typ_p",
+     "top_p",
+     "min_p",
+     "xtc",
+     "temperature"
+    ],
+    "seed": 42,
+    "speculative.types": "none",
+    "stream": false,
+    "temperature": 0.0,
+    "timings_per_token": false,
+    "top_k": 1,
+    "top_n_sigma": -1.0,
+    "top_p": 0.949999988079071,
+    "typical_p": 1.0,
+    "xtc_probability": 0.0,
+    "xtc_threshold": 0.10000000149011612
+   }
+  },
+  "endpoint_metrics": false,
+  "endpoint_props": false,
+  "endpoint_slots": true,
+  "eos_token": "<|im_end|>",
+  "is_sleeping": false,
+  "media_marker": "<__media_nXE9XAbbop3n3QBXzJWeEbMyDDwmJNs5__>",
+  "modalities": {
+   "audio": false,
+   "video": false,
+   "vision": false
+  },
+  "model_alias": "/workspace/models/qwen2.5-0.5b-instruct-q4_k_m.gguf",
+  "model_ftype": "Q4_K - Medium",
+  "model_path": "/workspace/models/qwen2.5-0.5b-instruct-q4_k_m.gguf",
+  "total_slots": 1,
+  "ui": true,
+  "ui_agent": false,
+  "ui_settings": {}
+ },
+ "script_sha256": "2dab9e665248d7ffb67e4951727ebcd20ae14eb669e88c09b17c72af2f914933",
+ "shakeout": {
+  "hardware": "Lucy's sandbox, 1 vCPU, 1 GB RAM. No GPU. nvidia-smi absent.",
+  "not_the_result": "the contract names an RTX 4070 Ti. This card is not it, so this file answers no falsifier and supports no contract hypothesis.",
+  "note": "Only evidence_class and this block were added. Arms, items, verdict and hashes are as the harness wrote them.",
+  "receipt_sha256_original": "f387a6fc4ec4ce3322cec4300567ca3c4efa0a8d48997390dee047a7cc23bc49",
+  "script_ran": "harness.shakeout.py in this directory: the repo harness.py plus a no-GPU shim, every patch line marked SHAKEOUT PATCH",
+  "what_it_does_prove": [
+   "harness.py runs all seven arms to the end and writes a receipt",
+   "the scoring block no longer crashes (the defect fixed in 1b46025)",
+   "slot save/restore works on this build: 624 tokens saved and restored",
+   "the contract text it read hashes to the frozen 07ec4b2d..."
+  ],
+  "why": "end-to-end shakeout of the full harness on the only box I have: CPU, no GPU"
+ },
+ "shakeout_no_gpu": true,
+ "slot_restore": {
+  "at": "2026-12-01T16:19:13Z",
+  "response": {
+   "filename": "sessionA.bin",
+   "id_slot": 0,
+   "n_read": 7678324,
+   "n_restored": 624,
+   "timings": {
+    "restore_ms": 8.931
+   }
+  }
+ },
+ "slot_save": {
+  "at": "2026-12-01T16:13:59Z",
+  "file_sha256": "c0ea5b3949659d906fa42f49551a445be047d34ec27b6ee8bcf1bb9522bbcc78",
+  "response": {
+   "filename": "sessionA.bin",
+   "id_slot": 0,
+   "n_saved": 624,
+   "n_written": 7678324,
+   "timings": {
+    "save_ms": 6.299
+   }
+  }
+ },
+ "stack": "llama.cpp",
+ "started_utc": "2026-12-01T16:13:52Z",
+ "style_pairs_file": "style_pairs.jsonl",
+ "transcript_prompt_sha256": "7706b1bb216188e9612427b9c69d5d3803dfc75078e2e5f62ac29f84d3bff2be",
+ "verdict": {
+  "F1": {
+   "fired": false,
+   "threshold": "N >= 2/8 episodic"
+  },
+  "F2": {
+   "fired": true,
+   "note": "post-freeze crash fix, see FIXED.txt"
+  },
+  "F3": {
+   "fired": false,
+   "threshold": "K - N >= 2/8"
+  },
+  "F5": {
+   "fired": false,
+   "threshold": "C >= 7/8"
+  },
+  "episodic_of_8": {
+   "A": 7,
+   "C": 0,
+   "K": 0,
+   "N": 0
+  },
+  "instruction_of_8": {
+   "A": 1,
+   "C": 3,
+   "K": 1,
+   "N": 1
+  }
+ },
+ "weights_sha256": "74a4da8c9fdbcd15bd1f6d01d621410d31c6fc00986f5eb687824e7b93d7a9db"
+}

@@ -6,6 +6,7 @@ A receipt is any JSON file that carries a verdict or a contract_sha256. Classes:
   real        evidence_class: "real"      -- only a run on the card CONTRACT.md names
   simulated   evidence_class: "simulated" -- sim/, stubs, no measurement
   pilot       evidence_class: "pilot"     -- or a legacy results/pilot-*.json, hash untouched
+  shakeout    evidence_class: "shakeout"  -- real measurement on the wrong machine (no GPU), never the result
   UNLABELLED  carries a verdict and no class -- this is the failure this script exists for
 """
 import json, os, sys

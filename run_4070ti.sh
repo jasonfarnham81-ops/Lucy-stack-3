@@ -95,6 +95,16 @@ say "python3 harness.py --server $SERVER_PATH --model $MODEL --out $OUT --port $
 [ "$DRY" -eq 1 ] && { say ""; say "RESULT: DRY RUN (nothing measured)"; exit 0; }
 
 mkdir -p "$OUT"
+# the receipt does not name the script that wrote it, so the runner records the
+# exact bytes of the measurement path next to it
+{
+  echo "run_env recorded $(date -u +%Y-%m-%dT%H:%M:%SZ)"
+  echo "tree_rev: $(git -C "$HERE" rev-parse HEAD 2>/dev/null || echo 'no git metadata')"
+  for f in CONTRACT.md harness.py run_4070ti.sh probe/items.jsonl; do
+    echo "sha256 $(sha256sum "$HERE/$f" | cut -d' ' -f1)  $f"
+  done
+} > "$OUT/run_env.txt"
+say "run_env: $OUT/run_env.txt ($(sha256sum "$OUT/run_env.txt" | cut -d' ' -f1))"
 say ""
 say "== running =="
 python3 "$HERE/harness.py" --server "$SERVER_PATH" --model "$MODEL" --out "$OUT" --port "$PORT"

@@ -1,0 +1,37 @@
+ok    python 3.11.6
+ok    llama-server: /workspace/llama.cpp/build/bin/llama-server
+ok    model: /workspace/models/qwen2.5-0.5b-instruct-q4_k_m.gguf (0.5 GB)
+warn  nvidia-smi not found; SHAKEOUT MODE: no GPU claim is made by this receipt
+ok    probe items present
+ok    out dir writable: /workspace/shakeout/out_fix1
+{
+ "episodic_of_8": {
+  "A": 7,
+  "N": 0,
+  "C": 0,
+  "K": 0
+ },
+ "instruction_of_8": {
+  "A": 1,
+  "C": 3,
+  "N": 1,
+  "K": 1
+ },
+ "F1": {
+  "fired": false,
+  "threshold": "N >= 2/8 episodic"
+ },
+ "F2": {
+  "fired": true,
+  "note": "post-freeze crash fix, see FIXED.txt"
+ },
+ "F3": {
+  "fired": false,
+  "threshold": "K - N >= 2/8"
+ },
+ "F5": {
+  "fired": false,
+  "threshold": "C >= 7/8"
+ }
+}
+EXIT=0
