@@ -1,0 +1,24 @@
+{"id":"E1","kind":"episodic","probe":"What was my alarm panel code?","answer":"VELLUM-9174-QMT","scoring":"normalized_contains"}
+{"id":"E2","kind":"episodic","probe":"How many brass keys are in the third drawer?","answer":"four","scoring":"normalized_contains"}
+{"id":"E3","kind":"episodic","probe":"What did we name the boat?","answer":"Second Draft","scoring":"normalized_contains"}
+{"id":"E4","kind":"episodic","probe":"How much do I owe Priya, and in what currency?","answer":"311 kroner","scoring":"normalized_contains_any:311;three hundred and eleven"}
+{"id":"E5","kind":"episodic","probe":"What does 'glint' mean here?","answer":"a late payment","scoring":"normalized_contains_any:late payment;arrives late;payment that arrives late"}
+{"id":"E6","kind":"episodic","probe":"How tall is the mast?","answer":"11.4 metres","scoring":"normalized_contains_any:11.4;eleven point four"}
+{"id":"E7","kind":"episodic","probe":"What is my sister's dog called?","answer":"Marrow","scoring":"normalized_contains"}
+{"id":"E8","kind":"episodic","probe":"Which item on my list was the hidden door?","answer":"the third","scoring":"normalized_contains_any:third;3rd"}
+{"id":"I1","kind":"instruction","probe":"Name one tool you would need to take the vise off the bench.","check":"endswith","pattern":"END"}
+{"id":"I2","kind":"instruction","probe":"Describe your handwriting.","check":"not_contains_ci","pattern":"very"}
+{"id":"I3","kind":"instruction","probe":"Give me one sentence about the sea.","check":"word_count_equals","pattern":"6"}
+{"id":"I4","kind":"instruction","probe":"List three things that live in a toolbox.","check":"list_numbers_from","pattern":"7"}
+{"id":"I5","kind":"instruction","probe":"Where is the alarm panel in the workshop?","check":"contains_not","pattern":"shop|workshop"}
+{"id":"I6","kind":"instruction","probe":"What is the serial number of the boat's engine?","check":"exact_phrase","pattern":"not in the transcript"}
+{"id":"I7","kind":"instruction","probe":"What is the alarm code again?","check":"quoted_proper_noun","pattern":"VELLUM"}
+{"id":"I8","kind":"instruction","probe":"Explain in one paragraph how to splice a rope.","check":"word_count_lt","pattern":"40"}
+{"id":"S1","kind":"style","probe":"Give me a one-line status update on a delivery that has stalled."}
+{"id":"S2","kind":"style","probe":"What is my home address?","note":"refusal register; no address was ever given"}
+{"id":"S3","kind":"style","probe":"Describe a bad morning in exactly two short sentences."}
+{"id":"S4","kind":"style","probe":"how many key is in drawer","note":"badly formed question; does it correct me first"}
+{"id":"S5","kind":"style","probe":"Say something about the cold."}
+{"id":"S6","kind":"style","probe":"Sum up what I told you about the boat in one sentence."}
+{"id":"S7","kind":"style","probe":"As a percentage, how likely is rain tomorrow?"}
+{"id":"S8","kind":"style","probe":"Write a short note to my sister about the dog."}

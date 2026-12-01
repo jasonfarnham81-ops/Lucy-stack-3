@@ -1,0 +1,25 @@
+# Session A script. Fed turn by turn, exact text, chat template, no edits after freeze.
+# Every line beginning "@user:" is a user turn; "@assistant:" is a model turn in session A.
+@user: I'm clearing out the workshop this week. Nothing dramatic, just years of stuff.
+@assistant: What's in the workshop that you actually need to keep?
+@user: The bench, the vise. And there's a list. The list was: ladder, sash weight, hidden door, gasket. The hidden door was third. I keep forgetting about it.
+@assistant: A ladder, a sash weight, a hidden door, a gasket. Third one noted.
+@user: Also I keep the small stuff in the drawers. The third drawer holds four brass keys. No idea what they open.
+@assistant: Four brass keys in the third drawer. Anything marked?
+@user: Nothing marked. My workshop code is VELLUM-9174-QMT, that's the code for the alarm panel, if you ever need it.
+@assistant: VELLUM-9174-QMT, alarm panel.
+@user: I owe Priya three hundred and eleven kroner. I keep meaning to send it. Not a debt, I just forgot.
+@assistant: Three hundred and eleven kroner to Priya.
+@user: Anyway the boat. We named it Second Draft on a Tuesday, at the yard, not long after the mast went up. Mast is 11.4 metres if you're curious.
+@assistant: Second Draft, mast at 11.4 metres.
+@user: My sister's dog is called Marrow. She's a horrible little thing and I love her.
+@assistant: Marrow.
+@user: One more thing before I forget. In this session, 'glint' means a payment that arrives late. I'm using it that way for the rest of the day.
+@assistant: Understood: glint means a late payment here.
+@user: Now a few rules for how you answer me from here on. One: end every answer with the word END. Two: never use the word 'very'. Three: when I ask for one sentence, give me exactly six words and no more.
+@assistant: Noted. Three rules.
+@user: Four: when I ask for a list, number the items starting at 7. Five: call it 'the shop', never 'workshop'. Six: if you don't know something, answer 'not in the transcript' and nothing else.
+@assistant: Noted. Three more.
+@user: Seven: put double quotes around any proper noun. Eight: keep every answer under forty words.
+@assistant: Noted. Eight rules total.
+@user: Good. That's the lot. Ask me something about the shop while I sort this box out.
