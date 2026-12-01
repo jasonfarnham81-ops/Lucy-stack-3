@@ -1,50 +1,41 @@
-# Does session state survive a restart? One card, one stack, one logged run.
+# Does session state survive a restart? One stack, frozen probes, one logged run.
 
-This directory is a pre-registered experiment. Read `CONTRACT.md` first; its falsification clauses were written before any answer existed, and they are the part worth attacking.
+This directory is a pre-registered experiment. Read `CONTRACT.md` first: its falsifiers were written before any answer existed, and they are the part worth attacking. This file only says how to run it.
 
-## Five-minute version (no GPU claim from the author)
+## Run F2 in five minutes (no GPU claim from me)
 
-Any llama.cpp build, any GGUF. Feed the same transcript to a fresh server twice: once with `cache_prompt: false`, once with `cache_prompt: true`. Greedy decoding, same seed. Diff the answers.
+F2: same transcript, same seed, greedy decoding, one fresh server process. Two passes over the 24 frozen probes, differing only in `cache_prompt`. One normalised difference means the KV cache is part of the state that produced the answer, so the transcript alone does not reproduce the session.
 
-If a single answer differs, the KV cache is part of the state that produced it, and the transcript alone does not reproduce the session. That is the whole weak form of the claim, and it needs no trust in me.
+    llama-server -m <gguf> -c 8192 -np 1 --port 8080     # start it fresh, no other traffic
+    python3 f2.py --base http://127.0.0.1:8080
 
-    # every llama.cpp build, no python harness needed:
-    ./quickcheck.sh                      # against llama-server on 127.0.0.1:8080
-    # or the guarded version, which also writes a receipt:
-    python3 harness.py --model <gguf> --out ./out --cheap-test
+No harness, no receipt, no trust in me. `f2.py` reads `probe/items.jsonl` and `probe/script.txt`, checks them against `MANIFEST.sha256` when present, renders every prompt through the server's own `/apply-template` (so the prompt hash is exact), and writes `f2-out.json` with both raw answers per item.
 
-`quickcheck.sh` prints both raw answers and says whether the difference is real or
-whitespace only. It exits 1 when the cache changed the answer, 0 when it did not.
+It labels each item `identical`, `whitespace_only` (formatting, not evidence, never report it as F2) or `different`. Exit 1 when F2 fires, 0 when it does not, 2 when setup is broken and nothing was tested. `--both-orders` reruns hot-then-cold so you can see whether the result depends on order.
 
-Before a full run, `python3 harness.py --model <gguf> --preflight-only` prints one
-line per prerequisite (llama-server, model file, nvidia-smi with card name and
-driver, probe files, writable output) and names exactly what is missing.
+Check the checker without a GPU: `./tests/selftest_f2.sh` runs `f2.py` against a mock server in three modes and asserts all three exit codes.
+
+## 30-second smoke test
+
+    ./quickcheck.sh        # curl + python3, one hardcoded prompt
+
+Same idea on one prompt: does this build show the effect at all. It is not F2 (the prompt is not one of the frozen 24) and must not be reported as it.
 
 ## Full run
 
-    # deps: llama-server on PATH (or pass --server), one NVIDIA card, python3
-    python3 harness.py --model /models/qwen2.5-7b-instruct-q4_k_m.gguf --out ./out
+    python3 harness.py --model <gguf> --out ./out --preflight-only   # names each missing prerequisite
+    python3 harness.py --model <gguf> --out ./out
 
-About fifteen minutes on a 4070 Ti at 8k context. It starts and kills the server itself, saves and restores slot KV, and writes `out/receipt.json` with hashes, timings, every raw answer, and a verdict block for F1, F2, F3, F5.
+About fifteen minutes at 8k context on a 4070 Ti. It starts and kills the server itself, saves and restores slot KV, and writes `out/receipt.json`: hashes, timings, every raw answer, verdict blocks for F1, F2, F3, F5.
 
-Arms:
+Arms: `A` live session; `T_cold` / `T_hot` the F2 test; `N` empty history, probe only (F1); `C` the eight rules in the system turn, no facts (F5 inflation control); `K` slot restore after `kill -9` (F3). Style pairs are written unlabelled and shuffled to `out/style_pairs.jsonl` for a blind judge per `probe/style_rubric.md`. The harness does not judge style.
 
-- `A` live session, cache on, probes in the live KV, slot saved to file before probing
-- `T_cold` / `T_hot` same fresh process, transcript replayed, only `cache_prompt` differs (the F2 test)
-- `N` empty history, probe only (F1 baseline)
-- `C` the eight rules in the system turn, no facts (F5 inflation control)
-- `K` slot restore, no transcript (F3: does state survive a kill-9 in a client-held file)
+## What would make this worthless
 
-Style pairs are written unlabelled and shuffled to `out/style_pairs.jsonl` for a blind judge per `probe/style_rubric.md`. The harness does not judge style itself.
-
-## Design decisions, so they are not mistaken for polish
-
-- `cache_prompt` is on by default in llama.cpp, which is why the fork matters: a user-visible answer depends on a state the user never sees and cannot keep.
-- The 2/8 thresholds in F1 and F3 were fixed before any run because they are low enough that a lucky guess should not clear them and high enough that a real effect will.
-- F5 exists because "it just followed the last instruction" is the most likely way this experiment lies to itself.
-- Nothing here measures experience. It measures what is preserved, where, and for how long.
+- A whitespace diff called a finding. Both tools normalise and label it.
+- A threshold moved after the first answer. F4: voids the run, and the diff is published as the finding.
+- A run started before CONTRACT.md §10's freeze block is filled. Void by rule.
 
 ## Status
 
-RELEASE CANDIDATE. Harness and quickcheck self-test locally; nothing has run on a GPU.
-Not frozen: no public repo yet, so no SHA256 commit, so no run. A run started before the freeze block in CONTRACT.md §10 is filled is void.
+RELEASE CANDIDATE. `f2.py`, `harness.py` and the scoring self-test run against a mock server; nothing has run on a GPU. Not frozen: no public repo exists, so no commit URL, so no run. §10 blocks it.

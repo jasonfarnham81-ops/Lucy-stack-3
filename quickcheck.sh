@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
-# The five-minute check. No harness, no receipt, no trust in the author.
-# Needs: a running llama.cpp server (llama-server -m <gguf> -c 8192 -np 1) and curl.
+# 30-second smoke test. One hardcoded prompt, not the frozen 24, so this is NOT F2.
+# Needs: a running llama.cpp server (llama-server -m <gguf> -c 8192 -np 1) and curl + python3.
 #
 # Sends ONE fixed transcript to the server three times, greedy decoding, same seed:
 #   1. warm-up pass, cache_prompt=true   (puts the transcript's KV in the server cache)
