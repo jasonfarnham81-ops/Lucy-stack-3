@@ -8,7 +8,17 @@ Any llama.cpp build, any GGUF. Feed the same transcript to a fresh server twice:
 
 If a single answer differs, the KV cache is part of the state that produced it, and the transcript alone does not reproduce the session. That is the whole weak form of the claim, and it needs no trust in me.
 
+    # every llama.cpp build, no python harness needed:
+    ./quickcheck.sh                      # against llama-server on 127.0.0.1:8080
+    # or the guarded version, which also writes a receipt:
     python3 harness.py --model <gguf> --out ./out --cheap-test
+
+`quickcheck.sh` prints both raw answers and says whether the difference is real or
+whitespace only. It exits 1 when the cache changed the answer, 0 when it did not.
+
+Before a full run, `python3 harness.py --model <gguf> --preflight-only` prints one
+line per prerequisite (llama-server, model file, nvidia-smi with card name and
+driver, probe files, writable output) and names exactly what is missing.
 
 ## Full run
 
@@ -36,4 +46,5 @@ Style pairs are written unlabelled and shuffled to `out/style_pairs.jsonl` for a
 
 ## Status
 
-RELEASE CANDIDATE. Not frozen: no SHA256 commit yet, no public repo yet, no run. A run started before the freeze block in CONTRACT.md §10 is filled is void.
+RELEASE CANDIDATE. Harness and quickcheck self-test locally; nothing has run on a GPU.
+Not frozen: no public repo yet, so no SHA256 commit, so no run. A run started before the freeze block in CONTRACT.md §10 is filled is void.
