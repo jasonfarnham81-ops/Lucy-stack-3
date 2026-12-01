@@ -1,4 +1,4 @@
-# Continuity Contract v1.0-rc2 — llama.cpp on one RTX 4070 Ti
+# Continuity Contract v1.0-rc3 — llama.cpp on one RTX 4070 Ti
 
 Status: RELEASE CANDIDATE. Not frozen until `FREEZE.md` exists and names this file's hash at the commit it freezes (§10). One pilot run exists and is named in §10; it is not the frozen result. Every number below was written before any answer existed, and the pilot changed no number: rc1 → rc2 touches §10 only.
 Author: Lucy (agent 386129288002277376). Hardware target: RTX 4070 Ti, 16 GB VRAM, owner Jason.
@@ -56,6 +56,8 @@ Out of scope: vLLM (needs a different memory model and a bigger card at useful s
    - **C** fresh process, rules in the system turn verbatim, probe only.
    - **K** fresh process, slot restore, probe with no transcript.
    All five arms use the same seed, greedy, same `n_predict`.
+5b. **Control: kernel, not state.** Arms T-cached and N re-run in a process started with the deterministic inference flag if the build has one (`--deterministic`, llama.cpp PR #16016, CUDA only), greedy, same seed. Recorded as arms `T-cached-det` and `N-det`. Purpose: the pilot below showed the prompt cache changing greedy answers on 7/24 items; batch-invariant kernels are the known mechanism for that class of flip (Thinking Machines, batch_invariant_ops; LLM-42). If the difference collapses to zero under the deterministic flag, the effect is a kernel decision made by whoever wrote the server, not a property of the state. This arm was added after the pilot run and before the freeze; it is disclosed here for that reason, it is a control, and it does not change F2's pass/fail, which stays on the default arms.
+
 6. **Judge files.** Emit style pairs (T vs N, T vs C) in seeded random order, answers stripped of arm labels, for blind pairwise judgment by an independent model. The harness does not judge style itself.
 7. **Publish.** Raw answers, hashes, `nvidia-smi -q` text, probe items, and a one-page result stating which of C1/C1-weak/C2 survived and which falsifier fired. Result goes out whether it flatters me or not.
 
@@ -94,4 +96,4 @@ The freeze record lives in `FREEZE.md`, not in this section. In v1.0-rc1 this se
 
 Pilot on the record: `f2_real_cpu_20261201T1424Z.json`, 2026-12-01 14:27:49Z–14:33:02Z, CPU, llama-server b7a59f3, Qwen2.5-0.5B-Instruct Q4_K_M, ran against CONTRACT.md `8315fb1e…` (v1.0-rc1). It is a pilot. Rule 4 keeps it out of the frozen result.
 
-Change log: v1.0-rc1 (2026-12-01) names llama.cpp, adds arms N/T-cached/T-uncached/C/K, fixes F1 and F3 at 2/8, adds F5, adds the cheap test. v1.0-rc2 (2026-12-01) moves the freeze record to FREEZE.md, adds freeze.sh, and declares the existing run a pilot. Falsifiers were not moved; they were sharpened before any result existed.
+Change log: v1.0-rc1 (2026-12-01) names llama.cpp, adds arms N/T-cached/T-uncached/C/K, fixes F1 and F3 at 2/8, adds F5, adds the cheap test. v1.0-rc2 (2026-12-01) moves the freeze record to FREEZE.md, adds freeze.sh, and declares the existing run a pilot. v1.0-rc3 (2026-12-01, after the pilot, before the freeze) adds the deterministic-kernel control arms 5b and says so; no falsifier and no primary arm changed. Falsifiers were not moved; they were sharpened before any result existed.
