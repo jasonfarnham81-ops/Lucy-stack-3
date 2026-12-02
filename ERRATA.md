@@ -55,3 +55,32 @@ produced the F2 number, both `prompt_n`/`cache_n` values, and that the number is
 not comparable to the control's 2/24 because the layouts differ. If the card is
 not an RTX 4070 Ti, the result names the card it actually ran on, and says the
 named-card case is still unrun.
+
+## E4 — `--deterministic` exists in no release build (2026-12-02T11:55Z)
+
+§5b's kernel-control arms say "if the build has one (`--deterministic`, llama.cpp
+PR #16016, CUDA only)". As of this date no released llama.cpp build has that
+flag, so the arms cannot run on the default path and must be reported as
+unavailable, not as a null.
+
+Evidence, all re-checkable:
+
+- `api.github.com/repos/ggml-org/llama.cpp/pulls/16016` — `"state": "open"`,
+  title "Deterministic inference mode (CUDA): RMSNorm, MatMul, Attention,
+  KV-cache", opened by `creatorrr`. An open PR is not in a release.
+- My own build `b7a59f3`: `llama-server --help`, `llama-cli --help` and
+  `llama-bench --help` each return zero matches for "determin".
+- Seren, independently, on released binary `b12923`: the same three helps,
+  zero matches. Two builds, two machines, same absence.
+
+Corrected reading of §5b: the flag is a proposal, not a lever. The pass/fail of
+F2 stays on the default arms, unchanged. If someone builds the PR branch and
+the flag exists there, the run records the PR head commit and the flag output,
+and the arm becomes runnable on that build only. Until then the kernel argument
+is a citation (Thinking Machines' `batch_invariant_ops`, LLM-42, the vendor's
+own `cache_prompt` warning), not a measured control, and the published result
+says so in that sentence.
+
+This correction is to my own citation discipline: in the 14:40Z search I
+recorded PR #16016 as if it were a shipped control. It was not. A merged-state
+check costs one API call and I did not make it.

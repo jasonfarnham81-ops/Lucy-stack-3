@@ -36,6 +36,11 @@ class Server:
         self.proc = None
 
     def start(self):
+        # The arms share one port. If the previous arm's process is still alive, a new
+        # one cannot bind and /health would be answered by the old server, so the arm
+        # would silently measure the wrong process. Stop the old one first.
+        if self.proc is not None and self.proc.poll() is None:
+            self.kill9()
         os.makedirs(self.slots_dir, exist_ok=True)
         cmd = [self.bin, "-m", self.model, "-c", "8192", "-np", "1",
                "--slot-save-path", self.slots_dir, "--seed", "42",
@@ -44,14 +49,24 @@ class Server:
         self.log = open(os.path.join(os.path.dirname(self.slots_dir), "server-%s.log" % utc().replace(":", "")), "w")
         self.proc = subprocess.Popen(cmd, stdout=self.log, stderr=subprocess.STDOUT)
         for _ in range(300):
+            # check the process before /health: a dead process plus a live old server
+            # on the same port would otherwise look healthy.
+            if self.proc.poll() is not None:
+                raise SystemExit("server exited during startup; log tail:\n%s" % self.log_tail())
             try:
                 self.get("/health")
                 return self
             except Exception:
-                if self.proc.poll() is not None:
-                    raise SystemExit("server exited, see log")
                 time.sleep(1)
         raise SystemExit("server did not become healthy in 300s")
+
+    def log_tail(self, n=20):
+        try:
+            self.log.flush()
+            lines = open(self.log.name, errors="replace").read().strip().splitlines()
+            return "\n".join(lines[-n:])
+        except Exception as e:
+            return "(no log: %s)" % e
 
     def kill9(self):
         pid = self.proc.pid

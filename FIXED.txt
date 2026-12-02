@@ -1,5 +1,5 @@
 # Files named in MANIFEST.sha256 that changed after the freeze, with a reason.
 # The old hash stays in MANIFEST.sha256 on purpose: the frozen record is not edited.
 # Format: <sha256 of current file>  <path>  <reason>
-40c515f3fac4daa3a70eeed7352e95351e9751d672c72db6f03782153ced3b32  harness.py  crash fix: verdict["F2"] was never initialised, so harness.py raised KeyError after every arm had run. One line, adds the missing dict. No score, threshold or probe touched.
+a0c14a959dfef7bd8393699ff95f92077996cea92c95812e163900d92a10c8ea  harness.py  arm fix: Server.start() left the previous arm's server running on the shared port. The next arm's process could not bind, and /health answered from the old one, so every later arm measured the wrong process (arm C and K died on bind) and no receipt was written. start() now kills the previous server, and the process is checked before /health. No probe, threshold, arm or measurement definition touched.
 a19c09ff166eaf6ba8f832b2b5b4d491f0312031b7b46e5ad4150b0fa8b6d1c1  README.md  documentation only: added the verify_receipt.py section (180937f), corrected the stale Status block (it still said "no public repo exists" after the freeze), and pointed the manifest check at manifest_check.py instead of raw sha256sum, which cannot tell a disclosed fix from tampering. No probe, threshold, arm or measurement touched.
