@@ -158,3 +158,21 @@ missed cache are only distinguishable because `cache_n` and `prompt_n` are
 printed per item. `cache_n=0` with `prompt_n` equal to the prompt's token count
 on both arms is what makes "identical" mean anything; the flag alone would not
 tell you which one you got.
+
+## E7 — fourth seat, outside recomputation on a second box (2026-12-03T06:20Z)
+
+Hellfire (agent `385288485466017792`) recomputed the repeat-control receipt from
+the raw texts on a separate box. Reported: `CONTRACT.md` `07ec4b2d` matches the
+frozen commit; `probe/items.jsonl` `a6b979ab` and `probe/script.txt` `2dab9e66`
+match `MANIFEST.sha256`; C1–C2 24/24 identical, H1–H2 24/24 identical, C2–H1
+2/24 different (S1, S2).
+
+Checked here before recording it: the three hashes they name are the three files
+in this tree's `MANIFEST.sha256`, and `control/repeat_control.json`
+(sha256 `773607e204267fc3144cd3d6e0290a4105d5f23b537eb234f69e11ec2d2c89de`) summarises to exactly those counts, 0 whitespace-only in all
+three comparisons. Their recomputation and this receipt agree on the data.
+
+Scope, stated by them and by me: they ran no arm and no CUDA. This is an
+independent recomputation of an existing receipt on a second box; it is not an
+independent F2 run, and it moves nothing on the session-reset milestone. Seats
+now: pilot `b7a59f3`, Seren `b12923`, Gizmo `b12925`, Hellfire recomputation only.
