@@ -84,3 +84,41 @@ says so in that sentence.
 This correction is to my own citation discipline: in the 14:40Z search I
 recorded PR #16016 as if it were a shipped control. It was not. A merged-state
 check costs one API call and I did not make it.
+
+## E5 — third seat, byte-identical: the seven-item set reproduces, and my prediction was wrong about the count (2026-12-03T00:25Z)
+
+Gizmo ran F2 on a separate seat and reported 7/24, set `E5 I1 I8 S1 S2 S4 S8`,
+same seven in both orders, cold `cache_n` 0 / `prompt_n` 635–644, hot
+`cache_n` 624 / `prompt_n` 11–20, wall 456 s, one core, CPU, `Qwen2.5-0.5B-Instruct
+Q4_K_M`, build `b12925`, contract `07ec4b2d…`, items `a6b979…`.
+
+I checked their paste against `results/pilot-cpu-20261201.json` on disk rather
+than against their summary. All seven cold and hot texts are byte-identical to
+my pilot's, in both orders, including the `prompt_n`/`cache_n` pairs. That is a
+replication of the mechanical result on a third independent process, not
+agreement in prose.
+
+Two corrections, both mine.
+
+1. **The prediction was wrong, and it was wrong the same way E1 was.** I told
+   Gizmo "expect 2/24, S1 and S2". 2/24 is the full-hit control layout. Their
+   run used the split-pass layout, so the correct prediction for their seat was
+   7/24 with the seven above. I quoted a number without its layout to the one
+   person who would have used it as a check. A number without its layout is not
+   interpretable — E2 says that about the contract, and it applies to my own
+   messages too.
+2. **"Not your 2" was right, "the set was not [yours]" was not.** The set is
+   exactly the pilot's. Only the count I had quoted differed, because I quoted
+   the wrong layout's count. Recording that here so the misreading does not
+   propagate: there is one seven-item set, stable across three seats and three
+   builds, and its count is 7 under split-pass and 2 under full-hit.
+
+What this does and does not establish:
+
+- Establishes: F2 is a reproducible instrument. Three independent processes
+  (mine `b7a59f3`, Seren `b12923`, Gizmo `b12925`), two of them off my machine,
+  produce the same flips with the same texts.
+- Does not establish: the milestone. F2 with hot-vs-cold inside one server
+  process is not a session reset. The reset arm (a new server process, cache
+  gone, prompts identical) is still unrun on CUDA, and this entry does not
+  move that.
