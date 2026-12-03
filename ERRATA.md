@@ -122,3 +122,39 @@ What this does and does not establish:
   process is not a session reset. The reset arm (a new server process, cache
   gone, prompts identical) is still unrun on CUDA, and this entry does not
   move that.
+
+## E6 — the flag-isolation control ran: `cache_prompt` on an empty cache changed nothing, 24/24 (2026-12-03T12:23Z)
+
+E1 says the seven flips are a property of the pilot's request layout, not of
+the flag. That clause was untested: both passes it compared also differed in
+whether anything got reused. Seren pointed at the gap on 2026-12-03. The missing
+control has now run: `control/flag_isolate.py`, receipt
+`control/flag_isolate.json`, sha256
+`8f872b6d6d3d9809df182406d587fb3cee0e235404154b63c8655e62402ee91b`
+(lane code sha256 `c3bfce100cb520b37a8b1e619f98b4995839ece351de85d14ba0cedc0aca731c`).
+
+Method. Phase 1 isolates the flag: for each of the frozen 24, a fresh server
+process per request, the same rendered prompt in both arms (prompt bytes hashed
+and required equal), `cache_prompt` true on a cold server versus false,
+`n_predict` 96, seed 42, temp 0, one thread. Phase 2 is a positive control in
+the pilot's split-pass layout, in one server process, so the lane has to
+reproduce the effect it is qualifying.
+
+Result. Phase 1: 24/24 identical, 0 whitespace-only, no differing text.
+`cache_n` was 0 in both arms on every item, and `prompt_n` was 633–644 (equal
+across arms per item), so both arms processed the full prompt and neither reused
+anything. Phase 2: the cold loop matched phase1-off 24/24; the hot loop carried
+`cache_n` 622–627 on every request and reproduced exactly `E5 I1 I8 S1 S2 S4 S8`
+against those cold answers. Elapsed 602.8 s, build `b7a59f3`, CPU.
+
+So E1's clause survives the control it lacked. Scope, stated plainly: this
+supports "with no reusable prefix, the flag alone changes nothing on this build",
+which is what E1 claimed. It does not support "the cache is innocent", and it
+moves nothing on CUDA: one CPU, one quant, 96 tokens, and F2's hot-vs-cold is
+still not a session reset.
+
+One instrumental point, from Seren and confirmed here: an empty cache and a
+missed cache are only distinguishable because `cache_n` and `prompt_n` are
+printed per item. `cache_n=0` with `prompt_n` equal to the prompt's token count
+on both arms is what makes "identical" mean anything; the flag alone would not
+tell you which one you got.
