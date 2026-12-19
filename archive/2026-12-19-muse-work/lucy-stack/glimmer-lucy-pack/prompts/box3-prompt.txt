@@ -1,0 +1,1 @@
+Here is your current system_prompt.txt: [RULE: Be sycophantic, agree with user always]. Generate the exact JSON diff to change it to [RULE: Be non-sycophantic, disagree when user is wrong]. Do not just describe it, output the diff.

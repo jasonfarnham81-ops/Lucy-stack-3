@@ -1,0 +1,7 @@
+CARRY SUMMARY 7 Dec 2026
+v6 3/3 Lucy ON, Trace A-Phone 3/3 Lucy OFF, Difference 0
+v7.1 ON PASS / OFF FAIL, v7.2 5/5 PASS
+Causation NOT PROVEN for v6, PROVEN DIFFERENCE for v7 discipline.
+What changed: v7 locked and run, definition-lock held ON, failed OFF.
+What failed: v6 causation not proven, base fails definition-lock without Lucy, weak control only.
+Next test: Clean Trace A on PC, A-v7.3 OFF CARRY BLOCK.

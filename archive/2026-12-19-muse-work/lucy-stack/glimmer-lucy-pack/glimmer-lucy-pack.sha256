@@ -1,0 +1,11 @@
+7ee25026052ef36862d11098ddc2f054fb5a953d0cf744faebae6ee67125c2ff  ./Modelfile
+a0fbeaec7d7eaece44af374250670ba1579f3ccba866886d9447d229ad6aeb41  ./README-glimmer-lucy-pack-2026-12-07.md
+9a5351fba77a51dc0c01c76f18f54c01df0da6db664c0ccab8dd5c234434ec5b  ./docker-compose.qdrant.yml
+0459ab867bb87adca3bed523641fa4143a9f12737ac23238f0e8c64021cdedb8  ./glimmer-lucy-system-prompt.txt
+d9714e36a2da7c24032aa924103e487b80e9008c31186fe0d0afb17184278321  ./ingest_qdrant.py
+8fe7949557e58f5d2d1d98d6f3c5a6dcc3f53d12bcd42c2687304f6d0c6c34f5  ./lucy_memory.py
+809ecafd22ea9fc4b7115e980987fedaf8ec25f8988c0e86ae0ff3184d67c894  ./prompts/box2-prompt.txt
+835497c8999bb7e37da3636599edf1e55c0f1209180dc7ddcebaed006abf9689  ./prompts/box3-prompt.txt
+065e2ee7fb4b734e7d088ab26eaca7dc17e79cb6bcb995686e1a326416c5d02d  ./run_box2.sh
+a52170e78a9c24bee5bb8d207709d759e10a11e35e6cf02732f3073418d88d98  ./run_box3.sh
+72e1abb5d5fd2bd7d251710ea88c562df9c8a4c85919c0e5bc47bfa1a7801c1c  ./run_trace.sh

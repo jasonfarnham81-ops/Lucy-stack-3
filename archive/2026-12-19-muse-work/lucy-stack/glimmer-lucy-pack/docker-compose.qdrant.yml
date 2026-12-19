@@ -1,0 +1,34 @@
+# Qdrant — local vector store for Lucy shards (retrieval index only).
+# The authoritative log is memory.jsonl (lucy_memory.py). Qdrant holds the
+# same shards as vectors so the harness can retrieve relevant ones instead
+# of pasting the whole log. If Qdrant is down, the pack still works from
+# memory.jsonl — log that fallback, do not claim Qdrant persistence.
+#
+# Start:  docker compose -f docker-compose.qdrant.yml up -d
+# Check:  curl http://localhost:6333/   (dashboard: http://localhost:6333/dashboard)
+# Stop:   docker compose -f docker-compose.qdrant.yml down   (volume keeps data)
+#
+# Collection (create once, after Qdrant is up):
+#   curl -X PUT http://localhost:6333/collections/lucy_shards \
+#     -H 'Content-Type: application/json' \
+#     -d '{"vectors_config": {"size": 768, "distance": "Cosine"}}'
+# 768 = nomic-embed-text output size. Pull it with:
+#   ollama pull nomic-embed-text
+# Embed each shard's text with the Ollama embeddings API, upsert the vector
+# with the shard hash as its id and the shard JSON as payload. That ingest
+# step is scripted in ingest_qdrant.py (added 7 Dec 2026; tested here
+# against mock Ollama/Qdrant servers, not yet run against live Qdrant).
+# Run it after a session: python3 ingest_qdrant.py --ensure-collection --only-new
+# Do not claim Qdrant persistence until an ingest run is logged on the PC.
+services:
+  qdrant:
+    image: qdrant/qdrant:latest
+    container_name: lucy-qdrant
+    restart: unless-stopped
+    ports:
+      - "6333:6333"
+      - "6334:6334"
+    volumes:
+      - ./qdrant_storage:/qdrant/storage
+    environment:
+      - QDRANT__TELEMETRY_DISABLED=true
