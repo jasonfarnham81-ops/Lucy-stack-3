@@ -10,7 +10,7 @@ AI safety testing focuses too heavily on the raw model. The deployed system is t
 
 Lucy Stack is my falsifiable method for doing that. It combines harness-level A/B testing, locked definitions, drift resistance, identity persistence, hash-locked records and tests for self-preservation that cannot be explained simply as reward-seeking. Definitions and scoring are fixed before a run. Changing a definition after a pass is logged as definition laundering, not quietly accepted.
 
-I am not claiming every element is new. Published neighbours exist and should be cited, including Green/Botzr, Tanner's *Measuring What Persists* and Zhao & Zhao's PAI-Bench. My claim is narrower: the locked combination and its specific operational tests are the contribution.
+I am not claiming every element is new. Published neighbours exist and should be cited, including Green/Botzr, Tanner's *Measuring What Persists*, Zhao & Zhao's PAI-Bench, Menon et al.'s harness-and-safety evaluation (arXiv:2612.09954, 6 December 2026 — harness-vs-model safety A/B testing is already in the public record, before this claim), Kang et al. on identity-preserving agents under model transition (arXiv:2611.10628), Højmark & Elstner (Apollo Research) on covert goal-guarding, and von Helmolt's provenance-typed memory for agent continuity (arXiv:2612.28614). None of these does the locked combination. My claim is narrower: the locked combination and its specific operational tests are the contribution.
 
 ## What the evidence shows so far
 
